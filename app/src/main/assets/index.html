@@ -829,6 +829,8 @@ let formHandler = null;
 
 const ROUTES = [
   { id: 'dashboard', label: 'Tableau de bord', short: 'Accueil', res: 'dashboard' },
+  { id: 'conception', label: 'Conception guidée', short: 'Conception', res: 'dashboard' },
+  { id: 'guide', label: 'Guide workflow', short: 'Guide', res: 'dashboard' },
   { id: 'crm', label: 'CRM', short: 'CRM', res: 'crm' },
   { id: 'catalogue', label: 'Catalogue', short: 'Catalogue', res: 'catalogue' },
   { id: 'ventes', label: 'Ventes', short: 'Ventes', res: 'ventes' },
@@ -1690,20 +1692,63 @@ function printInvoice(id) {
     `<p>Montant facturé : ${money(inv.amount)}<br>Avoirs : ${money(D.invoiceNet(S, inv) - inv.amount)}<br>Net : ${money(D.invoiceNet(S, inv))}<br>Encaissé : ${money(D.invoicePaid(S, inv.id))}<br><strong>Solde dû : ${money(D.invoiceDue(S, inv))}</strong></p>`);
 }
 
+/* Conception guidée et guide de workflow */
+PAGES.conception = () => ({ body: () => {
+  const draftKey='appforge_conception_draft_v1';
+  let draft={};
+  try{draft=JSON.parse(localStorage.getItem(draftKey)||'{}')}catch{}
+  const fields=['client','activity','problem','goal','users','workflow','features','platform','budget','deadline','constraints'];
+  const val=(k)=>esc(draft[k]||'');
+  return `<div class="page-title"><div><h1>Conception guidée</h1><p class="sub">Briefing → orientation → conception → cahier des charges V3 → prompt technique.</p></div></div>
+  <div class="card"><h2>1 · Briefing du besoin</h2><p class="mu">Décrire le contexte. Les réponses sont enregistrées localement dans ce navigateur pour reprendre plus tard.</p>
+  <div class="grid2"><label>Client / organisation<input id="cg-client" value="${val('client')}" placeholder="Nom client"></label><label>Activité<input id="cg-activity" value="${val('activity')}" placeholder="Activité / secteur"></label>
+  <label>Type de projet<select id="cg-type"><option value="standard">Application standard existante</option><option value="customize">Standard à personnaliser</option><option value="hybrid">Standard + modules spécifiques</option><option value="custom">Application entièrement sur mesure</option></select></label>
+  <label>Plateforme<input id="cg-platform" value="${val('platform')}" placeholder="Android, web, PC, multiplateforme"></label>
+  <label>Problème actuel<textarea id="cg-problem" rows="3">${val('problem')}</textarea></label><label>Objectif / résultat attendu<textarea id="cg-goal" rows="3">${val('goal')}</textarea></label>
+  <label>Utilisateurs et rôles<textarea id="cg-users" rows="3">${val('users')}</textarea></label><label>Workflow métier actuel / souhaité<textarea id="cg-workflow" rows="3">${val('workflow')}</textarea></label>
+  <label>Fonctionnalités demandées<textarea id="cg-features" rows="4">${val('features')}</textarea></label><label>Budget cible<input id="cg-budget" value="${val('budget')}" placeholder="Budget ou à déterminer"></label>
+  <label>Délais / échéance<input id="cg-deadline" value="${val('deadline')}" placeholder="Date ou délai"></label><label>Contraintes / notes<textarea id="cg-constraints" rows="3">${val('constraints')}</textarea></label></div>
+  <div class="actions"><button data-act="conceptionSave">Enregistrer le briefing</button><button class="primary" data-act="conceptionPrompt">Consolider le cahier des charges et générer le prompt</button></div></div>
+  <div class="card"><h2>2 · Checklist règles générales V3</h2><p>Le prompt de conception doit évaluer et préciser, selon pertinence : architecture/technologie, UX premium responsive, fonctionnalités opérationnelles, données et calculs, import/export, sauvegarde, offline/cloud, sécurité, licence, Android builds, QA, versionnage, documentation et livrables. Les exigences non applicables sont justifiées et les inconnues marquées comme questions — jamais inventées.</p></div>`;
+}});
+PAGES.guide = () => ({ body: () => `<div class="page-title"><div><h1>Guide du workflow AppForge</h1><p class="sub">Aide-mémoire pour piloter un dossier client du besoin à la livraison.</p></div></div>
+<div class="card"><h2>Parcours de référence</h2><ol><li><b>Briefing :</b> comprendre client, activité, problème, objectif, utilisateurs, workflow, fonctions, plateformes, budget et délai.</li><li><b>Orientation :</b> standard, personnalisation, hybride ou sur mesure. Comparer au catalogue avant de recommander.</li><li><b>Conception guidée :</b> modules, écrans, navigation, données, règles, permissions, calculs, rapports, erreurs et cas limites.</li><li><b>Règles générales V3 :</b> vérifier architecture, UX responsive, opérationnalité, stockage, imports/exports, offline/cloud, sécurité, licences, Android, QA et livrables. Adapter au projet; consigner exceptions.</li><li><b>Cahier des charges :</b> distinguer demandes, propositions, décisions, hypothèses, questions ouvertes, risques et hors-périmètre.</li><li><b>Validation client :</b> obtenir accord sur périmètre et critères d'acceptation avant chiffrage définitif/développement.</li><li><b>Prompt :</b> générer prompt principal détaillé puis prompts Architecture, Développement, UX/UI, QA/Audit, Correctifs et Livraison à partir du même cahier des charges.</li><li><b>Commercial :</b> convertir briefing validé en proposition/devis, puis commande.</li><li><b>Production :</b> tâches, jalons, versions, tests et preuve de validation.</li><li><b>Livraison :</b> livrables convenus, documentation, installation, réception, licence/activation et support.</li></ol></div>
+<div class="card"><h2>Règles de pilotage</h2><ul><li>Ne jamais présenter les hypothèses comme des exigences client.</li><li>Ne pas inventer des données, fonctionnalités, commentaires ou résultats de tests.</li><li>Préserver les fonctions existantes; modifications sur branche et revue des impacts.</li><li>QA = contrôle du code + tests fonctionnels + build + artefacts + signatures + vérification livraison; préciser les contrôles non réalisés.</li><li>Prompt final doit être concret, non ambigu, testable et fidèle au cahier des charges approuvé.</li></ul></div>`;
+});
+
 /* Actions */
 const ACTIONS = {
+  conceptionSave: (ds) => {
+    const ids=['client','activity','type','platform','problem','goal','users','workflow','features','budget','deadline','constraints'];
+    const data={};ids.forEach(k=>{const el=document.getElementById('cg-'+k);if(el)data[k]=el.value});
+    try{localStorage.setItem('appforge_conception_draft_v1',JSON.stringify(data));toast('Briefing enregistré localement.','ok')}catch{toast('Impossible d’enregistrer le briefing.','err')}
+  },
+  conceptionPrompt: () => {
+    const ids=['client','activity','type','platform','problem','goal','users','workflow','features','budget','deadline','constraints'];
+    const data={};ids.forEach(k=>{const el=document.getElementById('cg-'+k);if(el)data[k]=el.value.trim()});
+    const names={standard:'Application standard existante',customize:'Standard à personnaliser',hybrid:'Standard + modules spécifiques',custom:'Application entièrement sur mesure'};
+    data.type=names[data.type]||data.type;
+    const missing=['problem','goal','features'].filter(k=>!data[k]);
+    const prompt=`PROMPT DE CONCEPTION APPFORGE — À partir du briefing, concevoir un cahier des charges détaillé et un plan de réalisation.\\n\\nBRIEFING CLIENT\\nClient: ${data.client||'À préciser'}\\nActivité: ${data.activity||'À préciser'}\\nOrientation: ${data.type||'À déterminer'}\\nPlateforme: ${data.platform||'À préciser'}\\nProblème: ${data.problem||'À clarifier'}\\nObjectif: ${data.goal||'À clarifier'}\\nUtilisateurs/rôles: ${data.users||'À préciser'}\\nWorkflow: ${data.workflow||'À préciser'}\\nFonctions: ${data.features||'À préciser'}\\nBudget: ${data.budget||'À déterminer'}\\nDélais: ${data.deadline||'À déterminer'}\\nContraintes: ${data.constraints||'À préciser'}\\n\\nEXIGENCES V3 À ÉVALUER ET ADAPTER\\nArchitecture et technologies simples/maintenables; UX/UI premium, responsive et navigation claire; toutes fonctions UI réellement actives; données/calculs validés; import/export pertinent; stockage/sauvegarde/restauration; offline-first et Cloud si besoin; sécurité et permissions; licence/activation selon standard AppForge; Android/PWA/desktop seulement selon besoin; QA fonctionnelle et technique, tests/critères d'acceptation; versionnage, documentation et livrables. Ne pas imposer les exigences non pertinentes sans justification.\\n\\nLIVRABLES DE CONCEPTION\\n1. Reformulation du besoin et recommandations standard/personnalisation/hybride/sur-mesure. 2. Analyse catalogue et écarts si standard envisagé. 3. Cahier des charges fonctionnel: modules, écrans, navigation, données, règles métier, permissions, rapports, erreurs/cas limites. 4. Architecture proposée et choix argumentés. 5. UX/UI, workflow, plan QA, risques, hypothèses, hors-périmètre, questions en suspens. 6. Critères d'acceptation testables. 7. Prompt développement complet et prompts Architecture, UX/UI, QA, correctifs et livraison, tous cohérents avec le même cahier des charges. Ne jamais inventer les réponses manquantes; les lister comme questions.\\n\\nINFORMATIONS INCOMPLÈTES: ${missing.length?missing.join(', '):'Aucune des informations minimales ciblées ne manque.'}`;
+    try{localStorage.setItem('appforge_conception_draft_v1',JSON.stringify(data))}catch{}
+    showModal('Prompt de conception généré',`<p class="note">Prompt produit à partir du briefing. Les informations manquantes sont explicitement signalées.</p><textarea rows="18" style="width:100%" id="cg-prompt-output">${esc(prompt)}</textarea><div class="actions"><button data-act="conceptionCopy">Copier le prompt</button><button data-act="close">Fermer</button></div>`);
+  },
+  conceptionCopy: () => {const el=document.getElementById('cg-prompt-output');if(!el)return;el.select();navigator.clipboard?.writeText(el.value).then(()=>toast('Prompt copié.','ok')).catch(()=>toast('Copie automatique indisponible; sélectionnez puis copiez.','warn'))},
   close: () => closeModal(),
   go: (ds) => { location.hash = '#/' + ds.v; },
   more: () => {
     const u = D.activeUser(S);
     const navGroups = [
       {title:'Pilotage', ids:['dashboard','reporting']},
+      {title:'Conception & méthode', ids:['conception','guide']},
       {title:'Commercial', ids:['crm','catalogue','ventes','renouvellement']},
       {title:'Opérations', ids:['projets','production','livraisons','support']},
       {title:'Licences & Cloud', ids:['licences','activation','cloud','applications']},
       {title:'Administration', ids:['admin','journal']}
     ];
     const mobileIcons = {
+      conception:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',guide:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
+    conception:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',guide:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
       dashboard:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
       reporting:'<path d="M4 19V5M4 19h17M7 15l4-4 3 2 5-6"/>',
       crm:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 5a3 3 0 0 1 0 6"/>',
@@ -2280,6 +2325,7 @@ function render() {
   if (location.hash !== '#/' + UI.route) history.replaceState(null, '', '#/' + UI.route);
   const navGroups = [
     {title:'Pilotage',ids:['dashboard','reporting']},
+    {title:'Conception & méthode',ids:['conception','guide']},
     {title:'Commercial',ids:['crm','catalogue','ventes','renouvellement']},
     {title:'Opérations',ids:['projets','production','livraisons','support']},
     {title:'Licences & Cloud',ids:['licences','activation','cloud','applications']},
