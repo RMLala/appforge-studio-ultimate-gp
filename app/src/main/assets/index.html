@@ -1715,7 +1715,7 @@ function cgRead(){
  const d={};document.querySelectorAll('[data-cg]').forEach(el=>{if(el.type==='checkbox'){(d[el.dataset.cg] ||= []).push(el.value)}else if(el.type==='radio'){if(el.checked)d[el.dataset.cg]=el.value}else d[el.dataset.cg]=el.value;});
  return d;
 }
-function cgLoad(){try{return JSON.parse(localStorage.getItem(CG_KEY)||'{}')}catch{return {}}}
+function cgLoad(){try{const current=localStorage.getItem(CG_KEY);if(current)return JSON.parse(current);const legacy=JSON.parse(localStorage.getItem('appforge_conception_draft_v1')||'{}');if(legacy&&Object.keys(legacy).length){const migrated={...legacy,features:Array.isArray(legacy.features)?legacy.features:['dashboard','search','forms','reports','export','backup'],featuresExtra:typeof legacy.features==='string'?legacy.features:''};localStorage.setItem(CG_KEY,JSON.stringify(migrated));return migrated;}return {}}catch{return {}}}
 document.addEventListener('change',e=>{if(e.target&&e.target.dataset&&e.target.dataset.cg)cgSaveData(cgRead());});
 document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.cg&&e.target.type!=='radio'&&e.target.type!=='checkbox')cgSaveData(cgRead());});
 function cgSaveData(d){try{localStorage.setItem(CG_KEY,JSON.stringify({...cgLoad(),...d}))}catch{}}
