@@ -21,6 +21,10 @@ jobs:
           cmdline-tools-version: 12266719
           accept-android-sdk-licenses: true
           packages: platform-tools
+      - name: Validate embedded JavaScript syntax
+        run: |
+          node -e 'const fs=require("fs");const html=fs.readFileSync("app/src/main/assets/index.html","utf8");const m=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];if(m.length!==1)throw new Error("Expected one inline script, found "+m.length);fs.writeFileSync("/tmp/appforge-inline.js",m[0][1]);'
+          node --check /tmp/appforge-inline.js
       - name: Install required SDK packages
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
