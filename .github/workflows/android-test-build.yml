@@ -1,7 +1,7 @@
 name: AppForge Android Test APKs
 on:
   push:
-    branches: ['fix/android-build-sdk-licenses', 'feat/appforge-logo-refresh-20261201']
+    branches: ['fix/android-build-sdk-licenses']
   workflow_dispatch:
 permissions:
   contents: read

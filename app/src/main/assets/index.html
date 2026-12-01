@@ -1290,9 +1290,9 @@ PAGES.admin = () => {
       <div class="card"><h2>Matrice des droits</h2>${matrix}</div>
       <div class="card"><h2>Numérotation</h2>${counters ? `<div class="tablewrap"><table><thead><tr><th>Série</th><th>Dernier numéro</th></tr></thead><tbody>${counters}</tbody></table></div>` : '<p class="mu">Aucun document numéroté.</p>'}</div>
       <div class="card"><h2>Sauvegarde et données</h2>
-        <p class="note">Exportez régulièrement une sauvegarde JSON. Elle servira aussi de base à la migration.</p>
+        <p class="note">Les exports locaux sont désormais chiffrés AES-256-GCM et protégés par PIN 4 chiffres. Les anciennes sauvegardes JSON restent importables. Attention : le stockage de travail de cette application dans le navigateur reste actuellement non chiffré.</p>
         <div class="row">
-          <button data-act="exportJson">Exporter la sauvegarde</button>
+          <button data-act="exportJson">Sauvegarde locale chiffrée</button>
           ${ro ? '' : '<button data-act="importPick">Importer une sauvegarde</button><button data-act="loadDemo">Charger la démonstration</button><button data-act="resetData">Effacer les données locales</button>'}
         </div></div>`
   };
