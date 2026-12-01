@@ -25,6 +25,12 @@ jobs:
         run: |
           node -e 'const fs=require("fs");const html=fs.readFileSync("app/src/main/assets/index.html","utf8");const a=html.indexOf("<script>"),b=html.indexOf("</script>",a);if(a<0||b<0)throw new Error("Inline script not found");fs.writeFileSync("/tmp/appforge-inline.js",html.slice(a+8,b));'
           node --check /tmp/appforge-inline.js
+      - name: Upload standalone HTML preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppForge-Business-Ultimate-HTML-Preview
+          path: app/src/main/assets/index.html
+          retention-days: 30
       - name: Install required SDK packages
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
