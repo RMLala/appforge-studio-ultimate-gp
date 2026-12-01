@@ -145,7 +145,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:10px
 
 /* Conception guidée client — premium wizard */
 .cg-hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;padding:24px;border-radius:18px;margin-bottom:14px}.cg-hero h1{margin:7px 0;font-size:26px}.cg-hero p{margin:0;opacity:.9;max-width:720px}.cg-badge{font-size:11px;letter-spacing:.12em;font-weight:800;opacity:.9}.cg-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.cg-steps button{display:flex;gap:8px;align-items:center;justify-content:flex-start;white-space:normal;text-align:left;font-size:12px;padding:10px 8px;border-radius:11px}.cg-steps button span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--bd);font-weight:800;flex:none}.cg-steps button.active{background:var(--grad);color:#fff;border-color:transparent}.cg-steps button.done{border-color:#16a34a}.cg-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0}.cg-card h2{margin:0 0 6px}.cg-help{color:var(--mu);margin:0 0 16px}.cg-choice-group{margin:16px 0}.cg-choice-title{font-weight:750;margin-bottom:8px}.cg-choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;margin:7px 0;color:var(--tx);cursor:pointer;background:var(--bg)}.cg-choice:has(input:checked){border-color:var(--p1);box-shadow:0 0 0 2px color-mix(in srgb,var(--p1) 14%,transparent);background:color-mix(in srgb,var(--p1) 5%,var(--card))}.cg-choice input{width:auto;margin:3px 0 0;flex:none}.cg-choice span{font-weight:600}.cg-choice small{display:block;color:var(--mu);font-weight:400;margin-top:3px}.cg-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0}.cg-summary{background:color-mix(in srgb,var(--p1) 6%,var(--card));border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0}.cg-summary ul{padding-left:20px;margin:8px 0}.cg-summary li{margin:5px 0}@media(max-width:600px){.cg-hero{padding:17px}.cg-hero h1{font-size:22px}.cg-steps{grid-template-columns:repeat(2,1fr)}.cg-steps button{font-size:11px}.cg-card{padding:12px}.cg-choice{padding:10px}.cg-footer{align-items:stretch}.cg-footer .row{width:100%;justify-content:space-between}}
-</style>
+/* Premium dashboard hierarchy and category colors */
+.dashboard-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:20px;padding:24px;margin:4px 0 22px;border-radius:22px;color:#f8fafc;background:radial-gradient(circle at 85% 20%,rgba(93,80,255,.35),transparent 32%),linear-gradient(135deg,#10172e,#172c52 58%,#1d2551);border:1px solid rgba(110,140,255,.24);box-shadow:0 16px 40px rgba(21,34,70,.18)}
+.hero-eyebrow{font-size:11px;letter-spacing:.16em;color:#8bd9ff;font-weight:800}.hero-copy h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:10px 0}.hero-copy p{max-width:68ch;color:#cbd5e1;line-height:1.55;margin:0 0 16px}.hero-actions{display:flex;flex-wrap:wrap;gap:8px}.dashboard-hero button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}.dashboard-hero button.primary{background:linear-gradient(110deg,#00c8ff,#7657ff)}.hero-summary{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center}.hero-summary-label{font-size:12px;color:#cbd5e1}.hero-summary strong{font-size:42px;line-height:1.1;margin:5px 0}.hero-summary>span{font-size:12px;color:#cbd5e1}.hero-mini-stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.hero-mini-stats span{font-size:11px;background:rgba(255,255,255,.08);padding:6px 8px;border-radius:8px}.hero-mini-stats b{font-size:13px}
+.kpi-categories{display:grid;gap:18px;margin-bottom:22px}.kpi-category{border:1px solid var(--bd);background:var(--card);border-radius:17px;padding:15px 16px 16px;box-shadow:0 4px 14px rgba(15,23,42,.04)}.kpi-category header{display:flex;align-items:center;gap:10px;margin-bottom:13px}.kpi-category header h2{font-size:15px;margin:0}.kpi-category header small{color:var(--mu);font-size:11px}.category-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:800}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.kpi-category .kpi{border:1px solid var(--bd);border-left:4px solid var(--cat);border-top:1px solid var(--bd);border-radius:12px;padding:12px;text-align:left;transition:transform .16s,box-shadow .16s}.kpi-category .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}.kpi-category .kpi span{font-weight:600;color:var(--tx)}.kpi-category .kpi strong{font-size:clamp(16px,1.5vw,20px)}.kpi-category.finance{--cat:#0ea5e9}.kpi-category.finance .category-icon{background:#e0f2fe;color:#0369a1}.kpi-category.operations{--cat:#8b5cf6}.kpi-category.operations .category-icon{background:#ede9fe;color:#6d28d9}.kpi-category.support{--cat:#14b8a6}.kpi-category.support .category-icon{background:#ccfbf1;color:#0f766e}.kpi-category.products{--cat:#f59e0b}.kpi-category.products .category-icon{background:#fef3c7;color:#92400e}
+[data-theme=dark] .kpi-category.finance .category-icon{background:#0c4a6e;color:#bae6fd}[data-theme=dark] .kpi-category.operations .category-icon{background:#4c1d95;color:#ddd6fe}[data-theme=dark] .kpi-category.support .category-icon{background:#134e4a;color:#99f6e4}[data-theme=dark] .kpi-category.products .category-icon{background:#78350f;color:#fde68a}
+@media(max-width:760px){.dashboard-hero{grid-template-columns:1fr;padding:18px;border-radius:17px}.hero-summary{padding:12px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-category{padding:12px}.hero-actions button{white-space:normal}}
+.mnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:10px;line-height:1.1;font-weight:600}.mnav button svg{width:21px;height:21px;display:block}.mnav button.on{color:#fff;background:linear-gradient(120deg,#08b9f4,#7357ff);border-radius:12px}.mnav button span{display:block}.mnav{box-shadow:0 -8px 28px rgba(15,23,42,.08)}</style>
 </head>
 <body>
 <div class="shell">
@@ -1029,23 +1035,1447 @@ PAGES.dashboard = () => {
   const delta = k.ventesPrec ? ((k.ventesMois - k.ventesPrec) / k.ventesPrec * 100) : null;
   const KPI_ROUTES = {'Chiffre d’affaires net':'ventes','Ventes du mois':'ventes','Encaissements':'ventes','Créances clients':'ventes','Impayés':'ventes','Devis en attente':'ventes','Commandes en cours':'ventes','Projets en production':'projets','Projets en retard':'projets','Livraisons en cours':'livraisons','Tickets support ouverts':'support','Tickets en retard':'support','Applications commercialisées':'applications','Licences actives':'licences','Licences expirant (30 j)':'licences'};
   const card = (l, v, s = '', c = '') => `<button class="kpi ${c}" data-act="dashboardKpi" data-v="${KPI_ROUTES[l]||'reporting'}" title="Afficher le détail"><span>${esc(l)}</span><strong>${v}</strong>${s ? `<small>${s}</small>` : ''}</button>`;
-  const cards = [
-    card('Chiffre d’affaires net', money(k.ca), 'Factures émises moins avoirs'),
-    card('Ventes du mois', money(k.ventesMois), delta === null ? 'Pas de données le mois précédent' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} % vs mois précédent`),
-    card('Encaissements', money(k.encaisse), `Ce mois : ${money(k.encaisseMois)}`, 'ok'),
-    card('Créances clients', money(k.creances), 'Factures non soldées', k.creances > 0 ? 'warn' : ''),
-    card('Impayés', money(k.impayes), 'Échéance dépassée', k.impayes > 0 ? 'bad' : ''),
-    card('Devis en attente', k.devisAttente, 'Envoyés, sans réponse'),
-    card('Commandes en cours', k.commandesEnCours, 'Non livrées'),
-    card('Projets en production', k.projetsProduction, 'Conception, développement, tests'),
-    card('Projets en retard', k.projetsRetard, 'Échéance dépassée', k.projetsRetard ? 'bad' : ''),
-    card('Livraisons en cours', k.livraisonsAttente, 'Non archivées'),
-    card('Tickets support ouverts', k.ticketsOuverts, 'Ouverts ou en attente client'),
-    card('Tickets en retard', k.ticketsRetard, 'Délai de priorité dépassé', k.ticketsRetard ? 'bad' : ''),
-    card('Applications commercialisées', k.appsCommercialisees, 'Produits standard actifs'),
-    card('Licences actives', k.licencesActives, 'Reçues du serveur'),
-    card('Licences expirant (30 j)', k.licencesExpirant, '', k.licencesExpirant ? 'warn' : '')
-  ].join('');
+  const kpiGroups = [
+    { id:'finance', title:'Finance & ventes', color:'finance', icon:'
+  const late = S.invoices.filter((i) => i.dueDate && i.dueDate < today && D.invoiceDue(S, i) > 0.005);
+  const lateP = S.projects.filter((p) => p.deadline && p.deadline < today && p.stage !== 'Maintenance');
+  const alerts = [
+    ...late.map((i) => `<li>Facture ${esc(i.number)} impayée (${money(D.invoiceDue(S, i))}), échue le ${dateFr(i.dueDate)}</li>`),
+    ...lateP.map((p) => `<li>Projet ${esc(p.name)} en retard (échéance ${dateFr(p.deadline)})</li>`)
+  ];
+  const empty = !S.clients.length && !S.invoices.length;
+  return {
+    title: 'Tableau de bord', sub: 'Tous les chiffres sont calculés à partir des données saisies. Aucun chiffre factice.',
+    actions: '', search: false,
+    body: () => `
+      <section class="dashboard-hero">
+        <div class="hero-copy"><span class="hero-eyebrow">APPFORGE STUDIO · BUSINESS ULTIMATE</span><h2>${empty ? 'Votre espace de pilotage est prêt' : 'Vue d’ensemble de votre activité'}</h2><p>${empty ? 'Commencez par créer vos clients, produits et projets. Les indicateurs se mettront à jour automatiquement à partir de vos données.' : 'Suivez les performances, les opérations, le support et les licences depuis un espace unifié.'}</p><div class="hero-actions">${W('crm') ? btn('＋ Ajouter un client','newClient') : ''}${W('catalogue') ? btn('＋ Créer un produit','newProduct') : ''}${W('projets') ? btn('＋ Nouveau projet','newProject') : ''}</div></div>
+        <div class="hero-summary"><div class="hero-summary-label">Données enregistrées</div><strong>${S.clients.length+S.products.length+S.projects.length}</strong><span>Clients · produits · projets</span><div class="hero-mini-stats"><span><b>${S.clients.length}</b> clients</span><span><b>${S.products.length}</b> produits</span><span><b>${S.projects.length}</b> projets</span></div></div>
+      </section>
+      <div class="kpi-categories">${cards}</div>
+      <div class="grid2">
+        <div class="card"><h2>Alertes</h2>${alerts.length ? `<ul>${alerts.join('')}</ul>` : '<p class="mu">Aucune alerte.</p>'}</div>
+        <div class="card"><h2>Dernières opérations</h2>${S.audit.length ? `<ul>${S.audit.slice(-5).reverse().map((a) => `<li>${esc(a.action)} — ${esc(a.label)} <span class="mu">(${esc(a.user)})</span></li>`).join('')}</ul>` : '<p class="mu">Aucune opération.</p>'}</div>
+      </div>
+`
+  };
+};
+
+PAGES.crm = () => {
+  const tab = UI.crmTab;
+  const tabs = `<button class="${tab === 'prospects' ? 'on' : ''}" data-act="crmTab" data-v="prospects">Prospects (${S.leads.filter((l) => !l.clientId).length})</button><button class="${tab === 'clients' ? 'on' : ''}" data-act="crmTab" data-v="clients">Clients (${S.clients.length})</button>`;
+  const actions = W('crm') ? `<button class="primary" data-act="newLead">+ Prospect</button><button data-act="newClient">+ Client</button>` : '';
+  return {
+    title: 'CRM', sub: 'Un prospect se convertit en client sans ressaisie.', tabs, actions, search: true,
+    body: () => {
+      if (tab === 'clients') {
+        return table(S.clients, [
+          { h: 'Client', f: (c) => `<strong>${esc(c.name)}</strong><br><small class="mu">${esc(c.number)} · ${esc(c.type)}</small>` },
+          { h: 'Contact', f: (c) => esc(c.contact || '—') },
+          { h: 'E-mail', f: (c) => esc(c.email || '—') },
+          { h: 'Téléphone', f: (c) => esc(c.phone || '—') },
+          { h: 'NIF / STAT', f: (c) => esc([c.nif, c.stat].filter(Boolean).join(' / ') || '—') },
+          { h: '', f: (c) => (W('crm') ? btn('Modifier', 'editClient', { id: c.id }) : '') }
+        ], { textOf: (c) => [c.name, c.contact, c.email, c.phone, c.nif, c.stat].join(' '), empty: 'Aucun client. Convertissez un prospect ou créez un client.' });
+      }
+      const q = UI.q.trim().toLowerCase();
+      const leads = S.leads.filter((l) => !q || [l.name, l.company, l.need].join(' ').toLowerCase().includes(q));
+      const card = (l) => {
+        const closed = D.LEAD_CLOSED.includes(l.stage);
+        const cl = byId(S.clients, l.clientId);
+        return `<div class="lead"><strong>${esc(l.name)}</strong><small>${esc(l.company || 'Particulier')}${l.source ? ' · ' + esc(l.source) : ''}</small><p>${esc(l.need || '')}</p>
+          ${cl ? `<span class="badge ok">Client : ${esc(cl.number)}</span>` : (W('crm') ? btn('Convertir en client', 'convertLead', { id: l.id }) : '')}
+          ${W('crm') && !closed ? `<div class="gap"><select data-change="moveLead" data-id="${l.id}" aria-label="Étape">${D.LEAD_STAGES.map((s) => `<option value="${esc(s)}" ${s === l.stage ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>` : `<div class="gap">${statusBadge(l.stage)}</div>`}</div>`;
+      };
+      return `<div class="kanban">${D.LEAD_STAGES.map((st) => { const items = leads.filter((l) => l.stage === st); return `<div class="col"><h3>${esc(st)} · ${items.length}</h3>${items.map(card).join('')}</div>`; }).join('')}</div>`;
+    }
+  };
+};
+
+PAGES.catalogue = () => ({
+  title: 'Catalogue', sub: 'Applications standard, prestations sur mesure, maintenance et support. Une application peut être vendue à plusieurs clients.',
+  actions: W('catalogue') ? '<button class="primary" data-act="newProduct">+ Produit</button>' : '', search: true,
+  body: () => table(S.products, [
+    { h: 'Nom', f: (p) => `<strong>${esc(p.name)}</strong><br><small class="mu">${esc(p.identifiant)}</small>` },
+    { h: 'Type', f: (p) => esc(p.type) },
+    { h: 'Catégorie', f: (p) => esc(p.category || '—') },
+    { h: 'Prix', f: (p) => money(p.price) },
+    { h: 'Licence', f: (p) => esc(p.licenseType || '—') },
+    { h: 'Statut', f: (p) => statusBadge(p.status) },
+    { h: '', f: (p) => (W('catalogue') ? `<div class="row">${btn('Modifier', 'editProduct', { id: p.id })}${btn(p.status === 'actif' ? 'Désactiver' : 'Activer', 'toggleProduct', { id: p.id })}</div>` : '') }
+  ], { textOf: (p) => [p.name, p.identifiant, p.type, p.category].join(' '), empty: 'Aucun produit dans le catalogue.' })
+});
+
+function quoteRowActions(q) {
+  if (!W('ventes')) return btn('Imprimer', 'printQuote', { id: q.id });
+  const b = [];
+  if (q.status === 'brouillon') b.push(btn('Envoyer', 'quoteStatus', { id: q.id, status: 'envoyé' }));
+  if (q.status === 'envoyé') { b.push(btn('Accepté', 'quoteStatus', { id: q.id, status: 'accepté' })); b.push(btn('Refusé', 'quoteStatus', { id: q.id, status: 'refusé' })); }
+  if (q.status === 'refusé') b.push(btn('Réviser', 'quoteStatus', { id: q.id, status: 'brouillon' }));
+  if (q.status === 'accepté' && !S.orders.some((o) => o.quoteId === q.id)) b.push(btn('Créer la commande', 'quoteOrder', { id: q.id }));
+  b.push(btn('Imprimer', 'printQuote', { id: q.id }));
+  return `<div class="row">${b.join('')}</div>`;
+}
+function orderRowActions(o) {
+  if (!W('ventes')) return '';
+  const s = D.orderSummary(S, o.id); const b = [];
+  const hasInv = S.invoices.some((i) => i.orderId === o.id);
+  if (!hasInv && o.depositPct > 0) b.push(btn('Facture d’acompte', 'orderInvoice', { id: o.id, type: 'acompte' }));
+  if (s.toInvoice > EPS_UI) b.push(btn('Facturer le reste', 'orderInvoice', { id: o.id, type: 'solde' }));
+  if (o.status === 'confirmée') b.push(btn('En production', 'orderStatus', { id: o.id, status: 'en production' }));
+  if (o.status === 'en production') b.push(btn('Livrée', 'orderStatus', { id: o.id, status: 'livrée' }));
+  return `<div class="row">${b.join('')}</div>`;
+}
+const EPS_UI = 0.005;
+function invoiceRowActions(i) {
+  const due = D.invoiceDue(S, i); const net = D.invoiceNet(S, i); const b = [];
+  if (W('ventes') && due > EPS_UI) b.push(btn('Paiement', 'invoicePay', { id: i.id }));
+  if (W('ventes') && net > EPS_UI) b.push(btn('Avoir', 'invoiceCredit', { id: i.id }));
+  b.push(btn('Imprimer', 'printInvoice', { id: i.id }));
+  return `<div class="row">${b.join('')}</div>`;
+}
+function paymentRowActions(p) {
+  if (p.status !== 'en attente') return '';
+  const b = [];
+  if (W('paiements')) { b.push(btn('Confirmer', 'paymentConfirm', { id: p.id })); b.push(btn('Rejeter', 'paymentReject', { id: p.id })); }
+  return `<div class="row">${b.join('') || '<span class="mu">Validation réservée à la direction</span>'}</div>`;
+}
+
+PAGES.ventes = () => {
+  const t = UI.tab;
+  const tabs = [['devis', 'Devis'], ['commandes', 'Commandes'], ['factures', 'Factures'], ['paiements', 'Paiements'], ['avoirs', 'Avoirs']]
+    .map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="ventesTab" data-v="${k}">${l}</button>`).join('');
+  const actions = W('ventes') && t === 'devis' ? '<button class="primary" data-act="quoteNew">+ Devis</button>' : '';
+  const bodies = {
+    devis: () => table(S.quotes, [
+      { h: 'Numéro', f: (q) => `<strong>${esc(q.number)}</strong>${q.revisions ? `<br><small class="mu">révision ${q.revisions}</small>` : ''}` },
+      { h: 'Client', f: (q) => esc(clientName(q.clientId)) },
+      { h: 'Date', f: (q) => dateFr(q.createdAt) },
+      { h: 'Total', f: (q) => money(q.total) },
+      { h: 'Statut', f: (q) => statusBadge(q.status) },
+      { h: 'Actions', f: quoteRowActions }
+    ], { textOf: (q) => [q.number, clientName(q.clientId), q.status].join(' '), empty: 'Aucun devis. Créez-en un depuis un client.' }),
+    commandes: () => table(S.orders, [
+      { h: 'Numéro', f: (o) => `<strong>${esc(o.number)}</strong><br><small class="mu">devis ${esc(o.quoteNumber)}</small>` },
+      { h: 'Client', f: (o) => esc(clientName(o.clientId)) },
+      { h: 'Total', f: (o) => money(o.total) },
+      { h: 'Facturé', f: (o) => money(D.orderSummary(S, o.id).invoiced) },
+      { h: 'Encaissé', f: (o) => money(D.orderSummary(S, o.id).paid) },
+      { h: 'Solde dû', f: (o) => money(D.orderSummary(S, o.id).due) },
+      { h: 'Statut', f: (o) => statusBadge(o.status) },
+      { h: 'Actions', f: orderRowActions }
+    ], { textOf: (o) => [o.number, o.quoteNumber, clientName(o.clientId), o.status].join(' '), empty: 'Aucune commande. Acceptez un devis puis créez la commande.' }),
+    factures: () => table(S.invoices, [
+      { h: 'Numéro', f: (i) => `<strong>${esc(i.number)}</strong><br><small class="mu">${esc(i.type)}</small>` },
+      { h: 'Client', f: (i) => esc(clientName(i.clientId)) },
+      { h: 'Montant net', f: (i) => money(D.invoiceNet(S, i)) },
+      { h: 'Encaissé', f: (i) => money(D.invoicePaid(S, i.id)) },
+      { h: 'Dû', f: (i) => money(D.invoiceDue(S, i)) },
+      { h: 'Échéance', f: (i) => dateFr(i.dueDate) },
+      { h: 'Actions', f: invoiceRowActions }
+    ], { textOf: (i) => [i.number, i.type, clientName(i.clientId)].join(' '), empty: 'Aucune facture émise.' }),
+    paiements: () => table(S.payments, [
+      { h: 'Numéro', f: (p) => `<strong>${esc(p.number)}</strong><br><small class="mu">${dateFr(p.createdAt)}</small>` },
+      { h: 'Facture', f: (p) => esc((byId(S.invoices, p.invoiceId) || {}).number || '—') },
+      { h: 'Montant', f: (p) => money(p.amount) },
+      { h: 'Mode', f: (p) => esc(p.method) },
+      { h: 'Référence', f: (p) => esc(p.reference || '—') },
+      { h: 'Statut', f: (p) => statusBadge(p.status) + (p.rejectReason ? `<br><small class="mu">${esc(p.rejectReason)}</small>` : '') },
+      { h: 'Actions', f: paymentRowActions }
+    ], { textOf: (p) => [p.number, p.method, p.reference, p.status].join(' '), empty: 'Aucun paiement déclaré.' }),
+    avoirs: () => table(S.credits, [
+      { h: 'Numéro', f: (c) => `<strong>${esc(c.number)}</strong>` },
+      { h: 'Facture', f: (c) => esc((byId(S.invoices, c.invoiceId) || {}).number || '—') },
+      { h: 'Montant', f: (c) => money(c.amount) },
+      { h: 'Motif', f: (c) => esc(c.reason) },
+      { h: 'Date', f: (c) => dateFr(c.issuedAt) }
+    ], { textOf: (c) => [c.number, c.reason].join(' '), empty: 'Aucun avoir.' })
+  };
+  return { title: 'Ventes', sub: 'Montants facturés, encaissés et soldes dus sont séparés. Une facture émise ne se modifie pas : on passe par un avoir.', tabs, actions, search: true, body: bodies[t] || bodies.devis };
+};
+
+PAGES.projets = () => ({
+  title: 'Projets', sub: 'Circuit B : conception et développement sur mesure. Les garde-fous financiers bloquent certaines étapes tant que l’acompte ou le solde n’est pas encaissé.',
+  actions: W('projets') ? '<button class="primary" data-act="projectNew">+ Projet</button>' : '', search: true,
+  body: () => table(S.projects, [
+    { h: 'Projet', f: (p) => `<strong>${esc(p.name)}</strong><br><small class="mu">${esc(p.number)}</small>` },
+    { h: 'Client', f: (p) => (p.personal ? '<span class="badge info">Personnel</span>' : esc(clientName(p.clientId))) },
+    { h: 'Commande', f: (p) => { if (p.personal) return '—'; const o = byId(S.orders, p.orderId); return o ? esc(o.number) : '<span class="badge warn">non liée</span>'; } },
+    { h: 'Étape', f: (p) => `<span class="badge info">${esc(p.stage)}</span>` },
+    { h: 'Échéance', f: (p) => dateFr(p.deadline) },
+    { h: 'Actions', f: (p) => `<div class="row">${btn('Détail', 'projectDetail', { id: p.id })}${W('projets') && p.stage !== D.PROJECT_STAGES[D.PROJECT_STAGES.length - 1] ? btn('Étape suivante', 'projectAdvance', { id: p.id }) : ''}</div>` }
+  ], { textOf: (p) => [p.name, p.number, p.stage].join(' '), empty: 'Aucun projet.' })
+});
+
+function filterBar(scope, selects) {
+  return `<div class="row" style="margin:8px 0">${selects.map((s) => `<select data-change="filter" data-scope="${scope}" data-key="${s.key}" aria-label="${esc(s.label)}" style="max-width:230px">${s.options.map(([v, l]) => `<option value="${esc(v)}" ${String(UI.filters[scope][s.key] || '') === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('')}</div>`;
+}
+function applyApps() {
+  const f = UI.filters.apps;
+  const cnt = (a) => UI.appCounts[a.productId] || { active: 0, revoked: 0 };
+  const list = (UI.apps || []).filter((a) => !f.status || (f.status === 'actif' ? a.status === 'active' : a.status !== 'active'));
+  const sorters = {
+    nom: (a, b) => a.name.localeCompare(b.name, 'fr'),
+    actives: (a, b) => cnt(b).active - cnt(a).active || a.name.localeCompare(b.name, 'fr'),
+    revoquees: (a, b) => cnt(b).revoked - cnt(a).revoked || a.name.localeCompare(b.name, 'fr'),
+    recent: (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+  };
+  return list.slice().sort(sorters[f.sort] || sorters.nom);
+}
+function applyLicences() {
+  const f = UI.filters.lic;
+  const list = S.licenseRegister.filter((l) => (!f.status || l.status === f.status) && (!f.product || l.productId === f.product));
+  const sorters = {
+    client: (a, b) => a.customerName.localeCompare(b.customerName, 'fr'),
+    recent: (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')),
+    expiration: (a, b) => String(a.expiresAt || '9999').localeCompare(String(b.expiresAt || '9999'))
+  };
+  return list.slice().sort(sorters[f.sort] || sorters.client);
+}
+const APP_FILTERS = [
+  { key: 'status', label: 'Statut', options: [['', 'Tous les statuts'], ['actif', 'Actives'], ['inactif', 'Inactives']] },
+  { key: 'sort', label: 'Tri', options: [['nom', 'Nom A → Z'], ['actives', 'Licences actives ↓'], ['revoquees', 'Révoquées ↓'], ['recent', 'Plus récentes']] }
+];
+PAGES.applications = () => {
+  const canW = W('licences');
+  const apps = UI.apps;
+  const head = `<div class="card"><h2>Catalogue des applications · Worker/D1</h2><p class="note">Enregistrer ici une application crée son éligibilité Trial automatique de 72 h. Le compteur Trial démarre uniquement à la première activation en ligne côté application cliente. Trial n’est pas une licence commerciale à créer manuellement.</p><div class="row">${localStorage.getItem(VAULT.tokenKey) ? btn('+ Enregistrer une application', 'appRegister') + btn('Actualiser', 'refreshApps') : ''}</div></div>`;
+  if (!apps) return { title: 'Applications', sub: 'Applications enregistrées dans le Worker et licences émises pour chacune.', actions: '', search: false,
+    body: () => head + `<p class="mu">${localStorage.getItem(VAULT.tokenKey) ? 'Appuyez sur Actualiser.' : 'Enregistrez d’abord le jeton administrateur dans Licences.'}</p>` };
+  return { title: 'Applications', sub: 'Applications enregistrées dans le Worker et licences émises pour chacune.', actions: '', search: true,
+    body: () => head + filterBar('apps', APP_FILTERS) + table(applyApps(), [
+      { h: 'Application', f: (a) => `<strong>${esc(a.name)}</strong><br><small class="mu">${esc(a.productId)}</small>` },
+      { h: 'Statut', f: (a) => statusBadge(a.status === 'active' ? 'actif' : 'inactif') },
+      { h: 'Licences actives', f: (a) => String((UI.appCounts[a.productId] || {}).active || 0) },
+      { h: 'Révoquées', f: (a) => String((UI.appCounts[a.productId] || {}).revoked || 0) },
+      { h: '', f: (a) => (canW ? `<div class="row">${btn('Renommer', 'appRename', { id: a.productId })}${btn(a.status === 'active' ? 'Désactiver' : 'Activer', 'toggleApp', { id: a.productId })}${btn('Supprimer', 'appDelete', { id: a.productId })}</div>` : '') }
+    ], { textOf: (a) => [a.name, a.productId].join(' '), empty: 'Aucune application dans le Worker.' })
+  };
+};
+PAGES.admin = () => {
+  const c = S.company; const ro = !W('admin'); const dis = ro ? 'disabled' : '';
+  const RES_LABEL = D.RESOURCES;
+  const matrix = `<div class="tablewrap"><table><thead><tr><th>Profil</th>${RES_LABEL.map((r) => `<th>${esc(r)}</th>`).join('')}</tr></thead><tbody>${D.ROLES.map((role) => `<tr><td>${esc(role)}</td>${RES_LABEL.map((r) => { const p = (D.PERMS[role] || {})[r] || ''; return `<td>${p === 'rw' ? 'L + É' : p === 'r' ? 'L' : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="note">L = lecture, É = écriture. Les droits sont vérifiés dans la couche domaine à chaque opération.</p>`;
+  const counters = Object.entries(S.counters).sort().map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
+  return {
+    title: 'Administration', sub: 'Entreprise, utilisateurs, profils, numérotation et sauvegardes.', actions: '', search: false,
+    body: () => `
+      <div class="grid2">
+        <div class="card"><h2>Entreprise</h2>
+          <form data-form="company"><div class="formgrid">
+            ${[['name', 'Nom'], ['nif', 'NIF'], ['stat', 'Numéro STAT'], ['address', 'Adresse'], ['phone', 'Téléphone'], ['email', 'E-mail']].map(([n, l]) => `<label>${l}<input name="${n}" value="${esc(c[n] || '')}" ${dis}></label>`).join('')}
+          </div><div class="row gap">${ro ? '' : '<button class="primary">Enregistrer</button>'}</div></form>
+        </div>
+        <div class="card"><h2>Modes de paiement</h2>
+          <div class="row">${S.paymentModes.map((m) => `<span class="badge info">${esc(m)}</span>`).join('')}</div>
+          ${ro ? '' : '<form data-form="paymentMode" class="row gap"><input name="name" placeholder="Nouveau mode" required style="max-width:240px"><button class="small">Ajouter</button></form>'}
+          <p class="note gap">MVola : validation manuelle obligatoire. BNI et Visa seront ajoutés plus tard.</p>
+        </div>
+      </div>
+      <div class="card"><h2>Utilisateurs et profils</h2>
+        ${table(S.users, [
+          { h: 'Nom', f: (u) => esc(u.name) },
+          { h: 'Profil', f: (u) => esc(u.role) },
+          { h: 'Session', f: (u) => (u.id === S.activeUserId ? '<span class="badge ok">Actif</span>' : '') }
+        ], { textOf: (u) => [u.name, u.role].join(' '), empty: 'Aucun utilisateur.' })}
+        <p class="note">Le profil actif se choisit en haut de l’écran. Ce sélecteur est local : il ne remplace pas une authentification serveur.</p>
+        ${ro ? '' : '<form data-form="user" class="row gap"><input name="name" placeholder="Nom" required style="max-width:240px"><select name="role" style="max-width:240px">' + D.ROLES.map((r) => `<option>${esc(r)}</option>`).join('') + '</select><button class="small">Ajouter</button></form>'}
+      </div>
+      <div class="card"><h2>Matrice des droits</h2>${matrix}</div>
+      <div class="card"><h2>Numérotation</h2>${counters ? `<div class="tablewrap"><table><thead><tr><th>Série</th><th>Dernier numéro</th></tr></thead><tbody>${counters}</tbody></table></div>` : '<p class="mu">Aucun document numéroté.</p>'}</div>
+      <div class="card"><h2>Sauvegarde et données</h2>
+        <p class="note">Les exports locaux sont désormais chiffrés AES-256-GCM et protégés par PIN 4 chiffres. Les anciennes sauvegardes JSON restent importables. Attention : le stockage de travail de cette application dans le navigateur reste actuellement non chiffré.</p>
+        <div class="row">
+          <button data-act="exportJson">Sauvegarde locale chiffrée</button>
+          ${ro ? '' : '<button data-act="importPick">Importer une sauvegarde</button><button data-act="loadDemo">Charger la démonstration</button><button data-act="resetData">Effacer les données locales</button>'}
+        </div></div>`
+  };
+};
+
+PAGES.journal = () => ({
+  title: 'Journal d’audit', sub: 'Chaque opération enregistre l’utilisateur, le profil, l’action et l’objet concerné.', actions: '', search: true,
+  body: () => table([...S.audit].reverse(), [
+    { h: 'Date et heure', f: (a) => esc(new Date(a.at).toLocaleString('fr-FR')) },
+    { h: 'Utilisateur', f: (a) => esc(a.user) },
+    { h: 'Profil', f: (a) => esc(a.role) },
+    { h: 'Action', f: (a) => esc(a.action) },
+    { h: 'Entité', f: (a) => esc(a.entity) },
+    { h: 'Libellé', f: (a) => esc(a.label) }
+  ], { textOf: (a) => [a.user, a.action, a.entity, a.label].join(' '), empty: 'Journal vide.' })
+});
+
+/* ===================== PHASE 2 : PAGES ===================== */
+const CSV_SEP = ';';
+function toCsv(headers, rows) {
+  const cell = (v) => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return '\uFEFF' + [headers, ...rows].map((r) => r.map(cell).join(CSV_SEP)).join('\r\n');
+}
+function downloadText(name, text, type = 'text/csv') {
+  const blob = new Blob([text], { type: type + ';charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const projectName = (id) => { const p = byId(S.projects, id); return p ? p.name : '—'; };
+const userName = (id) => { const u = byId(S.users, id); return u ? u.name : 'Non assigné'; };
+const taskBadge = (st) => statusBadge(st === 'Terminé' ? 'Terminé' : st === 'Bloqué' ? 'Bloqué' : st === 'En cours' ? 'En cours' : 'À faire');
+
+PAGES.production = () => {
+  const view = UI.prodView || 'kanban';
+  const pid = UI.prodProject || '';
+  const tabs = `<button class="${view === 'kanban' ? 'on' : ''}" data-act="prodView" data-v="kanban">Kanban</button><button class="${view === 'liste' ? 'on' : ''}" data-act="prodView" data-v="liste">Liste</button>`;
+  const actions = `<select data-change="prodProject" aria-label="Projet" style="max-width:240px"><option value="">Tous les projets</option>${S.projects.map((p) => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${W('projets') ? '<button class="primary" data-act="newTask">+ Tâche</button>' : ''}`;
+  return {
+    title: 'Production', sub: 'Tâches, responsables, priorités, dépendances et blocages. Une tâche dépendante ne peut pas être terminée avant sa prérequise.',
+    tabs, actions, search: true,
+    body: () => {
+      const q = UI.q.trim().toLowerCase();
+      const tasks = S.tasks.filter((t) => (!pid || t.projectId === pid) && (!q || [t.title, t.responsable, projectName(t.projectId)].join(' ').toLowerCase().includes(q)));
+      if (view === 'liste') {
+        return table(tasks, [
+          { h: 'Tâche', f: (t) => `<strong>${esc(t.title)}</strong><br><small class="mu">${esc(t.number)} · ${esc(projectName(t.projectId))}</small>` },
+          { h: 'Responsable', f: (t) => esc(t.responsable || '—') },
+          { h: 'Priorité', f: (t) => statusBadge(t.priority === 'Haute' ? 'retard' : t.priority === 'Moyenne' ? 'attente' : 'info') + ` <small class="mu">${esc(t.priority)}</small>` },
+          { h: 'Échéance', f: (t) => dateFr(t.deadline) },
+          { h: 'Dépendance', f: (t) => (t.dependsOn ? esc((byId(S.tasks, t.dependsOn) || {}).title || '—') : '—') },
+          { h: 'Statut', f: (t) => taskBadge(t.status) + (t.blocage ? `<br><small class="mu">${esc(t.blocage)}</small>` : '') },
+          { h: 'Changer', f: (t) => (W('projets') ? `<select data-change="taskStatus" data-id="${t.id}" aria-label="Statut">${D.TASK_STATUS.map((s) => `<option ${s === t.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>` : '') }
+        ], { textOf: (t) => [t.title, t.responsable, t.status].join(' '), empty: 'Aucune tâche. Créez-en une depuis un projet.' });
+      }
+      const card = (t) => {
+        const dep = t.dependsOn ? byId(S.tasks, t.dependsOn) : null;
+        const blocked = dep && dep.status !== 'Terminé';
+        return `<div class="lead"><strong>${esc(t.title)}</strong><small>${esc(projectName(t.projectId))} · ${esc(t.responsable || 'Sans responsable')}</small>
+          <div class="gap">${statusBadge(t.priority)} ${t.deadline ? `<span class="mu">Échéance ${dateFr(t.deadline)}</span>` : ''}</div>
+          ${dep ? `<p class="mu">Dépend de : ${esc(dep.title)}${blocked ? ' (non terminée)' : ''}</p>` : ''}
+          ${t.blocage ? `<p class="mu">Blocage : ${esc(t.blocage)}</p>` : ''}
+          ${W('projets') ? `<div class="gap"><select data-change="taskStatus" data-id="${t.id}" aria-label="Statut">${D.TASK_STATUS.map((s) => `<option ${s === t.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>` : `<div class="gap">${taskBadge(t.status)}</div>`}</div>`;
+      };
+      return `<div class="kanban">${D.TASK_STATUS.map((st) => { const items = tasks.filter((t) => t.status === st); return `<div class="col"><h3>${esc(st)} · ${items.length}</h3>${items.map(card).join('')}</div>`; }).join('')}</div>`;
+    }
+  };
+};
+
+PAGES.livraisons = () => ({
+  title: 'Livraisons', sub: 'Chaque livraison suit 8 étapes. Un APK ou des sources sont requis pour le contrôle technique, un procès-verbal pour la réception. Une livraison n’est jamais déclarée terminée sans contrôle.',
+  actions: W('projets') ? '<button class="primary" data-act="newDelivery">+ Livraison</button>' : '', search: true,
+  body: () => table(S.deliveries, [
+    { h: 'Livraison', f: (d) => `<strong>${esc(d.number)}</strong><br><small class="mu">${esc(d.version)}</small>` },
+    { h: 'Projet', f: (d) => esc(projectName(d.projectId)) },
+    { h: 'Étape', f: (d) => (d.status === 'en cours' ? esc(D.DELIVERY_STEPS[d.step]) : '—') },
+    { h: 'Avancement', f: (d) => `${d.steps.filter((s) => s.done).length} / ${D.DELIVERY_STEPS.length}` },
+    { h: 'Statut', f: (d) => statusBadge(d.status === 'en cours' ? 'en cours' : d.status) },
+    { h: '', f: (d) => btn('Détail', 'deliveryDetail', { id: d.id }) }
+  ], { textOf: (d) => [d.number, d.version, projectName(d.projectId), d.status].join(' '), empty: 'Aucune livraison. Créez-en une pour un projet.' })
+});
+
+PAGES.support = () => {
+  const st = D.supportStats ? D.supportStats(S, new Date()) : { open: 0, late: 0, avgSatisfaction: null };
+  return {
+    title: 'Support et maintenance', sub: 'Chaque ticket est relié à un client, et s’il y a lieu à un produit et à un projet. Les délais suivent la priorité.',
+    actions: W('support') ? '<button class="primary" data-act="newTicket">+ Ticket</button>' : '', search: true,
+    body: () => `
+      <div class="kpis">
+        <div class="kpi"><span>Tickets ouverts</span><strong>${st.open}</strong></div>
+        <div class="kpi ${st.late ? 'bad' : ''}"><span>En retard</span><strong>${st.late}</strong></div>
+        <div class="kpi ok"><span>Satisfaction moyenne</span><strong>${st.avgSatisfaction === null ? '—' : st.avgSatisfaction + ' / 5'}</strong></div>
+      </div>
+      ${table(S.tickets, [
+        { h: 'Ticket', f: (t) => `<strong>${esc(t.title)}</strong><br><small class="mu">${esc(t.number)} · ${esc(clientName(t.clientId))}${t.projectId ? ' · ' + esc(projectName(t.projectId)) : ''}</small>` },
+        { h: 'Priorité', f: (t) => `<span class="badge info">${esc(t.priority)}</span>` },
+        { h: 'Échéance', f: (t) => `${new Date(t.dueAt).toLocaleString('fr-FR')} ${D.isTicketLate ? (D.isTicketLate(t, new Date()) ? '<span class="badge danger">En retard</span>' : '') : ''}` },
+        { h: 'Statut', f: (t) => statusBadge(t.status) },
+        { h: 'Assigné à', f: (t) => (W('support') ? `<select data-change="ticketAssign" data-id="${t.id}" aria-label="Assigné"><option value="">Non assigné</option>${S.users.map((u) => `<option value="${esc(u.id)}" ${u.id === t.assignee ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select>` : esc(userName(t.assignee))) },
+        { h: 'Actions', f: (t) => supportActions(t) }
+      ], { textOf: (t) => [t.number, t.title, clientName(t.clientId), t.status, t.priority].join(' '), empty: 'Aucun ticket.' })}`
+  };
+};
+function supportActions(t) {
+  if (!W('support')) return '';
+  const b = [btn('Commenter', 'ticketComment', { id: t.id })];
+  if (['ouvert', 'en cours', 'en attente client'].includes(t.status)) b.push(btn('Résoudre', 'ticketResolve', { id: t.id }));
+  if (t.status === 'résolu') { b.push(btn('Clore', 'ticketClose', { id: t.id })); b.push(btn('Réouvrir', 'ticketReopen', { id: t.id })); }
+  if (['résolu', 'clos'].includes(t.status)) b.push(btn(t.satisfaction ? `Satisfaction ${t.satisfaction}/5` : 'Noter la satisfaction', 'ticketRate', { id: t.id }));
+  return `<div class="row">${b.join('')}</div>`;
+}
+
+PAGES.renouvellement = () => {
+  const today = D.isoDay();
+  const in30 = D.isoDay(new Date(Date.now() + 30 * 864e5));
+  const expiring = S.licenses.filter((l) => l.status === 'active' && l.expiresAt && l.expiresAt >= today && l.expiresAt <= in30);
+  const inactive = D.inactiveClients(S, new Date(), 180);
+  return {
+    title: 'Renouvellement et fidélisation', sub: 'Alertes avant expiration, relances commerciales et clients inactifs (plus de 180 jours sans commande ni ticket).',
+    actions: W('ventes') ? '<button class="primary" data-act="newRelance">+ Relance</button>' : '', search: true,
+    body: () => `
+      <div class="card"><h2>Licences expirant dans les 30 jours</h2>
+        ${table(expiring, [
+          { h: 'Produit', f: (l) => esc(l.product) },
+          { h: 'Licence', f: (l) => esc(l.type) },
+          { h: 'Expiration', f: (l) => dateFr(l.expiresAt) }
+        ], { textOf: (l) => [l.product, l.type].join(' '), empty: 'Aucune licence n’expire dans les 30 jours (ou aucune licence reçue du serveur).' })}
+      </div>
+      <div class="card"><h2>Relances</h2>
+        ${table(S.relances, [
+          { h: 'Client', f: (r) => esc(clientName(r.clientId)) },
+          { h: 'Motif', f: (r) => esc(r.note) },
+          { h: 'Échéance', f: (r) => dateFr(r.dueDate) },
+          { h: 'Statut', f: (r) => statusBadge(r.done ? 'Faite' : 'À faire') },
+          { h: '', f: (r) => (W('ventes') ? btn(r.done ? 'Rouvrir' : 'Marquer faite', 'relanceToggle', { id: r.id }) : '') }
+        ], { textOf: (r) => [clientName(r.clientId), r.note].join(' '), empty: 'Aucune relance enregistrée.' })}
+      </div>
+      <div class="card"><h2>Clients inactifs (plus de 180 jours)</h2>
+        ${table(inactive, [
+          { h: 'Client', f: (x) => esc(x.client.name) },
+          { h: 'Dernière activité', f: (x) => dateFr(x.last) },
+          { h: '', f: (x) => (W('ventes') ? btn('Créer une relance', 'relanceFor', { id: x.client.id }) : '') }
+        ], { textOf: (x) => x.client.name, empty: 'Aucun client inactif.' })}
+      </div>`
+  };
+};
+
+PAGES.reporting = () => {
+  const now = new Date();
+  const par = D.pareto(S);
+  const months = D.salesByMonth(S, now, 12);
+  const maxM = Math.max(1, ...months.map((m) => m.value));
+  const methods = D.paymentsByMethod(S);
+  const tops = D.topClients(S, 5);
+  return {
+    title: 'Reporting', sub: 'Analyses calculées à partir des données réelles. La valeur commandée n’est pas un encaissement : les deux sont séparés.',
+    actions: `<button data-act="exportCsv" data-v="pareto">Exporter Pareto</button><button data-act="exportCsv" data-v="ventes">Exporter ventes</button><button data-act="exportCsv" data-v="paiements">Exporter paiements</button><button data-act="exportCsv" data-v="tickets">Exporter tickets</button>`,
+    search: false,
+    body: () => `
+      <div class="grid2">
+        <div class="card"><h2>Pareto des produits (valeur commandée)</h2>
+          ${table(par, [
+            { h: 'Produit', f: (r) => esc(r.name) },
+            { h: 'Valeur', f: (r) => money(r.value) },
+            { h: 'Part', f: (r) => `${r.share} %` },
+            { h: 'Cumul', f: (r) => `${r.cumShare} %` }
+          ], { textOf: (r) => r.name, empty: 'Aucune commande : le Pareto apparaîtra après la première commande.' })}
+        </div>
+        <div class="card"><h2>Encaissements par mode</h2>
+          ${table(methods, [
+            { h: 'Mode', f: (m) => esc(m.method) },
+            { h: 'Confirmé', f: (m) => money(m.confirmed) },
+            { h: 'En attente', f: (m) => money(m.pending) },
+            { h: 'Rejeté', f: (m) => money(m.rejected) }
+          ], { textOf: (m) => m.method, empty: 'Aucun paiement.' })}
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Ventes nettes des 12 derniers mois</h2>
+          ${months.map((m) => `<div class="row" style="margin:4px 0"><span class="mu" style="width:70px">${esc(m.month)}</span><div style="flex:1;background:var(--bd);border-radius:6px;height:14px;overflow:hidden"><div style="height:100%;width:${Math.round(m.value / maxM * 100)}%;background:var(--grad)"></div></div><span style="min-width:120px;text-align:right">${money(m.value)}</span></div>`).join('')}
+        </div>
+        <div class="card"><h2>Top 5 clients (valeur commandée)</h2>
+          ${table(tops, [
+            { h: 'Client', f: (x) => esc(x.client.name) },
+            { h: 'Valeur', f: (x) => money(x.value) }
+          ], { textOf: (x) => x.client.name, empty: 'Aucune commande.' })}
+        </div>
+      </div>`
+  };
+};
+
+/* ===================== LICENCES : jeton et registre ===================== */
+const VAULT = { db: 'asu_vault', store: 'keys', tokenKey: 'asu_admin_token_enc' };
+function openVaultDb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(VAULT.db, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(VAULT.store);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function vaultKey() {
+  const db = await openVaultDb();
+  const existing = await new Promise((res, rej) => {
+    const q = db.transaction(VAULT.store, 'readonly').objectStore(VAULT.store).get('aes');
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+  if (existing) { db.close(); return existing; }
+  // Clé non exportable : elle reste dans le navigateur et ne peut pas être copiée hors de l'appareil
+  const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  await new Promise((res, rej) => {
+    const t = db.transaction(VAULT.store, 'readwrite');
+    t.objectStore(VAULT.store).put(key, 'aes');
+    t.oncomplete = () => res(); t.onerror = () => rej(t.error);
+  });
+  db.close();
+  return key;
+}
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function seal(text) {
+  const key = await vaultKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(String(text)));
+  return { iv: b64(iv), data: b64(ct) };
+}
+async function unseal(box) {
+  const key = await vaultKey();
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
+  return new TextDecoder().decode(pt);
+}
+async function saveAdminToken(token) { localStorage.setItem(VAULT.tokenKey, JSON.stringify(await seal(token))); }
+async function loadAdminToken() { const raw = localStorage.getItem(VAULT.tokenKey); return raw ? unseal(JSON.parse(raw)) : null; }
+function forgetAdminToken() { localStorage.removeItem(VAULT.tokenKey); }
+async function adminApi(path, opts = {}) {
+  const token = await loadAdminToken();
+  if (!token) throw new Error('Aucun jeton administrateur enregistré sur cet appareil.');
+  const r = await fetch(APP.WORKER + path, {
+    method: opts.method || 'GET', cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || ('Erreur HTTP ' + r.status));
+  return data;
+}
+function codeModal(code, name) {
+  showModal(`Code de licence · ${name || ''}`, `<p class="note">Code d’activation. Il est archivé chiffré dans Licences.</p>
+    <pre style="font-size:16px;letter-spacing:1px">${esc(code)}</pre>
+    <div class="row"><button class="primary" data-act="copyCode" data-code="${esc(code)}">Copier le code</button><button data-act="close">Fermer</button></div>`);
+}
+
+function r2Line(r2) {
+  if (!r2) return 'R2 : non renseigné par le worker';
+  if (r2.available) return `R2 : ${Math.round(r2.usedBytes / 1024 * 10) / 10} Ko dans ${r2.fileCount} fichier(s)`;
+  const why = { not_configured: 'bucket non lié au Worker', table_unavailable: 'migration 0008 non appliquée' };
+  return `R2 indisponible : ${why[r2.reason] || r2.reason}`;
+}
+function quotasCard(canW) {
+  const q = UI.quotas;
+  const head = `<div class="card"><h2>Quotas et consommation</h2>`;
+  if (!q) return head + `<p class="note">Non lus. Ces chiffres viennent du worker et demandent le jeton administrateur.</p>${canW && localStorage.getItem(VAULT.tokenKey) ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
+  const pct = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0);
+  const bar = (p) => `<div style="background:var(--bd);border-radius:6px;height:10px;overflow:hidden;margin:4px 0"><div style="height:100%;width:${p}%;background:${p >= 90 ? '#ef4444' : p >= 70 ? '#f59e0b' : 'var(--grad)'}"></div></div>`;
+  const ko = (n) => (n >= 1048576 ? `${Math.round(n / 1048576 * 100) / 100} Mo` : `${Math.round(n / 1024 * 10) / 10} Ko`);
+  const api = q.api || { totalRequests: 0, softLimit: 50000 };
+  const apiP = pct(api.totalRequests, api.softLimit);
+  return head + `
+    <div class="grid2">
+      <div><strong>Appels API du service</strong><div class="mu">${api.totalRequests} / ${api.softLimit} aujourd’hui</div>${bar(apiP)}<div class="mu">Activations ${api.activationRequests}, statuts ${api.statusRequests}, essais ${api.trialRequests}</div></div>
+      <div><strong>Stockage Cloud (sauvegardes)</strong><div class="mu">${ko(q.storage.usedBytes)} dans ${q.storage.snapshots} instantané(s)</div><div class="mu">Requêtes Cloud aujourd’hui : ${q.cloud.requestsToday}</div><div class="mu">${r2Line(q.r2)}</div></div>
+    </div>
+    <div class="gap">${table(q.licenses || [], [
+      { h: 'Client', f: (l) => esc(l.customerName) },
+      { h: 'Requêtes Cloud', f: (l) => `${l.requestsToday} / ${l.requestsDay}${bar(pct(l.requestsToday, l.requestsDay))}` },
+      { h: 'Stockage', f: (l) => `${ko(l.usedBytes)} / ${ko(l.maxBytes)}${bar(pct(l.usedBytes, l.maxBytes))}` }
+    ], { id: 'quotas-licences', textOf: (l) => l.customerName, empty: 'Aucune licence avec le Cloud activé.' })}</div>
+    <p class="note gap">Compte Cloudflare, formule Free. Limites à confirmer dans votre tableau de bord Cloudflare : 100 000 requêtes Workers par jour ; D1 : 5 millions de lignes lues et 100 000 écritures par jour, 5 Go de stockage. Ces chiffres ne sont pas encore lus automatiquement depuis Cloudflare.</p>
+    ${canW ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
+}
+
+PAGES.activation = () => {
+  const meta=appLicenseMeta(),active=!!localStorage.getItem(APP.LICENSE_TOKEN);
+  return {title:'Activation AppForge',sub:'Essai 72 h, activation client et contrôle du statut auprès du Worker V3.',actions:'',search:false,body:()=>`
+    <div class="grid2"><div class="card"><h2>État de l’accès</h2><p>${active?'<span class="badge ok">Preuve enregistrée sur cet appareil</span>':'<span class="badge warn">Non activé</span>'}</p><p><strong>${esc(meta.licenseType||meta.kind||'Aucun accès')}</strong></p><p class="mu">Expiration : ${esc(meta.expiresAt||'—')} · Dernière vérification : ${esc(meta.checkedAt||'—')}</p><div class="row">${btn('Vérifier le statut','appCheckStatus')}${active?btn('Désactiver cet appareil','appForgetLicense'):''}</div></div>
+    <div class="card"><h2>Démarrer l’essai gratuit</h2><p class="note">Essai 72 heures géré par le Worker et lié à cette installation. Une seule période selon l’identifiant appareil reconnu par le serveur.</p>${btn('Démarrer mon essai 72 h','appStartTrial')}</div></div>
+    <div class="card"><h2>Activer une licence</h2><form data-form="appActivate"><div class="formgrid"><label class="full">Code d’activation<input name="code" required minlength="12" maxlength="80" autocomplete="off" placeholder="APF-XXXXX-XXXXX-XXXXX-XXXXX"></label></div><footer class="actions"><button class="primary">Vérifier et activer</button></footer></form></div>
+    <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 72 h</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
+};
+PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'Sauvegarde chiffrée D1, fichiers binaires R2, quotas et restauration avec fusion contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
+ const m=appLicenseMeta();return `<div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled?'ok':'warn'}">${m.cloudEnabled?'Droit Cloud accordé':'Droit Cloud non confirmé'}</span></p><p class="mu">Plan : ${esc(m.licenseType||m.kind||'Non activé')} · Expiration : ${esc(m.expiresAt||'—')}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
+ <div class="card"><h2>Sauvegarde métier D1</h2><p class="note">Synchronisation des données métier (D1) : clients, projets, devis, commandes, etc. Chiffrement côté navigateur. Le PIN n’est jamais envoyé au Worker. La sauvegarde et la restauration restent manuelles avec ces boutons.</p>${pinInput('cloudPass','PIN de sauvegarde (4 chiffres)','••••')}<label>Confirmer le PIN (pour une nouvelle sauvegarde ou un envoi R2)<input id="cloudPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="off" placeholder="Confirme les 4 chiffres"></label><label>Ancienne phrase secrète (restauration d’une sauvegarde antérieure uniquement)<input id="cloudLegacyPassphrase" type="password" autocomplete="off" placeholder="Facultatif · ancien mot de passe"></label><div class="row gap">${btn('Fusionner depuis le Cloud','cloudMerge')}${btn('Envoyer une sauvegarde','cloudPush')}</div><p class="mu">Révision D1 connue : ${UI.cloudRevision}</p><p class="warnText">Sécurité : un PIN à 4 chiffres est faible pour un chiffrement de sauvegarde exportable. Conserve un appareil protégé et ne partage pas le PIN.</p></div>
+ <div class="card"><h2>Pièces jointes Cloud (R2)</h2><p class="note">Le transfert des pièces jointes est une option distincte. Désactivée par défaut. Quand elle est désactivée, les fichiers restent locaux pour les nouveaux transferts; les fichiers déjà stockés dans R2 ne sont pas supprimés et restent accessibles au téléchargement.</p><label class="row"><input id="cloudAttachmentsToggle" type="checkbox" style="width:auto" ${cloudPrefs().attachments?'checked':''}><span><strong>Synchroniser également les pièces jointes (R2)</strong><br><small>Autoriser l’envoi des nouveaux fichiers dans le Cloud</small></span></label><p class="note">Chiffrement navigateur AES-256-GCM + PBKDF2. Même PIN de 4 chiffres. Taille maximale Worker : 10 Mo par fichier. Suppression distante non disponible.</p><div class="row"><input id="r2File" type="file" style="max-width:360px" ${cloudPrefs().attachments?'':'disabled'}><button class="primary" data-act="cloudUpload" ${cloudPrefs().attachments?'':'disabled'}>Envoyer vers R2</button>${btn('Actualiser la liste','cloudFilesRefresh')}</div><div class="gap" id="r2Files">${cloudFileTable()}</div></div>
+ <div class="card"><h2>Migration des anciennes versions</h2><p class="note">Migration non exécutée (aucune tâche en arrière-plan). Lors d’une mise à jour, sauvegarder les données locales, convertir le format, vérifier les totaux et contrôler les fichiers avant validation. Les anciennes sauvegardes D1/R2 restent restaurables via le champ « Ancienne phrase secrète ». Aucune ancienne donnée ne sera supprimée automatiquement.</p><span class="badge warn">À préparer — aucune migration en cours</span></div><div class="card"><h2>Règles de restauration</h2><ul><li>La restauration fusionne les enregistrements par identifiant, sans écrasement silencieux.</li><li>En cas de conflit de révision HTTP 409, aucune écriture automatique n’est forcée.</li><li>Les fichiers R2 sont téléchargés séparément et leur empreinte SHA-256 est vérifiée.</li><li>Les sauvegardes D1 et fichiers R2 sont séparés : la liste des pièces jointes est conservée dans R2, sans suppression distante.</li></ul></div>`;
+ }});
+
+PAGES.licences = () => {
+  const saved = !!localStorage.getItem(VAULT.tokenKey);
+  const canW = W('licences');
+  const tokenCard = `<div class="card"><h2>Jeton administrateur · usage propriétaire privé</h2>
+    <p class="note">${saved ? 'Jeton administrateur enregistré localement. Utiliser uniquement dans un navigateur propriétaire privé.' : 'Aucun jeton enregistré. Ne jamais distribuer ce jeton dans un HTML client : un secret présent dans un navigateur n’est pas une authentification serveur sécurisée.'}</p>
+    <div class="row">${canW ? (saved ? btn('Oublier le jeton', 'forgetToken') + btn('Synchroniser les statuts', 'syncLicenses') : btn('Enregistrer le jeton', 'saveToken')) : ''}</div></div>`;
+  const createCard = canW && saved ? `<div class="card"><h2>Créer une licence</h2><p class="note">Le code est affiché une seule fois, puis archivé ici.</p><div class="row">${btn('+ Licence', 'newLicense')}</div></div>` : '';
+  const checkCard = `<div class="card"><h2>Worker licences</h2><p class="mu">${esc(APP.WORKER)}</p><div class="row"><button data-act="checkWorker">Vérifier la connexion</button></div><p id="wstatus" class="mu"></p><pre id="wraw" hidden></pre></div>`;
+  return {
+    title: 'Licences', sub: 'Registre des codes créés pour vos clients. Le worker reste la référence pour le statut.', actions: '', search: true,
+    body: () => `${quotasCard(canW)}${tokenCard}${createCard}
+      <div class="card"><h2>Registre des licences</h2><p class="note">Licences créées depuis ce navigateur. Le registre n’est visible que dans ce navigateur.</p>${filterBar('lic', [
+        { key: 'status', label: 'Statut', options: [['', 'Tous les statuts'], ['active', 'Actives'], ['revoked', 'Révoquées']] },
+        { key: 'product', label: 'Application', options: [['', 'Toutes les applications']].concat([...new Set(S.licenseRegister.map((l) => l.productId))].map((p) => [p, p])) },
+        { key: 'sort', label: 'Tri', options: [['client', 'Client A → Z'], ['recent', 'Plus récentes'], ['expiration', 'Expiration la plus proche']] }
+      ])}
+      ${table(applyLicences(), [
+        { h: 'Client', f: (l) => `<strong>${esc(l.customerName)}</strong><br><small class="mu">${esc(l.customerEmail || '')}</small>` },
+        { h: 'Application', f: (l) => esc(l.productId) },
+        { h: 'Type', f: (l) => esc(l.plan) },
+        { h: 'Créée', f: (l) => dateFr(l.createdAt) },
+        { h: 'Expire', f: (l) => dateFr(l.expiresAt) },
+        { h: 'Statut', f: (l) => statusBadge(l.status === 'active' ? 'actif' : 'révoquée') },
+        { h: 'Cloud', f: (l) => `${esc(D.cloudLabel(l))}${canW ? `<br>${btn('Droits Cloud', 'cloudEdit', { id: l.id })}` : ''}` },
+        { h: '', f: (l) => `<div class="row">${l.code ? btn('Voir le code', 'revealCode', { id: l.id }) : ''}${canW ? btn('Modifier', 'licenseEdit', { id: l.id }) : ''}${canW && l.status === 'active' ? btn('Révoquer', 'revokeLicense', { id: l.id }) : ''}${canW ? btn('Supprimer', 'licenseDelete', { id: l.id }) : ''}</div>` }
+      ], { textOf: (l) => [l.customerName, l.customerEmail, l.productId, l.plan, l.status].join(' '), empty: (UI.filters.lic.status || UI.filters.lic.product) ? 'Aucune licence ne correspond aux filtres choisis.' : 'Aucune licence archivée dans ce navigateur. Créez une licence avec « + Licence ».' })}</div>${checkCard}`
+  };
+};
+
+/* Formulaires modaux */
+function lineRowHtml(p = {}) {
+  const opts = ['<option value="">— libre —</option>'].concat(S.products.filter((x) => x.status === 'actif').map((x) => `<option value="${esc(x.id)}" ${p.productId === x.id ? 'selected' : ''}>${esc(x.name)}</option>`)).join('');
+  return `<div class="line" data-line>
+    <select name="l_prod" aria-label="Produit">${opts}</select>
+    <input name="l_des" placeholder="Désignation" value="${esc(p.designation || '')}" aria-label="Désignation">
+    <input name="l_qty" type="number" min="0" step="any" value="${esc(p.qty ?? 1)}" aria-label="Quantité">
+    <input name="l_price" type="number" min="0" step="any" value="${esc(p.price ?? 0)}" aria-label="Prix unitaire">
+    <input name="l_disc" type="number" min="0" max="100" step="any" value="${esc(p.discount ?? 0)}" aria-label="Remise %">
+    <button type="button" class="ghost small" data-act="removeLine" aria-label="Retirer la ligne">✕</button>
+  </div>`;
+}
+const lineReader = (form) => [...form.querySelectorAll('[data-line]')].map((r) => ({
+  productId: r.querySelector('[name=l_prod]').value || null,
+  designation: r.querySelector('[name=l_des]').value,
+  qty: r.querySelector('[name=l_qty]').value,
+  price: r.querySelector('[name=l_price]').value,
+  discount: r.querySelector('[name=l_disc]').value
+}));
+function openInvoiceForm(orderId, type = 'solde') {
+  const o = byId(S.orders, orderId); const s = D.orderSummary(S, orderId);
+  const pre = type === 'acompte' ? round2(o.total * (o.depositPct || 0) / 100) : s.toInvoice;
+  openForm({
+    title: `Facture · commande ${o.number}`, submitLabel: 'Émettre la facture',
+    fields: [
+      { type: 'note', label: `Reste à facturer : ${money(s.toInvoice)}. Une facture émise ne se modifie pas.` },
+      { name: 'type', label: 'Type', type: 'select', options: D.INVOICE_TYPES.map((t) => [t, t]), value: type },
+      { name: 'amount', label: 'Montant', type: 'number', step: 'any', required: true, value: pre },
+      { name: 'dueDate', label: 'Échéance', type: 'date' }
+    ],
+    submit: (v) => D.createInvoice(S, { orderId, type: v.type, amount: v.amount, dueDate: v.dueDate })
+  });
+}
+function openPaymentForm(invId) {
+  const inv = byId(S.invoices, invId);
+  const pending = S.payments.filter((p) => p.invoiceId === inv.id && p.status === 'en attente').reduce((s, p) => s + p.amount, 0);
+  const avail = round2(D.invoiceDue(S, inv) - pending);
+  openForm({
+    title: `Paiement · facture ${inv.number}`, submitLabel: 'Déclarer le paiement',
+    fields: [
+      { type: 'note', label: 'Le paiement reste « en attente » jusqu’à validation manuelle. Un justificatif ne vaut pas confirmation d’encaissement.' },
+      { name: 'amount', label: `Montant (disponible : ${money(avail)})`, type: 'number', step: 'any', required: true, value: avail },
+      { name: 'method', label: 'Mode', type: 'select', options: S.paymentModes.map((m) => [m, m]) },
+      { name: 'reference', label: 'Référence (obligatoire pour MVola)' },
+      { name: 'proof', label: 'Justificatif (numéro ou description)', type: 'textarea' }
+    ],
+    submit: (v) => D.createPayment(S, { invoiceId: inv.id, amount: v.amount, method: v.method, reference: v.reference, proof: v.proof })
+  });
+}
+
+/* Impression */
+function printDocument(title, meta, lines, totals, extra = '') {
+  const c = S.company;
+  const rows = lines.map((l) => `<tr><td style="border-bottom:1px solid #ccc;padding:6px">${esc(l.designation)}</td><td style="border-bottom:1px solid #ccc;padding:6px;text-align:right">${l.qty}</td><td style="border-bottom:1px solid #ccc;padding:6px;text-align:right">${money(l.price)}</td><td style="border-bottom:1px solid #ccc;padding:6px;text-align:right">${money(l.total)}</td></tr>`).join('');
+  document.getElementById('printArea').innerHTML = `
+    <h1 style="font-size:20px">${esc(title)}</h1>
+    <p><strong>${esc(c.name || 'Entreprise')}</strong><br>${esc(c.address || '')}<br>NIF ${esc(c.nif || '—')} · STAT ${esc(c.stat || '—')}</p>
+    ${meta}
+    <table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr><th style="text-align:left;border-bottom:2px solid #000;padding:6px">Désignation</th><th style="text-align:right;border-bottom:2px solid #000;padding:6px">Qté</th><th style="text-align:right;border-bottom:2px solid #000;padding:6px">PU</th><th style="text-align:right;border-bottom:2px solid #000;padding:6px">Total</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="margin-top:12px;text-align:right">${totals}</div>
+    ${extra}`;
+  window.print();
+}
+function printQuote(id) {
+  const q = byId(S.quotes, id); const cl = byId(S.clients, q.clientId);
+  printDocument(`Devis ${q.number}`, `<p>Client : ${esc(cl ? cl.name : '—')}<br>Date : ${dateFr(q.createdAt)}${q.validUntil ? ` · Valide jusqu’au ${dateFr(q.validUntil)}` : ''}</p>`,
+    q.lines, `<p>Sous-total : ${money(q.subtotal)}<br>Remise globale (${q.globalDiscount} %) : ${money(q.discount)}<br><strong>Total : ${money(q.total)}</strong></p>`,
+    `<p>Acompte demandé : ${q.depositPct} %<br>Conditions : ${esc(q.paymentTerms || '—')}</p>`);
+}
+function printInvoice(id) {
+  const inv = byId(S.invoices, id); const o = byId(S.orders, inv.orderId); const cl = byId(S.clients, inv.clientId);
+  printDocument(`Facture ${inv.number}`, `<p>Client : ${esc(cl ? cl.name : '—')}<br>Date : ${dateFr(inv.issuedAt)} · Échéance : ${dateFr(inv.dueDate)}<br>Commande : ${esc(o ? o.number : '—')}</p>`,
+    [{ designation: `Facturation ${inv.type}`, qty: 1, price: inv.amount, total: inv.amount }],
+    `<p>Montant facturé : ${money(inv.amount)}<br>Avoirs : ${money(D.invoiceNet(S, inv) - inv.amount)}<br>Net : ${money(D.invoiceNet(S, inv))}<br>Encaissé : ${money(D.invoicePaid(S, inv.id))}<br><strong>Solde dû : ${money(D.invoiceDue(S, inv))}</strong></p>`);
+}
+
+/* Conception guidée — client non technique, décisions professionnelles préconfigurées */
+let CG_STEP=0;
+const CG_KEY='appforge_conception_draft_v2';
+const CG_STEPS=['Mon besoin','Fonctions','Apparence & navigation','Qualité & livraison'];
+const CG_CHOICES={
+ type:[['new','Créer une nouvelle application'],['existing','Améliorer une application existante'],['adapt','Adapter une solution existante']],
+ users:[['solo','Moi seul(e)'],['small','Petite équipe (2–10)'],['medium','Équipe / entreprise (11–50)'],['large','Plusieurs équipes / nombreux utilisateurs']],
+ complexity:[['standard','Professionnel complet — recommandé (prérempli)'],['simple','Simple et rapide'],['advanced','Avancé, avec plusieurs modules']],
+ design:[['premium','Premium — moderne, élégant, finition soignée (prérempli)'],['minimal','Minimaliste et très simple'],['business','Business — professionnel et sobre'],['custom','J’ai une idée visuelle à décrire']]
+};
+const CG_MULTI_CHOICES={
+ platform:[['phone','Smartphone'],['tablet','Tablette'],['windows','Ordinateur Windows'],['web','Navigateur web']],
+ navigation:[['auto','Navigation adaptée automatiquement (recommandée)'],['bottom','Barre de navigation basse (mobile)'],['sidebar','Menu latéral (ordinateur)'],['tabs','Onglets par sections'],['mobileDesktop','Navigation mobile + menu latéral ordinateur']],
+ delivery:[['html','HTML standalone'],['android','Application Android (APK)'],['web','Application web / PWA'],['desktop','Application Windows'],['source','Code source complet'],['debug','APK Debug'],['release','APK Release signé'],['docs','Documentation & guide']]
+};
+function cgRead(){
+ const d={};document.querySelectorAll('[data-cg-multi]').forEach(group=>{d[group.dataset.cgMulti]=Array.from(group.querySelectorAll('input[type=checkbox]:checked')).map(el=>el.value)});document.querySelectorAll('[data-cg]').forEach(el=>{if(el.type==='checkbox'){if(!el.closest('[data-cg-multi]'))(d[el.dataset.cg] ||= []).push(el.value)}else if(el.type==='radio'){if(el.checked)d[el.dataset.cg]=el.value}else d[el.dataset.cg]=el.value;});
+ return d;
+}
+function cgLoad(){try{const defaults={platform:['phone','tablet','web'],navigation:['auto'],architecture:'auto',storage:'auto',offline:'yes',securityLevel:'standard',security:['pin4','biometric','encryption','backup'],delivery:['html','android','source','docs'],features:['dashboard','search','forms','reports','export','backup']};const cur=localStorage.getItem(CG_KEY);if(cur){const p=JSON.parse(cur),m={...defaults,...p};for(const k of Object.keys(defaults))m[k]=Array.isArray(defaults[k])?(Array.isArray(m[k])?m[k]:(m[k]?[m[k]]:defaults[k])):(m[k]??defaults[k]);m.platform=Array.isArray(p.platform)?p.platform:(p.platform==='both'?['phone','tablet','web']:p.platform==='android'?['phone','tablet']:p.platform==='web'?['web']:p.platform==='desktop'?['windows']:defaults.platform);m.navigation=Array.isArray(p.navigation)?p.navigation:[p.navigation||'auto'];m.architecture=Array.isArray(p.architecture)?(p.architecture[0]||'auto'):(p.architecture||'auto');m.storage=Array.isArray(p.storage)?(p.storage[0]||'auto'):(p.storage||'auto');m.offline=Array.isArray(p.offline)?(p.offline[0]||'yes'):(p.offline||'yes');m.securityLevel=p.securityLevel||(['standard','strong','basic'].includes(p.security)?p.security:'standard');m.security=(Array.isArray(p.security)?p.security:[]).filter(v=>!['standard','strong','basic'].includes(v));m.delivery=Array.isArray(p.delivery)?p.delivery.filter(v=>CG_MULTI_CHOICES.delivery.some(o=>o[0]===v)):(p.delivery==='multiple'||p.delivery==='auto'?defaults.delivery:(p.delivery?[p.delivery]:defaults.delivery));return m;}const legacy=JSON.parse(localStorage.getItem('appforge_conception_draft_v1')||'{}');if(legacy&&Object.keys(legacy).length){const m={...defaults,...legacy,features:Array.isArray(legacy.features)?legacy.features:['dashboard','search','forms','reports','export','backup'],featuresExtra:typeof legacy.features==='string'?legacy.features:''};m.platform=Array.isArray(legacy.platform)?legacy.platform:(legacy.platform==='both'?['phone','tablet','web']:legacy.platform==='android'?['phone','tablet']:legacy.platform==='web'?['web']:legacy.platform==='desktop'?['windows']:defaults.platform);m.navigation=Array.isArray(legacy.navigation)?legacy.navigation:[legacy.navigation||'auto'];m.architecture=Array.isArray(legacy.architecture)?(legacy.architecture[0]||'auto'):(legacy.architecture||'auto');m.storage=Array.isArray(legacy.storage)?(legacy.storage[0]||'auto'):(legacy.storage||'auto');m.offline=Array.isArray(legacy.offline)?(legacy.offline[0]||'yes'):(legacy.offline||'yes');m.securityLevel=legacy.securityLevel||'standard';m.security=(Array.isArray(legacy.security)?legacy.security:[]).filter(v=>!['standard','strong','basic'].includes(v));m.delivery=Array.isArray(legacy.delivery)?legacy.delivery.filter(v=>v!=='multiple'):(legacy.delivery==='multiple'?defaults.delivery:(legacy.delivery?[legacy.delivery]:defaults.delivery));localStorage.setItem(CG_KEY,JSON.stringify(m));return m;}return defaults;}catch{return {}}}
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.cg){const group=t.closest('[data-cg-multi]');if(group&&group.dataset.cgMulti==='navigation'&&t.type==='checkbox'){const checks=group.querySelectorAll('input[type=checkbox]');if(t.value==='auto'&&t.checked)checks.forEach(c=>{if(c!==t)c.checked=false});else if(t.value!=='auto'&&t.checked){const auto=group.querySelector('input[value=auto]');if(auto)auto.checked=false;}}cgSaveData(cgRead());}});
+document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.cg&&e.target.type!=='radio'&&e.target.type!=='checkbox')cgSaveData(cgRead());});
+function cgSaveData(d){try{localStorage.setItem(CG_KEY,JSON.stringify({...cgLoad(),...d}))}catch{}}
+function cgRadio(key,choices,selected,description=''){return '<div class="cg-choice-group"><div class="cg-choice-title">'+description+'</div>'+choices.map(([v,l])=>'<label class="cg-choice"><input type="radio" name="cg-'+key+'" data-cg="'+key+'" value="'+v+'" '+(v===(selected||choices[0][0])?'checked':'')+'><span>'+l+'</span></label>').join('')+'</div>'}
+function cgChecks(key,items,defaults){return cgMulti(key,'',items,defaults)}
+function cgMulti(key,title,items,defaults){const selected=Array.isArray(defaults)?defaults:[];return '<div class="cg-choice-group" data-cg-multi="'+key+'">'+(title?'<div class="cg-choice-title">'+title+' <small class="mu">(plusieurs choix possibles)</small></div>':'')+items.map(([v,l,desc])=>'<label class="cg-choice cg-check"><input type="checkbox" data-cg="'+key+'" value="'+v+'" '+(selected.includes(v)?'checked':'')+'><span><strong>'+l+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</span></label>').join('')+'</div>'}
+PAGES.conception = () => ({title:'Conception guidée',sub:'Un assistant simple : vous choisissez vos préférences, AppForge complète automatiquement toute la conception professionnelle.',actions:'',search:false,body:()=>{
+ const d=cgLoad(),step=Math.max(0,Math.min(CG_STEP,3));
+ const client=d.client||'',activity=d.activity||'',need=d.problem||'',goal=d.goal||'';
+ const selectedFeatures=d.features||['dashboard','search','forms','reports','export','backup'];
+ const stepsNav='<div class="cg-steps">'+CG_STEPS.map((t,i)=>'<button type="button" data-act="cgStep" data-v="'+i+'" class="'+(i===step?'active':i<step?'done':'')+'"><span>'+(i+1)+'</span>'+t+'</button>').join('')+'</div>';
+ let content='';
+ if(step===0) content='<div class="cg-card"><h2>Parlons de votre application</h2><p class="cg-help">Pas besoin de vocabulaire technique. Répondez simplement, même si vous n’avez pas encore toutes les idées.</p><div class="grid2"><label>Nom du client / projet<input data-cg="client" value="'+esc(client)+'" placeholder="Ex. Boutique Ravaka"></label><label>Votre activité<input data-cg="activity" value="'+esc(activity)+'" placeholder="Ex. commerce, école, association…"></label></div><label>Que voulez-vous faire ?<textarea data-cg="problem" rows="3" placeholder="Expliquez avec vos mots le problème ou ce que vous aimeriez que l’application fasse…">'+esc(need)+'</textarea></label><label>Résultat souhaité (facultatif)<textarea data-cg="goal" rows="2" placeholder="Ex. gagner du temps, éviter les erreurs, suivre les ventes…">'+esc(goal)+'</textarea></label>'+cgRadio('type',CG_CHOICES.type,d.type,'Quel projet ?')+cgMulti('platform','Sur quels appareils / supports souhaitez-vous l’utiliser ?',CG_MULTI_CHOICES.platform,d.platform||['phone','tablet','web'])+cgRadio('users',CG_CHOICES.users,d.users,'Combien de personnes l’utiliseront ?')+'</div>';
+ else if(step===1) content='<div class="cg-card"><h2>Que doit faire l’application ?</h2><p class="cg-help">Les fonctions courantes sont déjà cochées. Décochez celles qui ne vous servent pas et ajoutez les besoins spécifiques dans le champ libre.</p>'+cgChecks('features',[['dashboard','Accueil avec résumé et indicateurs','Vue d’ensemble et chiffres importants'],['search','Recherche, filtres et tri','Retrouver rapidement les informations'],['forms','Formulaires faciles à remplir','Ajout et modification avec validation'],['reports','Rapports, statistiques et graphiques','Analyses lisibles et détaillées'],['export','Export et partage','Excel/CSV/PDF selon les données'],['backup','Sauvegarde et restauration','Éviter de perdre les données'],['users','Plusieurs utilisateurs et droits','Accès selon les rôles'],['notifications','Alertes et rappels','Échéances, tâches et notifications'],['camera','Photos, fichiers ou documents','Pièces jointes selon besoin'],['payments','Paiements / facturation','Suivi et justificatifs'],['workflow','Étapes de validation','Circuit de travail personnalisable'],['ai','Assistant IA','Seulement si utile et sécurisé']],selectedFeatures)+cgRadio('complexity',CG_CHOICES.complexity,d.complexity,'Quel niveau vous convient ?')+'<label>Autres fonctions à ajouter<textarea data-cg="featuresExtra" rows="4" placeholder="Ex. scanner un code-barres, calculer automatiquement les prix, envoyer un rappel…">'+esc(d.featuresExtra||'')+'</textarea></label></div>';
+ else if(step===2) content='<div class="cg-card"><h2>Style et organisation de l’application</h2><p class="cg-help">AppForge propose automatiquement une interface complète. Vous pouvez simplement choisir le style qui vous plaît.</p>'+cgRadio('design',CG_CHOICES.design,d.design,'Style visuel')+cgMulti('navigation','Navigation (plusieurs choix peuvent être combinés)',CG_MULTI_CHOICES.navigation,d.navigation||['auto'])+'<label>Couleurs ou inspiration (facultatif)<input data-cg="colors" value="'+esc(d.colors||'')+'" placeholder="Ex. bleu, violet, blanc, logo existant…"></label><label>Organisation ou écrans souhaités (facultatif)<textarea data-cg="screens" rows="3" placeholder="Ex. accueil, clients, commandes, stock, réglages…">'+esc(d.screens||'')+'</textarea></label>'+'</div>';
+ else content='<div class="cg-card"><h2>Fonctionnement, protection et livraison</h2><p class="cg-help">Ces choix sont préremplis avec les bonnes pratiques. AppForge ajustera l’architecture selon votre projet.</p>'+cgRadio('architecture',[['auto','Architecture recommandée automatiquement'],['local','Application locale sans compte'],['cloud','Synchronisation Cloud'],['multi','Multi-utilisateurs avec comptes et rôles']],d.architecture,'Architecture & fonctionnement')+cgRadio('storage',[['auto','Choix automatique recommandé'],['local','Stockage local sur appareil'],['cloud','Stockage Cloud'],['hybrid','Local + Cloud']],d.storage,'Stockage des données')+cgRadio('offline',[['yes','Fonctionnement hors connexion'],['partial','Offline partiel'],['no','Connexion Internet obligatoire']],d.offline,'Connexion Internet')+cgRadio('securityLevel',[['standard','Protection professionnelle recommandée'],['strong','Sécurité renforcée'],['basic','Protection simple — usage personnel']],d.securityLevel,'Niveau de protection')+cgMulti('security','Protections à activer (cumulables)',[['pin4','Code PIN 4 chiffres','Verrouillage local'],['biometric','Biométrie','Empreinte/Face ID si compatible'],['encryption','Chiffrement','Protéger les données sensibles'],['backup','Sauvegarde & restauration','Local et/ou Cloud'],['roles','Comptes, rôles et permissions','Accès par utilisateur'],['journal','Journal des actions','Traçabilité']],d.security||['pin4','biometric','encryption','backup'])+cgMulti('delivery','Formats de livraison (cumulables)',CG_MULTI_CHOICES.delivery,d.delivery||['html','android','source','docs'])+'<div class="grid2"><label>Budget estimé (facultatif)<input data-cg="budget" value="'+esc(d.budget||'')+'" placeholder="Ex. petit budget, à définir…"></label><label>Délais souhaités (facultatif)<input data-cg="deadline" value="'+esc(d.deadline||'')+'" placeholder="Ex. dès que possible"></label></div><label>Contraintes ou remarques<textarea data-cg="constraints" rows="3" placeholder="Ex. fonctionne sur mon téléphone actuel, langue française…">'+esc(d.constraints||'')+'</textarea></label><div class="cg-summary"><strong>Ce qui sera automatiquement inclus dans la conception AppForge</strong><ul><li>Architecture et technologies adaptées au besoin, avec justification</li><li>Navigation complète et arborescence de tous les écrans</li><li>Design premium/pro, responsive PC-tablette-mobile, composants et états UX</li><li>Modèle de données, règles métier, validations, calculs et permissions</li><li>Sécurité, stockage, sauvegarde, offline et Cloud selon les choix</li><li>Import/export, tableaux, graphiques, notifications selon pertinence</li><li>Tests fonctionnels, critères d’acceptation et plan de livraison</li></ul></div></div>';
+ return '<div class="cg-hero"><div class="cg-badge">ASSISTANT CLIENT · SANS TECHNIQUE</div><h1>Construisons votre application</h1><p>Choisissez ce qui vous ressemble. Les détails professionnels et techniques sont préparés automatiquement.</p></div>'+stepsNav+content+'<div class="cg-footer"><button data-act="cgBack" '+(step===0?'disabled':'')+'>← Précédent</button><div class="row">'+btn('Enregistrer','cgSave')+(step<3?'<button class="primary" data-act="cgNext">Continuer →</button>':'<button class="primary" data-act="cgPrompt">Générer le cahier des charges complet</button>')+'</div></div>';
+}});
+PAGES.guide = () => ({ body: () => `<div class="page-title"><div><h1>Guide du workflow AppForge</h1><p class="sub">Aide-mémoire pour piloter un dossier client du besoin à la livraison.</p></div></div>
+<div class="card"><h2>Parcours de référence</h2><ol><li><b>Briefing :</b> comprendre client, activité, problème, objectif, utilisateurs, workflow, fonctions, plateformes, budget et délai.</li><li><b>Orientation :</b> standard, personnalisation, hybride ou sur mesure. Comparer au catalogue avant de recommander.</li><li><b>Conception guidée :</b> modules, écrans, navigation, données, règles, permissions, calculs, rapports, erreurs et cas limites.</li><li><b>Règles générales V3 :</b> vérifier architecture, UX responsive, opérationnalité, stockage, imports/exports, offline/cloud, sécurité, licences, Android, QA et livrables. Adapter au projet; consigner exceptions.</li><li><b>Cahier des charges :</b> distinguer demandes, propositions, décisions, hypothèses, questions ouvertes, risques et hors-périmètre.</li><li><b>Validation client :</b> obtenir accord sur périmètre et critères d'acceptation avant chiffrage définitif/développement.</li><li><b>Prompt :</b> générer prompt principal détaillé puis prompts Architecture, Développement, UX/UI, QA/Audit, Correctifs et Livraison à partir du même cahier des charges.</li><li><b>Commercial :</b> convertir briefing validé en proposition/devis, puis commande.</li><li><b>Production :</b> tâches, jalons, versions, tests et preuve de validation.</li><li><b>Livraison :</b> livrables convenus, documentation, installation, réception, licence/activation et support.</li></ol></div>
+<div class="card"><h2>Règles de pilotage</h2><ul><li>Ne jamais présenter les hypothèses comme des exigences client.</li><li>Ne pas inventer des données, fonctionnalités, commentaires ou résultats de tests.</li><li>Préserver les fonctions existantes; modifications sur branche et revue des impacts.</li><li>QA = contrôle du code + tests fonctionnels + build + artefacts + signatures + vérification livraison; préciser les contrôles non réalisés.</li><li>Prompt final doit être concret, non ambigu, testable et fidèle au cahier des charges approuvé.</li></ul></div>`
+});
+
+/* Actions */
+const ACTIONS = {
+  cgStep: (ds)=>{const n=Number(ds.v);if(Number.isInteger(n)&&n>=0&&n<=3){cgSaveData(cgRead());CG_STEP=n;renderBody();}},
+  cgBack: ()=>{cgSaveData(cgRead());CG_STEP=Math.max(0,CG_STEP-1);renderBody();},
+  cgNext: ()=>{cgSaveData(cgRead());CG_STEP=Math.min(3,CG_STEP+1);renderBody();},
+  cgSave: ()=>{cgSaveData(cgRead());toast('Vos choix sont enregistrés automatiquement sur cet appareil.','ok');},
+  cgPrompt: ()=>{
+    const d={...cgLoad(),...cgRead()};cgSaveData(d);
+    const labels=(key,choices)=>((choices.find(x=>x[0]===d[key])||choices[0])[1]);
+    const prompt='CAHIER DES CHARGES — APPFORGE STUDIO\n\nBRIEF CLIENT\nProjet: '+(d.client||'À préciser')+'\nActivité: '+(d.activity||'À préciser')+'\nBesoin exprimé: '+(d.problem||'À clarifier')+'\nRésultat souhaité: '+(d.goal||'À clarifier')+'\nType: '+labels('type',CG_CHOICES.type)+'\nPlateforme: '+labels('platform',CG_MULTI_CHOICES.platform)+'\nUtilisateurs: '+labels('users',CG_CHOICES.users)+'\nNiveau: '+labels('complexity',CG_CHOICES.complexity)+'\nFonctions: '+(d.features||[]).join(', ')+'\nFonctions supplémentaires: '+(d.featuresExtra||'—')+'\nÉcrans/organisation: '+(d.screens||'À proposer')+'\nStyle: '+labels('design',CG_CHOICES.design)+'\nNavigation: '+labels('navigation',CG_MULTI_CHOICES.navigation)+'\nCouleurs: '+(d.colors||'palette cohérente à proposer')+'\nArchitecture: '+labels('architecture',[['auto','Architecture recommandée automatiquement'],['local','Application locale sans compte'],['cloud','Synchronisation Cloud'],['multi','Multi-utilisateurs avec comptes et rôles']])+'\nDonnées: '+labels('storage',[['auto','Choix automatique recommandé'],['local','Stockage local'],['cloud','Stockage Cloud'],['hybrid','Local + Cloud']])+'\nOffline: '+labels('offline',[['yes','Fonctionnement hors connexion'],['partial','Offline partiel'],['no','Connexion Internet obligatoire']])+'\nSécurité: '+labels('securityLevel',[['standard','Protection professionnelle'],['strong','Sécurité renforcée'],['basic','Protection simple']])+'\nProtections activées: '+labels('security',[['pin4','Code PIN 4 chiffres'],['biometric','Biométrie'],['encryption','Chiffrement'],['backup','Sauvegarde'],['roles','Rôles et permissions'],['journal','Journal des actions']])+'\nLivraison: '+labels('delivery',CG_MULTI_CHOICES.delivery)+'\nBudget: '+(d.budget||'à définir')+'\nDélai: '+(d.deadline||'à définir')+'\nContraintes: '+(d.constraints||'aucune précisée')+'\n\nSTANDARD APPFORGE V3 — À APPLIQUER À TOUT PROJET COMPATIBLE\n- Identité produit : signature « AppForge Studio », « Made in Madagascar » et support lalainaadclick@gmail.com (dans les zones À propos / Support prévues; ne pas imposer aux produits dont le branding client remplace explicitement cette identité).\n- Licence & activation : essai de 72 heures, début uniquement à la première activation en ligne, licence serveur vérifiée, plans mensuel/annuel/à vie selon offre; ne jamais simuler localement une licence valide ni laisser les fonctions payantes ouvertes après expiration/essai.\n- Intégration Worker V3 : API sécurisée via backend/Worker, routes de configuration, activation, statut, token Cloud et snapshot selon contrat V3; ne jamais exposer secrets administrateur/API dans l’application cliente.\n- Cloud V3 : offline-first, synchronisation Cloudflare Worker + D1; gestion de conflits/fusion contrôlée, statut de connexion/sync, dernière synchronisation et sauvegarde/restauration.\n- R2 : fichiers/pièces jointes Cloud optionnels, chiffrés côté client si sensibles, SHA-256/intégrité si supporté, quotas/droits depuis serveur; ne jamais supprimer automatiquement des données distantes.\n- Google Drive : sauvegarde/partage/restauration optionnels, avec chiffrement si configuré; sauvegarde locale par défaut et possibilité d’export/import manuel.\n- À propos & Support : état licence/expiration/activation, état Cloud/dernière synchronisation/sauvegarde, FAQ, diagnostic, mentions légales, confidentialité et conditions d’utilisation; ne pas ajouter d’historique de versions dans À propos.\n- Sécurité & accès : PIN 4 chiffres dans le standard AppForge, biométrie prioritaire si disponible, permissions minimales, rôles si multi-utilisateur, chiffrement des sauvegardes si demandé, secrets exclusivement côté serveur.\n- Livrables AppForge selon projet : HTML standalone, Android Debug/Release API23 et API29 signés avec la clé de release autorisée, source/version, tests et rapports; PWA non livrée sauf demande explicite.\n- Respecter le standard V3/R2 et le workflow de livraison; adapter uniquement après décision explicite, documenter toute exception.\n\nEXIGENCES OBLIGATOIRES DE CONCEPTION\n1. Reformuler le besoin en termes simples et lister hypothèses/questions sans inventer.\n2. Concevoir l’architecture complète et expliquer les choix (front-end, backend si nécessaire, base de données, APIs, stockage, authentification, synchronisation).\n3. Définir l’arborescence et la navigation de tous les écrans, parcours utilisateur, menus, raccourcis, états vides/chargement/erreurs.\n4. Concevoir un UI/UX premium professionnel : design system, palette, typographie, icônes cohérentes, composants, formulaires, tableaux, KPI, graphiques, responsive et accessibilité.\n5. Définir modèle de données, relations, règles métier, validations, calculs, permissions, journalisation, import/export et sauvegarde/restauration.\n6. Prévoir sécurité, protection des données, offline-first, Cloud, notifications, licence/activation seulement selon le besoin et sans secret côté client.\n7. Fournir spécification fonctionnelle, architecture, UX/UI, plan de développement par étapes, risques, tests et critères d’acceptation mesurables.\n8. Toutes les fonctions visibles doivent être réelles et testées; aucun bouton décoratif, aucune donnée fictive non signalée, aucune livraison uniquement maquettée.\n9. Proposer livrables adaptés et checklist QA PC/tablette/mobile, performance, sécurité, sauvegarde et déploiement.\n\nCréer un document clair pour le client non-développeur, puis un dossier technique précis pour l’équipe de développement. Les choix Premium/Pro, architecture, navigation, design, responsive, sécurité, stockage, QA et livraison sont intégrés par défaut et ne doivent pas être oubliés.';
+    showModal('Cahier des charges professionnel généré', '<p class="note">Le cahier des charges inclut automatiquement architecture, navigation, design premium/pro, données, sécurité, responsive, QA et livraison.</p><textarea id="cg-prompt-output" rows="20" style="width:100%">'+esc(prompt)+'</textarea><div class="row gap"><button data-act="cgCopy">Copier le cahier des charges</button><button data-act="close">Fermer</button></div>');
+  },
+  cgCopy:()=>{const el=document.getElementById('cg-prompt-output');if(!el)return;el.select();navigator.clipboard?.writeText(el.value).then(()=>toast('Cahier des charges copié.','ok')).catch(()=>toast('Copie automatique impossible; texte sélectionné.','err'));},
+  close: () => closeModal(),
+  go: (ds) => { location.hash = '#/' + ds.v; },
+  more: () => {
+    const u = D.activeUser(S);
+    const navGroups = [
+      {title:'Pilotage', ids:['dashboard','reporting']},
+      {title:'Conception & méthode', ids:['conception','guide']},
+      {title:'Commercial', ids:['crm','catalogue','ventes','renouvellement']},
+      {title:'Opérations', ids:['projets','production','livraisons','support']},
+      {title:'Licences & Cloud', ids:['licences','activation','cloud','applications']},
+      {title:'Administration', ids:['admin','journal']}
+    ];
+    const mobileIcons = {
+      conception:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',guide:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
+    conception:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',guide:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>',
+      dashboard:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      reporting:'<path d="M4 19V5M4 19h17M7 15l4-4 3 2 5-6"/>',
+      crm:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 5a3 3 0 0 1 0 6"/>',
+      catalogue:'<path d="M4 5h16v14H6a2 2 0 0 1-2-2zM8 9h10M8 13h8"/>',
+      ventes:'<path d="M4 4h2l2.5 12h11l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
+      renouvellement:'<path d="M20 7v5h-5M4 17v-5h5M6.5 9A7 7 0 0 1 19 6l1 1M5 17l1 1a7 7 0 0 0 12-3"/>',
+      projets:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 10h10M7 14h6"/>',
+      production:'<path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/>',
+      livraisons:'<path d="M3 7h12v10H3zM15 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+      support:'<circle cx="12" cy="12" r="9"/><path d="M8 9a4 4 0 0 1 8 0c0 3-4 3-4 5M12 17v.1"/>',
+      licences:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+      activation:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8 12 2.5 2.5L16 9"/>',
+      cloud:'<path d="M7 18a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1 0 7H7z"/>',
+      applications:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 16h3"/>',
+      admin:'<circle cx="12" cy="12" r="3"/><path d="M19 14.5 21 17l-2 2-2.5-1.2-1.5.6-.5 2.6h-3l-.5-2.6-1.5-.6L7 19l-2-2 1.2-2.5-.6-1.5L3 10.5v-3l2.6-.5.6-1.5L5 3.5l2-2 2.5 1.2 1.5-.6.5-2.6h3l.5 2.6 1.5.6L19 1.5l2 2-1.2 2.5.6 1.5 2.6.5v3l-2.6.5-.6 1.5"/>',
+      journal:'<path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/>'
+    };
+    const links = navGroups.map(g => {
+      const items = ROUTES.filter(r => g.ids.includes(r.id) && D.can(u.role,r.res));
+      if(!items.length) return '';
+      return `<div class="nav-group-label">${g.title}</div>`+items.map(r=>`<a href="#/${r.id}"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${mobileIcons[r.id]||mobileIcons.applications}</svg></span><span class="nav-text">${esc(r.label)}</span></a>`).join('');
+    }).join('');
+    showModal('Menu', `<div class="menu categorized-menu">${links}</div><p class="note gap">Bientôt : ${PHASE2.map(esc).join(', ')}.</p>`);
+  },
+  toggleTheme: () => {
+    const el = document.documentElement; const dark = el.dataset.theme === 'dark';
+    el.dataset.theme = dark ? 'light' : 'dark'; localStorage.setItem(APP.THEME, el.dataset.theme);
+  },
+  crmTab: (ds) => { UI.crmTab = ds.v; UI.q = ''; render(); },
+  ventesTab: (ds) => { UI.tab = ds.v; UI.q = ''; render(); },
+
+  newLead: () => openForm({ title: 'Nouveau prospect', fields: [
+    { name: 'name', label: 'Nom du contact', required: true }, { name: 'company', label: 'Entreprise' },
+    { name: 'email', label: 'E-mail', type: 'email' }, { name: 'phone', label: 'Téléphone' },
+    { name: 'source', label: 'Source' }, { name: 'need', label: 'Besoin', type: 'textarea', full: true }
+  ], submit: (v) => D.createLead(S, v) }),
+  newClient: () => openForm({ title: 'Nouveau client', fields: clientFields(), submit: (v) => D.createClient(S, v) }),
+  editClient: (ds) => { const c = byId(S.clients, ds.id); openForm({ title: 'Modifier le client', fields: clientFields(c), submit: (v) => D.updateEntity(S, 'clients', c.id, v) }); },
+  convertLead: (ds) => run(() => D.convertLead(S, ds.id)),
+
+  newProduct: () => openForm({ title: 'Nouveau produit', fields: productFields(), submit: (v) => D.createProduct(S, v) }),
+  editProduct: (ds) => { const p = byId(S.products, ds.id); openForm({ title: 'Modifier le produit', fields: productFields(p, true), submit: (v) => D.updateEntity(S, 'products', p.id, v) }); },
+  toggleProduct: (ds) => { const p = byId(S.products, ds.id); run(() => D.updateEntity(S, 'products', p.id, { status: p.status === 'actif' ? 'inactif' : 'actif' })); },
+
+  quoteNew: () => {
+    if (!S.clients.length) return toast('Créez d’abord un client.', 'err');
+    openForm({
+      title: 'Nouveau devis', submitLabel: 'Créer le devis',
+      fields: [
+        { name: 'clientId', label: 'Client', type: 'select', required: true, options: S.clients.map((c) => [c.id, c.name]) },
+        { name: 'validUntil', label: 'Valide jusqu’au', type: 'date' },
+        { name: 'depositPct', label: 'Acompte (%)', type: 'number', value: 30 },
+        { name: 'globalDiscount', label: 'Remise globale (%)', type: 'number', value: 0 },
+        { name: 'paymentTerms', label: 'Conditions de paiement', type: 'textarea', full: true, value: 'Acompte à la commande, solde à la livraison.' }
+      ],
+      custom: { html: `<div class="card gap"><h2>Lignes</h2><div id="lines">${lineRowHtml()}</div><button type="button" class="small" data-act="addLine">+ Ligne</button></div>`, read: lineReader },
+      submit: (v) => D.createQuote(S, v)
+    });
+  },
+  addLine: (ds, el) => { el.closest('form').querySelector('#lines').insertAdjacentHTML('beforeend', lineRowHtml()); },
+  removeLine: (ds, el) => { const row = el.closest('[data-line]'); if (row && document.querySelectorAll('[data-line]').length > 1) row.remove(); },
+  quoteStatus: (ds) => run(() => D.setQuoteStatus(S, ds.id, ds.status)),
+  quoteOrder: (ds) => run(() => D.createOrderFromQuote(S, ds.id)),
+  printQuote: (ds) => printQuote(ds.id),
+  orderStatus: (ds) => run(() => D.setOrderStatus(S, ds.id, ds.status)),
+  orderInvoice: (ds) => openInvoiceForm(ds.id, ds.type),
+  invoicePay: (ds) => openPaymentForm(ds.id),
+  invoiceCredit: (ds) => {
+    const inv = byId(S.invoices, ds.id);
+    openForm({ title: `Avoir · facture ${inv.number}`, submitLabel: 'Émettre l’avoir',
+      fields: [
+        { type: 'note', label: 'Un avoir corrige une facture émise. La facture d’origine reste inchangée.' },
+        { name: 'amount', label: `Montant (net : ${money(D.invoiceNet(S, inv))})`, type: 'number', step: 'any', required: true, value: D.invoiceNet(S, inv) },
+        { name: 'reason', label: 'Motif', type: 'textarea', required: true, full: true }
+      ],
+      submit: (v) => D.createCredit(S, { invoiceId: inv.id, amount: v.amount, reason: v.reason }) });
+  },
+  printInvoice: (ds) => printInvoice(ds.id),
+  paymentConfirm: (ds) => run(() => D.confirmPayment(S, ds.id)),
+  paymentReject: (ds) => openForm({ title: 'Rejeter le paiement', submitLabel: 'Rejeter',
+    fields: [{ name: 'reason', label: 'Motif du rejet', type: 'textarea', required: true, full: true }],
+    submit: (v) => D.rejectPayment(S, ds.id, v.reason) }),
+
+  projectNew: () => openForm({ title: 'Nouveau projet', fields: [
+    { name: 'name', label: 'Nom du projet', required: true },
+    { name: 'personal', label: 'Projet personnel (masque les informations commerciales)', type: 'checkbox' },
+    { name: 'clientId', label: 'Client', type: 'select', options: [['', '— aucun —']].concat(S.clients.map((c) => [c.id, c.name])) },
+    { name: 'orderId', label: 'Commande liée', type: 'select', options: [['', '— aucune —']].concat(S.orders.map((o) => [o.id, `${o.number} · ${clientName(o.clientId)}`])) },
+    { name: 'deadline', label: 'Échéance', type: 'date' }
+  ], submit: (v) => D.createProject(S, v) }),
+  projectAdvance: (ds) => run(() => D.advanceProject(S, ds.id)),
+  projectDetail: (ds) => {
+    const p = byId(S.projects, ds.id); const idx = D.PROJECT_STAGES.indexOf(p.stage);
+    showModal(p.name, `<ol class="steps">${D.PROJECT_STAGES.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'cur' : ''}">${esc(s)}</li>`).join('')}</ol>
+      <h2 style="font-size:15px">Historique</h2><ul>${p.history.map((h) => `<li>${dateFr(h.at)} — ${esc(h.stage)} ${esc(h.comment || '')}</li>`).join('')}</ul>`);
+  },
+
+  appStartTrial: () => runAsync(async()=>{
+    const {data}=await v3Request('/v1/trial',{method:'POST',body:{productId:APP.PRODUCT,installationId:installationId()}});
+    if(!data.ok||!data.token)throw new Error(data.error||'Essai non accordé.');
+    const claims=await verifyLicenseProof(data.token,data.publicKey);
+    await saveAppLicense(data.token,{kind:'trial',licenseType:'Essai 72 h',expiresAt:data.expiresAt,startedAt:data.startedAt,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:new Date().toISOString()});
+    if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
+    UI.cloudStatus=data.cloudAccess?.enabled?'Essai actif · Cloud autorisé':'Essai actif · Cloud non accordé';
+  }),
+  appForgetLicense:()=>{if(!confirm('Retirer la preuve de licence de cet appareil ? Les données métier locales ne seront pas supprimées.'))return;localStorage.removeItem(APP.LICENSE_TOKEN);localStorage.removeItem(APP.CLOUD_TOKEN);localStorage.removeItem(APP.LICENSE_META);toast('Accès local retiré. Les données métier sont conservées.','ok');render()},
+  appCheckStatus:()=>runAsync(async()=>{
+    const token=await appLicenseToken();if(!token)throw new Error('Aucune preuve enregistrée.');
+    const {data}=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token,installationId:installationId()}});
+    if(!data.active)throw new Error(data.error||'Licence inactive.');
+    const old=appLicenseMeta();const meta={...old,kind:data.kind||old.kind,licenseType:data.licenseType||old.licenseType,expiresAt:data.expiresAt||null,cloudEnabled:data.cloudEnabled??old.cloudEnabled,checkedAt:data.checkedAt||new Date().toISOString()};localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta));
+  }),
+  cloudRefresh:()=>runAsync(async()=>{
+    const token=await cloudBearer(true);const [q,s,files]=await Promise.all([cloudQuota(),readCloudSnapshot(),renderCloudFiles()]);
+    UI.cloudStatus='Cloud vérifié · jeton valide';
+    document.getElementById('cloudStatus')?.replaceChildren(document.createTextNode(UI.cloudStatus));
+    document.getElementById('cloudQuotaView')?.replaceChildren(document.createTextNode(`D1 : ${Math.round((q.d1?.usedBytes||0)/1024)} Ko / ${Math.round((q.d1?.maxBytes||0)/1024)} Ko · R2 : ${q.r2?.available?`${Math.round(q.r2.usedBytes/1024)} Ko / ${Math.round(q.r2.maxBytes/1024)} Ko`:'Indisponible'}`));
+    const f=document.getElementById('r2Files');if(f)f.innerHTML=cloudFileTable();
+    if(s.snapshot)UI.cloudStatus+=' · instantané distant présent (révision '+s.revision+')';
+  }),
+  cloudPush:()=>runAsync(async()=>{
+    const pass=getBackupPin(true);
+    const current=await readCloudSnapshot();if(current.snapshot&&!confirm(`Un instantané Cloud existe déjà (révision ${current.revision}). Le remplacer par une sauvegarde de cet appareil ? Fais d’abord une fusion si tu veux conserver les deux jeux de données.`))throw new Error('Envoi annulé : aucune donnée distante modifiée.');
+    const envelope=await encryptCloudSnapshot(S,pass);if(JSON.stringify(envelope).length>440000)throw new Error('Sauvegarde trop volumineuse pour le snapshot D1 (limite Worker 450 Ko). Réduis les données ou déplace les pièces jointes dans R2.');
+    await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision:current.revision,snapshot:envelope}});
+    const latest=await readCloudSnapshot();UI.cloudStatus='Sauvegarde D1 enregistrée · révision '+latest.revision;
+  }),
+  cloudMerge:()=>runAsync(async()=>{
+    const pass=getRestoreKey();
+    const remote=await readCloudSnapshot();if(!remote.snapshot)throw new Error('Aucune sauvegarde D1 à restaurer.');
+    const restored=await decryptCloudSnapshot(remote.snapshot,pass);
+    if(!confirm('Fusionner la sauvegarde distante avec les données locales ? Les enregistrements sont réunis par identifiant. En cas de même identifiant, la version locale est conservée.'))throw new Error('Fusion annulée : aucune donnée modifiée.');
+    S=mergeBusinessState(restored);if(!save())throw new Error('Fusion faite en mémoire, mais sauvegarde locale impossible.');
+    const envelope=await encryptCloudSnapshot(S,pass);if(JSON.stringify(envelope).length>440000)throw new Error('Sauvegarde trop volumineuse pour le snapshot D1 (limite Worker 450 Ko). Réduis les données ou déplace les pièces jointes dans R2.');
+    try{await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision:remote.revision,snapshot:envelope}})}catch(e){if(e.status===409)throw new Error('Conflit de révision : les données locales ont été fusionnées, mais le Cloud a changé. Actualise puis vérifie avant de renvoyer.');throw e}
+    const latest=await readCloudSnapshot();UI.cloudStatus='Fusion terminée · D1 révision '+latest.revision;
+  }),
+  cloudFilesRefresh:()=>runAsync(async()=>{await renderCloudFiles();const el=document.getElementById('r2Files');if(el)el.innerHTML=cloudFileTable()}),
+  cloudUpload:()=>runAsync(async()=>{
+    const input=document.getElementById('r2File'),file=input?.files?.[0];if(!file)throw new Error('Choisis un fichier.');if(file.size<1||file.size>9.9*1024*1024)throw new Error('Le fichier doit peser entre 1 octet et 9,9 Mo avant chiffrement.');
+    if(!cloudPrefs().attachments)throw new Error('La synchronisation des pièces jointes R2 est désactivée dans les préférences.');const pass=getBackupPin(true);
+    const safe=file.name.normalize('NFKD').replace(/[^A-Za-z0-9._-]/g,'_').slice(-48)||'piece';const fileId=('f_'+Date.now()+'_'+safe).slice(0,80);
+    const encrypted=await encryptR2Bytes(new Uint8Array(await file.arrayBuffer()),pass);if(encrypted.byteLength>10*1024*1024)throw new Error('Le fichier chiffré dépasse la limite R2 de 10 Mo.');
+    const token=await cloudBearer();await v3Request('/v1/cloud/file?fileId='+encodeURIComponent(fileId),{method:'PUT',token,raw:true,body:encrypted,headers:{'Content-Type':'application/octet-stream','X-AppForge-Expected-Revision':'0'}});
+    input.value='';await renderCloudFiles();const el=document.getElementById('r2Files');if(el)el.innerHTML=cloudFileTable();toast('Fichier envoyé dans R2.','ok');
+  }),
+  cloudDownload:async(ds)=>{
+    try{const token=await cloudBearer();const {response,data}=await v3Request('/v1/cloud/file?fileId='+encodeURIComponent(ds.id),{method:'GET',token});const expected=response.headers.get('X-AppForge-SHA256');const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');if(expected&&digest!==expected)throw new Error('Échec de vérification SHA-256 : fichier téléchargé non conforme.');const pass=document.getElementById('cloudPass')?.value||prompt('PIN de sauvegarde à 4 chiffres :')||'';if(!/^\d{4}$/.test(pass))throw new Error('PIN invalide : 4 chiffres requis.');const plain=await decryptR2Bytes(new Uint8Array(data),pass);const blob=new Blob([plain],{type:'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ds.id.replace(/^f_\d+_/,'')||'fichier.bin';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Téléchargement vérifié.','ok')}catch(e){toast(e.message||'Téléchargement impossible.','err')}
+  },
+  checkWorker: async () => {
+    const el = document.getElementById('wstatus'); const raw = document.getElementById('wraw');
+    el.textContent = 'Vérification…';
+    try {
+      const r = await fetch(APP.WORKER + '/v1/config', { cache: 'no-store' });
+      const text = await r.text();
+      el.textContent = r.ok ? `Worker joignable (HTTP ${r.status}). Réponse brute ci-dessous.` : `Le worker répond avec une erreur (HTTP ${r.status}).`;
+      raw.hidden = false; raw.textContent = text.slice(0, 2000);
+    } catch (e) {
+      el.textContent = `Worker injoignable : ${e.message}. Les licences restent non vérifiées.`;
+      raw.hidden = true;
+    }
+  },
+
+  exportJson: () => runAsync(async()=>{
+    const pin=prompt('Choisis un PIN de sauvegarde à 4 chiffres :')||'';
+    if(!/^\\d{4}$/.test(pin))throw new Error('PIN invalide : 4 chiffres requis.');
+    const confirmPin=prompt('Confirme le PIN de sauvegarde :')||'';
+    if(confirmPin!==pin)throw new Error('La confirmation du PIN ne correspond pas.');
+    const envelope=await encryptCloudSnapshot(S,pin);
+    envelope.format='appforge-business-ultimate-local-encrypted-v1';
+    const blob = new Blob([JSON.stringify(envelope,null,2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `appforge-studio-sauvegarde-chiffree-${D.isoDay()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Sauvegarde locale chiffrée téléchargée.', 'ok');
+  }),
+  importPick: () => document.getElementById('importFile').click(),
+  loadDemo: () => {
+    if ((S.clients.length || S.invoices.length) && !confirm('Des données existent déjà. Ajouter la démonstration quand même ?')) return;
+    run(() => seedDemo());
+  },
+  resetData: () => {
+    if (!confirm('Effacer toutes les données locales ? Une copie de sécurité sera conservée dans ce navigateur.')) return;
+    if (!confirm('Confirmer la suppression définitive ?')) return;
+    try { localStorage.setItem(APP.KEY + '_before_reset', JSON.stringify(S)); } catch (e) { /* stockage plein : on continue */ }
+    S = D.emptyState(); run(() => {});
+  }
+};
+
+const FORMS = {
+  company: (form) => { const fd = Object.fromEntries(new FormData(form)); run(() => D.saveCompany(S, fd)); },
+  user: (form) => { const fd = Object.fromEntries(new FormData(form)); if (run(() => D.createUser(S, fd))) form.reset(); },
+  paymentMode: (form) => { const fd = Object.fromEntries(new FormData(form)); if (run(() => D.createPaymentMode(S, fd.name))) form.reset(); }
+};
+const CHANGES = {
+  moveLead: (ds, el) => run(() => D.moveLead(S, ds.id, el.value)),
+  filter: (ds, el) => { UI.filters[ds.scope][ds.key] = el.value; renderBody(); },
+  user: (ds, el) => { S.activeUserId = el.value; save(); render(); }
+};
+
+/* ===================== PHASE 2 : ACTIONS ===================== */
+function deliveryDetailHtml(dl) {
+  const editable = dl.status === 'en cours';
+  const canW = W('projets');
+  const steps = dl.steps.map((s, i) => `<li class="${s.done ? 'done' : (editable && i === dl.step ? 'cur' : '')}">${esc(s.name)}${s.done ? ` — ${dateFr(s.at)} (${esc(s.by)})${s.comment ? ' · ' + esc(s.comment) : ''}` : ''}</li>`).join('');
+  const artEditable = editable && canW && dl.step < D.DELIVERY_STEPS.indexOf('Mise à disposition');
+  const artForm = `<form data-form="artifacts" data-id="${dl.id}" class="card"><h2 style="font-size:15px">Fichiers livrés (références)</h2>
+    <p class="note">Indiquez le chemin, le lien ou l’identifiant de chaque fichier. Les fichiers eux-mêmes ne sont pas stockés dans l’application à cette phase.</p>
+    <div class="formgrid">${D.ARTIFACT_KEYS.map((k) => `<label>${esc(D.ARTIFACT_LABELS[k])}<input name="${k}" value="${esc(dl.artifacts[k] || '')}" ${artEditable ? '' : 'disabled'}></label>`).join('')}</div>
+    ${artEditable ? '<div class="row gap"><button class="small">Enregistrer les références</button></div>' : ''}</form>`;
+  const pvBlock = dl.pv
+    ? `<div class="card"><h2 style="font-size:15px">Procès-verbal de réception</h2><p>Réceptionné par ${esc(dl.pv.receivedBy)} le ${dateFr(dl.pv.date)}${dl.pv.reserves ? '<br>Réserves : ' + esc(dl.pv.reserves) : '<br>Sans réserve'}</p></div>`
+    : (editable && canW && dl.step >= D.DELIVERY_STEPS.indexOf('Réception') - 0
+      ? `<form data-form="pv" data-id="${dl.id}" class="card"><h2 style="font-size:15px">Procès-verbal de réception</h2>
+          <div class="formgrid"><label>Réceptionné par<input name="receivedBy" required></label><label>Date<input type="date" name="date"></label>
+          <label class="full">Réserves (vide si aucune)<textarea name="reserves" rows="2"></textarea></label></div>
+          <div class="row gap"><button class="small">Enregistrer le PV</button></div></form>` : '');
+  const next = editable ? `<div class="row gap">${canW ? `<button class="primary" data-act="deliveryAdvance" data-id="${dl.id}">Valider l’étape « ${esc(D.DELIVERY_STEPS[dl.step])} »</button>` : ''}</div>` : `<p class="gap">${statusBadge(dl.status)}</p>`;
+  return `<ol class="steps">${steps}</ol>${next}${artForm}${pvBlock}`;
+}
+function showDelivery(id) {
+  const dl = byId(S.deliveries, id); if (!dl) return;
+  showModal(`${dl.number} · ${projectName(dl.projectId)} · ${dl.version}`, deliveryDetailHtml(dl));
+  UI.openDeliveryId = id;
+}
+
+Object.assign(ACTIONS, {
+  prodView: (ds) => { UI.prodView = ds.v; render(); },
+  newTask: () => {
+    if (!S.projects.length) return toast('Créez d’abord un projet.', 'err');
+    openForm({ title: 'Nouvelle tâche', fields: [
+      { name: 'projectId', label: 'Projet', type: 'select', required: true, options: S.projects.map((p) => [p.id, p.name]) },
+      { name: 'title', label: 'Tâche', required: true, full: true },
+      { name: 'responsable', label: 'Responsable' },
+      { name: 'priority', label: 'Priorité', type: 'select', options: D.PRIORITIES.map((x) => [x, x]), value: 'Moyenne' },
+      { name: 'deadline', label: 'Échéance', type: 'date' },
+      { name: 'dependsOn', label: 'Dépend de (optionnel)', type: 'select', options: [['', '— aucune —']].concat(S.tasks.map((t) => [t.id, `${t.title} · ${projectName(t.projectId)}`])) }
+    ], submit: (v) => D.createTask(S, v) });
+  },
+  newDelivery: () => {
+    if (!S.projects.length) return toast('Créez d’abord un projet.', 'err');
+    openForm({ title: 'Nouvelle livraison', fields: [
+      { name: 'projectId', label: 'Projet', type: 'select', required: true, options: S.projects.map((p) => [p.id, p.name]) },
+      { name: 'version', label: 'Version livrée (ex. 1.0.0)', required: true, full: true }
+    ], submit: (v) => D.createDelivery(S, v) });
+  },
+  deliveryDetail: (ds) => showDelivery(ds.id),
+  deliveryAdvance: (ds) => run(() => D.advanceDelivery(S, ds.id)),
+  newTicket: () => {
+    if (!S.clients.length) return toast('Créez d’abord un client.', 'err');
+    openForm({ title: 'Nouveau ticket', fields: [
+      { name: 'clientId', label: 'Client', type: 'select', required: true, options: S.clients.map((c) => [c.id, c.name]) },
+      { name: 'priority', label: 'Priorité (délai)', type: 'select', options: Object.keys(D.TICKET_SLA).map((k) => [k, `${k} · ${D.TICKET_SLA[k]} h`]), value: 'Normale' },
+      { name: 'productId', label: 'Application (optionnel)', type: 'select', options: [['', '— aucune —']].concat(S.products.map((p) => [p.id, p.name])) },
+      { name: 'projectId', label: 'Projet (optionnel)', type: 'select', options: [['', '— aucun —']].concat(S.projects.filter((p) => !p.personal).map((p) => [p.id, p.name])) },
+      { name: 'title', label: 'Objet', required: true, full: true },
+      { name: 'description', label: 'Description', type: 'textarea', full: true }
+    ], submit: (v) => D.createTicket(S, v) });
+  },
+  ticketComment: (ds) => openForm({ title: 'Ajouter un commentaire', fields: [{ name: 'text', label: 'Commentaire', type: 'textarea', required: true, full: true }],
+    submit: (v) => D.commentTicket(S, ds.id, v.text) }),
+  ticketResolve: (ds) => openForm({ title: 'Résoudre le ticket', submitLabel: 'Marquer résolu',
+    fields: [{ name: 'resolution', label: 'Résolution apportée', type: 'textarea', required: true, full: true }],
+    submit: (v) => D.setTicketStatus(S, ds.id, 'résolu', { resolution: v.resolution }) }),
+  ticketClose: (ds) => run(() => D.setTicketStatus(S, ds.id, 'clos')),
+  ticketReopen: (ds) => run(() => D.setTicketStatus(S, ds.id, 'en cours')),
+  ticketRate: (ds) => openForm({ title: 'Satisfaction du client', submitLabel: 'Enregistrer',
+    fields: [{ name: 'score', label: 'Note (1 à 5)', type: 'select', options: [1, 2, 3, 4, 5].map((n) => [String(n), String(n)]), value: '5' }],
+    submit: (v) => D.rateTicket(S, ds.id, v.score) }),
+  newRelance: () => {
+    if (!S.clients.length) return toast('Créez d’abord un client.', 'err');
+    openForm({ title: 'Nouvelle relance', fields: relanceFields() , submit: (v) => D.createRelance(S, v) });
+  },
+  relanceFor: (ds) => openForm({ title: 'Nouvelle relance', fields: relanceFields(ds.id), submit: (v) => D.createRelance(S, v) }),
+  relanceToggle: (ds) => run(() => D.toggleRelance(S, ds.id)),
+  exportCsv: (ds) => {
+    const d = new Date().toISOString().slice(0, 10);
+    if (ds.v === 'pareto') {
+      downloadText(`pareto-${d}.csv`, toCsv(['Produit', 'Valeur commandée', 'Part %', 'Cumul %'],
+        D.pareto(S).map((r) => [r.name, r.value, r.share, r.cumShare])));
+    } else if (ds.v === 'ventes') {
+      downloadText(`ventes-${d}.csv`, toCsv(['Numéro', 'Type', 'Client', 'Date', 'Montant net', 'Encaissé', 'Dû'],
+        S.invoices.map((i) => [i.number, i.type, clientName(i.clientId), i.issuedAt, D.invoiceNet(S, i), D.invoicePaid(S, i.id), D.invoiceDue(S, i)])));
+    } else if (ds.v === 'paiements') {
+      downloadText(`paiements-${d}.csv`, toCsv(['Numéro', 'Facture', 'Montant', 'Mode', 'Référence', 'Statut', 'Date'],
+        S.payments.map((p) => [p.number, (byId(S.invoices, p.invoiceId) || {}).number || '', p.amount, p.method, p.reference, p.status, p.createdAt])));
+    } else if (ds.v === 'tickets') {
+      downloadText(`tickets-${d}.csv`, toCsv(['Numéro', 'Client', 'Objet', 'Priorité', 'Statut', 'Échéance', 'Satisfaction'],
+        S.tickets.map((t) => [t.number, clientName(t.clientId), t.title, t.priority, t.status, t.dueAt, t.satisfaction ?? ''])));
+    }
+    toast('Export téléchargé.', 'ok');
+  }
+});
+
+function relanceFields(preselect = '') {
+  return [
+    { name: 'clientId', label: 'Client', type: 'select', required: true, value: preselect, options: S.clients.map((c) => [c.id, c.name]) },
+    { name: 'dueDate', label: 'Échéance', type: 'date' },
+    { name: 'note', label: 'Motif de la relance', type: 'textarea', required: true, full: true }
+  ];
+}
+
+Object.assign(CHANGES, {
+  prodProject: (ds, el) => { UI.prodProject = el.value; render(); },
+  taskStatus: (ds, el) => {
+    if (el.value === 'Bloqué') {
+      openForm({ title: 'Décrire le blocage', submitLabel: 'Bloquer',
+        fields: [{ name: 'comment', label: 'Blocage', type: 'textarea', required: true, full: true }],
+        submit: (v) => D.setTaskStatus(S, ds.id, 'Bloqué', v.comment) });
+      render();
+    } else run(() => D.setTaskStatus(S, ds.id, el.value));
+  },
+  ticketAssign: (ds, el) => run(() => D.assignTicket(S, ds.id, el.value || null))
+});
+
+Object.assign(FORMS, {
+  appActivate: async (form) => {
+    const code=String(new FormData(form).get('code')||'').trim().toUpperCase();
+    try{
+      const {data}=await v3Request('/v1/activate',{method:'POST',body:{productId:APP.PRODUCT,code,installationId:installationId()}});
+      if(!data.ok||!data.token)throw new Error(data.error||'Activation refusée.');
+      const claims=await verifyLicenseProof(data.token,data.publicKey);
+      const statusResult=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token:data.token,installationId:installationId()}});
+      if(!statusResult.data.active)throw new Error(statusResult.data.error||'La licence ne passe pas la vérification de statut.');
+      const meta={kind:'license',licenseType:statusResult.data.licenseType||'Licence active',expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
+      await saveAppLicense(data.token,meta);if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
+      toast('Licence activée et signature vérifiée.','ok');render();
+    }catch(e){toast(e.message||'Activation impossible.','err')}
+  },
+  artifacts: (form) => { const fd = Object.fromEntries(new FormData(form)); run(() => D.setDeliveryArtifacts(S, form.dataset.id, fd)); },
+  pv: (form) => { const fd = Object.fromEntries(new FormData(form)); if (run(() => D.recordDeliveryPV(S, form.dataset.id, fd))) form.reset(); }
+});
+
+/* ===================== LICENCES : actions ===================== */
+Object.assign(ACTIONS, {
+  saveToken: () => openForm({ title: 'Jeton administrateur', async: true, submitLabel: 'Enregistrer',
+    fields: [
+      { type: 'note', label: 'Le jeton est chiffré sur cet appareil et n’est jamais affiché. Ne le partagez pas.' },
+      { name: 'token', label: 'Jeton administrateur', type: 'password', required: true, full: true }
+    ],
+    submit: async (v) => {
+      await saveAdminToken(String(v.token || '').trim());
+      try { await adminApi('/admin/usage'); }
+      catch (e) { forgetAdminToken(); throw new Error('Jeton refusé par le worker : ' + e.message); }
+    } }),
+  forgetToken: () => { forgetAdminToken(); toast('Jeton oublié sur cet appareil.', 'ok'); render(); },
+  syncLicenses: () => runAsync(async () => {
+    const r = await adminApi('/admin/licenses');
+    D.syncLicenseStatuses(S, r.items);
+  }),
+  newLicense: async () => { if (!UI.apps) { try { const a = await adminApi('/admin/apps'); UI.apps = a.items || []; } catch (e) { return toast('Catalogue Worker inaccessible : ' + e.message, 'err'); } } if (!UI.apps.some(a => a.status === 'active')) return toast('Aucune application active : enregistre d’abord le catalogue Worker.', 'err'); return openForm({ title: 'Nouvelle licence', async: true, keepOpen: true, submitLabel: 'Créer et archiver',
+    fields: [
+      { type: 'note', label: 'Trial gratuit 72 h automatique à la première activation cliente. Ce formulaire est réservé aux licences commerciales, Owner et tests internes.' },
+      { name: 'productId', label: 'Application enregistrée active', type: 'select', required: true, value: '', options: UI.apps.filter(a => a.status === 'active').map(a => [a.productId, a.name]) },
+      { name: 'customerName', label: 'Client', required: true },
+      { name: 'customerEmail', label: 'E-mail du client', type: 'email' },
+      { name: 'plan', label: 'Type', type: 'select', value: 'annual', options: [['monthly', 'Mensuelle'], ['annual', 'Annuelle'], ['lifetime', 'À vie'], ['owner', 'Owner'], ['test_day', 'Test interne 1 jour']] },
+      { name: 'maxDevices', label: 'Appareils autorisés', type: 'number', value: 1 },
+      { name: 'paymentReference', label: 'Référence de paiement (INTERNAL-TEST pour un test)', required: true },
+      { name: 'paymentConfirmed', label: 'Paiement confirmé', type: 'checkbox' },
+      { name: 'cloudEnabled', label: 'Cloud V3 + R2 inclus dans ce plan', type: 'checkbox', value: true },
+      { name: 'cloudMb', label: 'Quota D1 (Mo)', type: 'number', step: 'any', value: 100 },
+      { name: 'cloudRequests', label: 'Requêtes Cloud par jour', type: 'number', value: 10000 }
+    ],
+    submit: async (v) => {
+      const res = await adminApi('/admin/licenses', { method: 'POST', body: {
+        productId: v.productId, customerName: v.customerName, customerEmail: v.customerEmail, plan: v.plan,
+        maxDevices: Number(v.maxDevices) || 1, paymentReference: v.paymentReference, paymentConfirmed: v.paymentConfirmed } });
+      codeModal(res.code, res.customerName);            // affiché avant tout chiffrement : le code ne se perd pas
+      const cloud = { enabled: !!v.cloudEnabled, maxBytes: Math.round(Number(v.cloudMb) * 1048576), requestsDay: Number(v.cloudRequests), updatedAt: res.createdAt.slice(0, 10) };
+      let cloudApplied = true;
+      try { await adminApi('/admin/licenses/' + res.id + '/cloud', { method: 'PATCH', body: { enabled: cloud.enabled, maxBytes: cloud.maxBytes, requestsDay: cloud.requestsDay } }); }
+      catch (e) { cloudApplied = false; }
+      const code = await seal(res.code);
+      D.addLicenseRecord(S, { id: res.id, productId: res.productId, customerName: res.customerName, customerEmail: v.customerEmail,
+        plan: res.plan, maxDevices: res.maxDevices, paymentReference: v.paymentReference, createdAt: res.createdAt, expiresAt: res.expiresAt, code,
+        cloud: cloudApplied ? cloud : { enabled: false, maxBytes: 0, requestsDay: 0, updatedAt: null } });
+      if (!cloudApplied) toast('Licence créée, mais droits Cloud non confirmés : Cloud considéré désactivé. Corrigez avec « Droits Cloud » après vérification Worker.', 'err');
+    } }); },
+  revealCode: async (ds) => {
+    const l = byId(S.licenseRegister, ds.id);
+    if (!l || !l.code) return toast('Code introuvable.', 'err');
+    try { codeModal(await unseal(l.code), l.customerName); }
+    catch (e) { toast('Impossible de lire le code sur cet appareil.', 'err'); }
+  },
+  cloudEdit: async (ds) => {
+    const l = byId(S.licenseRegister, ds.id);
+    if (!l) return toast('Licence introuvable.', 'err');
+    const cur = l.cloud || { enabled: false, maxBytes: 104857600, requestsDay: 10000 };
+    openForm({ title: `Droits Cloud · ${l.customerName}`, async: true, submitLabel: 'Enregistrer les droits',
+      fields: [
+        { type: 'note', label: 'Droits de synchronisation de cette licence. Un client n’a le Cloud que s’il l’a payé.' },
+        { name: 'enabled', label: 'Cloud activé', type: 'checkbox', value: cur.enabled },
+        { name: 'mb', label: 'Quota de stockage (Mo)', type: 'number', step: 'any', value: Math.round(cur.maxBytes / 1048576 * 100) / 100 },
+        { name: 'requests', label: 'Requêtes par jour', type: 'number', value: cur.requestsDay }
+      ],
+      submit: async (v) => {
+        const body = { enabled: !!v.enabled, maxBytes: Math.round(Number(v.mb) * 1048576), requestsDay: Number(v.requests) };
+        await adminApi('/admin/licenses/' + l.id + '/cloud', { method: 'PATCH', body });
+        D.setLicenseCloud(S, l.id, body);
+      } });
+  },
+  refreshQuotas: () => runAsync(async () => {
+    const [api, q] = await Promise.all([adminApi('/admin/usage'), adminApi('/admin/quotas')]);
+    UI.quotas = { ...q, api };
+  }),
+  dashboardKpi: (ds) => { UI.route = ds.v || 'reporting'; location.hash = '#/' + UI.route; render(); },
+  appRegister: () => {
+    if (!localStorage.getItem(VAULT.tokenKey)) return toast('Enregistre d’abord le jeton administrateur.', 'err');
+    openForm({ title: 'Enregistrer une application dans le catalogue Worker', async: true, submitLabel: 'Enregistrer + Trial automatique',
+      fields: [
+        { name: 'name', label: 'Nom de l’application', required: true },
+        { name: 'productId', label: 'Product ID unique (A-Z, 0-9, tirets)', required: true },
+        { type: 'note', label: 'Le produit est enregistré côté Worker/D1. Il devient éligible au Trial automatique 72 h. Le compteur ne démarre qu’à la première activation en ligne du client.' }
+      ],
+      submit: async (v) => {
+        const name = String(v.name || '').trim(); const productId = String(v.productId || '').trim().toUpperCase();
+        if (name.length < 2 || name.length > 80) throw new Error('Nom invalide (2 à 80 caractères).');
+        if (!/^[A-Z0-9][A-Z0-9-]{2,63}$/.test(productId)) throw new Error('Product ID invalide : 3 à 64 caractères, majuscules, chiffres et tirets.');
+        if ((UI.apps || []).some(a => a.productId === productId)) throw new Error('Product ID déjà enregistré.');
+        await adminApi('/admin/apps', { method: 'POST', body: { productId, name, status: 'active' } });
+        const a = await adminApi('/admin/apps'); UI.apps = a.items || [];
+        if (!UI.apps.some(a => a.productId === productId && a.status === 'active')) throw new Error('Produit non retrouvé actif après relecture Worker.');
+      }
+    });
+  },
+  refreshApps: () => runAsync(async () => {
+    const [a, l] = await Promise.all([adminApi('/admin/apps'), adminApi('/admin/licenses')]);
+    UI.apps = a.items || [];
+    const counts = {};
+    (l.items || []).forEach((x) => {
+      const c = counts[x.productId] = counts[x.productId] || { active: 0, revoked: 0 };
+      if (x.status === 'active') c.active++; else c.revoked++;
+    });
+    UI.appCounts = counts;
+  }),
+  toggleApp: (ds) => runAsync(async () => {
+    const a = UI.apps.find((x) => x.productId === ds.id);
+    if (!a) throw new Error('Application introuvable : actualisez la liste.');
+    const status = a.status === 'active' ? 'inactive' : 'active';
+    await adminApi('/admin/apps/' + a.productId, { method: 'PATCH', body: { name: a.name, status } });
+    a.status = status;
+  }),
+  licenseEdit: (ds) => {
+    const l = byId(S.licenseRegister, ds.id);
+    if (!l) return toast('Licence introuvable.', 'err');
+    openForm({ title: `Modifier · ${l.customerName}`, async: true, submitLabel: 'Enregistrer',
+      fields: [
+        { name: 'customerName', label: 'Client', required: true, value: l.customerName },
+        { name: 'customerEmail', label: 'E-mail du client', type: 'email', value: l.customerEmail || '' },
+        { name: 'paymentReference', label: 'Référence de paiement', value: l.paymentReference || '' },
+        { name: 'maxDevices', label: 'Appareils autorisés (1 à 10)', type: 'number', value: l.maxDevices }
+      ],
+      submit: async (v) => {
+        const body = { customerName: v.customerName, customerEmail: v.customerEmail, paymentReference: v.paymentReference, maxDevices: Number(v.maxDevices) };
+        await adminApi('/admin/licenses/' + l.id, { method: 'PATCH', body });
+        D.updateLicenseRecord(S, l.id, body);
+      } });
+  },
+  licenseDelete: async (ds) => {
+    const l = byId(S.licenseRegister, ds.id);
+    if (!l) return toast('Licence introuvable.', 'err');
+    if (!confirm(`Supprimer la licence de ${l.customerName} ? Elle sera révoquée côté Worker et retirée de ce registre. Le code ne sera plus lisible ici.`)) return;
+    await runAsync(async () => {
+      await adminApi('/admin/licenses/' + l.id, { method: 'DELETE' });
+      D.deleteLicenseRecord(S, l.id);
+    });
+  },
+  appRename: (ds) => {
+    const a = (UI.apps || []).find((x) => x.productId === ds.id);
+    if (!a) return toast('Actualisez la liste des applications.', 'err');
+    openForm({ title: `Renommer · ${a.productId}`, async: true, submitLabel: 'Enregistrer',
+      fields: [{ name: 'name', label: 'Nom affiché (2 à 80 caractères)', required: true, value: a.name }],
+      submit: async (v) => {
+        const name = String(v.name || '').trim();
+        if (name.length < 2 || name.length > 80) throw new Error('Nom entre 2 et 80 caractères.');
+        await adminApi('/admin/apps/' + a.productId, { method: 'PATCH', body: { name, status: a.status === 'active' ? 'active' : 'inactive' } });
+        a.name = name;
+      } });
+  },
+  appDelete: async (ds) => {
+    const a = (UI.apps || []).find((x) => x.productId === ds.id);
+    if (!a) return toast('Actualisez la liste des applications.', 'err');
+    if (!confirm(`Supprimer « ${a.name} » ? Si elle a des licences, elle sera seulement archivée. Si elle a des licences actives, il faut d’abord les révoquer.`)) return;
+    try {
+      const res = await adminApi('/admin/apps/' + a.productId, { method: 'DELETE' });
+      if (res.archived) { a.status = 'inactive'; toast('Application archivée : elle a encore des licences.', 'ok'); }
+      else { UI.apps = UI.apps.filter((x) => x.productId !== a.productId); toast('Application supprimée.', 'ok'); }
+      render();
+    } catch (e) { toast(e.message, 'err'); }
+  },
+  copyCode: (ds) => { navigator.clipboard.writeText(ds.code).then(() => toast('Code copié.', 'ok'), () => toast('Copie impossible : sélectionnez le code à la main.', 'err')); },
+  revokeLicense: (ds) => runAsync(async () => {
+    await adminApi('/admin/licenses/' + ds.id + '/revoke', { method: 'POST' });
+    D.revokeLicenseRecord(S, ds.id);
+  })
+});
+
+function clientFields(c = {}) {
+  return [
+    { name: 'type', label: 'Type', type: 'select', options: [['entreprise', 'Entreprise'], ['particulier', 'Particulier']], value: c.type || 'entreprise' },
+    { name: 'name', label: 'Nom', required: true, value: c.name || '' },
+    { name: 'contact', label: 'Contact', value: c.contact || '' },
+    { name: 'email', label: 'E-mail', type: 'email', value: c.email || '' },
+    { name: 'phone', label: 'Téléphone', value: c.phone || '' },
+    { name: 'nif', label: 'NIF', value: c.nif || '' },
+    { name: 'stat', label: 'Numéro STAT', value: c.stat || '' },
+    { name: 'address', label: 'Adresse', type: 'textarea', full: true, value: c.address || '' }
+  ];
+}
+function productFields(p = {}, edit = false) {
+  const f = [
+    { name: 'name', label: 'Nom', required: true, value: p.name || '' },
+    { name: 'identifiant', label: 'Identifiant produit', required: !edit, value: p.identifiant || '' },
+    { name: 'type', label: 'Type', type: 'select', options: D.PRODUCT_TYPES.map((t) => [t, t]), value: p.type || 'standard' },
+    { name: 'category', label: 'Catégorie', value: p.category || '' },
+    { name: 'price', label: 'Prix (Ar)', type: 'number', step: 'any', value: p.price ?? 0 },
+    { name: 'licenseType', label: 'Type de licence', type: 'select', options: [['', '— aucun —']].concat(D.LICENSE_TYPES.map((t) => [t, t])), value: p.licenseType || '' },
+    { name: 'duration', label: 'Durée', value: p.duration || '' },
+    { name: 'status', label: 'Statut', type: 'select', options: [['actif', 'Actif'], ['inactif', 'Inactif']], value: p.status || 'actif' },
+    { name: 'description', label: 'Description', type: 'textarea', full: true, value: p.description || '' }
+  ];
+  return edit ? f.filter((x) => x.name !== 'identifiant' && x.name !== 'type') : f;
+}
+
+/* Démonstration : tout passe par le domaine, données préfixées [Démo] */
+function seedDemo() {
+  const now = new Date();
+  const ago = (n) => new Date(now.getTime() - n * 864e5);
+  const ahead = (n) => new Date(now.getTime() + n * 864e5);
+  if (!S.company.name) S.company = { ...S.company, name: 'AppForge Studio (démo)', address: 'Antananarivo, Madagascar' };
+  const c1 = D.createClient(S, { type: 'entreprise', name: '[Démo] Société Ravo', contact: 'Contact démo', email: 'contact@example.com' }, ago(45));
+  const c2 = D.createClient(S, { type: 'particulier', name: '[Démo] Client particulier', contact: 'Contact démo' }, ago(40));
+  const p1 = D.createProduct(S, { name: '[Démo] Gestion de stock', identifiant: 'APP-STOCK', type: 'standard', category: 'Gestion', price: 350000, licenseType: 'annuelle', duration: '12 mois', description: 'Application standard de démonstration', status: 'actif' }, ago(60));
+  D.createProduct(S, { name: '[Démo] Application sur mesure', identifiant: 'SUR-MESURE', type: 'sur mesure', category: 'Développement', price: 0, status: 'actif' }, ago(60));
+  const lead = D.createLead(S, { name: 'Contact démo', company: '[Démo] Boutique', need: 'Gestion des ventes', source: 'Facebook' }, ago(10));
+  D.moveLead(S, lead.id, 'Besoin identifié', 'Démo', ago(8));
+
+  const accepted = (client, lines, date, dep = 30) => {
+    const q = D.createQuote(S, { clientId: client.id, lines, depositPct: dep, globalDiscount: 0, paymentTerms: 'Démo' }, date);
+    D.setQuoteStatus(S, q.id, 'envoyé', date); D.setQuoteStatus(S, q.id, 'accepté', date);
+    return q;
+  };
+  const q1 = accepted(c1, [
+    { productId: p1.id, designation: p1.name, qty: 1, price: p1.price, discount: 0 },
+    { designation: 'Formation (démo)', qty: 1, price: 150000, discount: 0 }
+  ], ago(44));
+  const o1 = D.createOrderFromQuote(S, q1.id, ago(43));
+  const acompte = D.createInvoice(S, { orderId: o1.id, type: 'acompte', amount: round2(o1.total * o1.depositPct / 100), dueDate: D.isoDay(ago(30)) }, ago(43));
+  const pay1 = D.createPayment(S, { invoiceId: acompte.id, amount: acompte.amount, method: 'MVola', reference: 'DEMO-MVOLA-001', proof: 'Capture démo' }, ago(42));
+  D.confirmPayment(S, pay1.id, ago(42));
+  const rest = D.orderSummary(S, o1.id).toInvoice;
+  const solde = D.createInvoice(S, { orderId: o1.id, type: 'solde', amount: rest, dueDate: D.isoDay(ahead(20)) }, ago(5));
+  D.createPayment(S, { invoiceId: solde.id, amount: round2(rest / 2), method: 'Espèces' }, now);
+
+  const q2 = accepted(c2, [{ designation: 'Site vitrine (démo)', qty: 1, price: 200000, discount: 0 }], ago(40));
+  const o2 = D.createOrderFromQuote(S, q2.id, ago(39));
+  D.createInvoice(S, { orderId: o2.id, type: 'standard', amount: o2.total, dueDate: D.isoDay(ago(10)) }, ago(39));
+
+  const pr = D.createProject(S, { name: '[Démo] Gestion de stock — Ravo', personal: false, clientId: c1.id, orderId: o1.id, deadline: D.isoDay(ahead(60)) }, ago(38));
+  for (let i = 0; i < 5; i++) D.advanceProject(S, pr.id, ago(3));
+  D.createProject(S, { name: '[Démo] Outil interne', personal: true, deadline: D.isoDay(ago(5)) }, ago(20));
+  const t1 = D.createTask(S, { projectId: pr.id, title: '[Démo] Maquette des écrans stock', responsable: 'Équipe démo', priority: 'Haute', deadline: D.isoDay(ahead(10)) }, ago(30));
+  D.setTaskStatus(S, t1.id, 'Terminé', '', ago(20));
+  D.createTask(S, { projectId: pr.id, title: '[Démo] Intégration de la base', responsable: 'Équipe démo', priority: 'Moyenne', deadline: D.isoDay(ahead(25)), dependsOn: t1.id }, ago(20));
+  D.createTicket(S, { clientId: c1.id, projectId: pr.id, priority: 'Haute', title: '[Démo] Question sur les droits d’accès', description: 'Exemple de démonstration' }, ago(3));
+  D.createDelivery(S, { projectId: pr.id, version: '0.1.0-démo' }, ago(2));
+}
+
+/* Rendu */
+function renderUserSelect(u) {
+  document.getElementById('userSel').innerHTML = S.users.map((x) => `<option value="${esc(x.id)}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)} · ${esc(x.role)}</option>`).join('');
+}
+function render() {
+  TSEQ = 0;
+  const u = D.activeUser(S);
+  const allowed = ROUTES.filter((r) => D.can(u.role, r.res));
+  if (!allowed.some((r) => r.id === UI.route)) UI.route = allowed[0] ? allowed[0].id : 'journal';
+  if (location.hash !== '#/' + UI.route) history.replaceState(null, '', '#/' + UI.route);
+  const navGroups = [
+    {title:'Pilotage',ids:['dashboard','reporting']},
+    {title:'Conception & méthode',ids:['conception','guide']},
+    {title:'Commercial',ids:['crm','catalogue','ventes','renouvellement']},
+    {title:'Opérations',ids:['projets','production','livraisons','support']},
+    {title:'Licences & Cloud',ids:['licences','activation','cloud','applications']},
+    {title:'Administration',ids:['admin','journal']}
+  ];
+  const navIcons = {
+    dashboard:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    reporting:'<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/><circle cx="19" cy="7" r="1"/>',
+    crm:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>',
+    catalogue:'<path d="M4 5h16a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z"/><path d="M4 5v12a2 2 0 0 0 2 2M8 9h10M8 13h8"/>',
+    ventes:'<path d="M4 4h2l2.5 12h11l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>',
+    renouvellement:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.5 9A7 7 0 0 1 19 6l1 1M5 17l1 1a7 7 0 0 0 12-3"/>',
+    projets:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3h8v2M7 10h10M7 14h6"/>',
+    production:'<path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/>',
+    livraisons:'<path d="M3 7h12v10H3zM15 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+    support:'<circle cx="12" cy="12" r="9"/><path d="M8 9a4 4 0 0 1 8 0c0 3-4 3-4 5M12 17v.1"/>',
+    licences:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    activation:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8 12 2.5 2.5L16 9"/>',
+    cloud:'<path d="M7 18a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1 0 7H7z"/><path d="M12 12v6m-3-3 3 3 3-3"/>',
+    applications:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 16h3"/>',
+    admin:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 2-2 2-2.2-1.2a7 7 0 0 1-1.6.7L14.5 21h-3l-.5-2.4a7 7 0 0 1-1.6-.7L7.2 19l-2-2 1.2-2.1a7 7 0 0 1-.7-1.6L3.5 12.8v-3l2.4-.5a7 7 0 0 1 .7-1.6L5.4 5.5l2-2 2.1 1.2a7 7 0 0 1 1.6-.7L13.6 1.5h3l.5 2.4a7 7 0 0 1 1.6.7l2.2-1.2 2 2-1.2 2.1a7 7 0 0 1 .7 1.6l2.4.5v3l-2.4.5a7 7 0 0 1-.7 1.6"/>',
+    journal:'<path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/>'
+  };
+  document.getElementById('nav').innerHTML = navGroups.map(g=>{
+    const links=allowed.filter(r=>g.ids.includes(r.id));
+    if(!links.length)return '';
+    return `<div class="nav-group-label">${g.title}</div>`+links.map(r=>`<a href="#/${r.id}" class="${r.id===UI.route?'active':''}" title="${esc(r.label)}"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${navIcons[r.id]||navIcons.dashboard}</svg></span><span class="nav-text">${esc(r.label)}</span></a>`).join('');
+  }).join('')+PHASE2.map(p=>`<span class="soon">${esc(p)}<small>bientôt</small></span>`).join('');
+  const mobileNavIcons={dashboard:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-6h6v6"/>',crm:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M17 5.5a3 3 0 0 1 0 5.8M18 15c2 .7 3 2.3 3 5"/>',catalogue:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/>',ventes:'<path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 2-1.5L21 9H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5/>'};
+  const mobileNavItems=allowed.slice(0,4);
+  document.getElementById('mnav').innerHTML=mobileNavItems.map(r=>`<button class="${r.id===UI.route?'on':''}" data-act="go" data-v="${r.id}" aria-label="${esc(r.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${mobileNavIcons[r.id]||mobileNavIcons.dashboard}</g></svg><span>${esc(r.short)}</span></button>`).join('')+`<button data-act="more" aria-label="Plus de sections"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8">${mobileNavIcons.more}</g></svg><span>Plus</span></button>`;
+  const page = PAGES[UI.route]();
+  document.getElementById('title').textContent = page.title;
+  document.getElementById('sub').textContent = page.sub || '';
+  document.getElementById('actions').innerHTML = page.actions || '';
+  document.getElementById('tabs').innerHTML = page.tabs || '';
+  document.getElementById('toolbar').innerHTML = (UI.route === 'crm' || (UI.route === 'production' && UI.prodView === 'kanban')) ? `<input class="search" data-q placeholder="Rechercher…" aria-label="Rechercher" value="${esc(UI.q)}">` : '';
+  document.getElementById('body').innerHTML = page.body();
+  renderUserSelect(u);
+}
+function renderBody() { TSEQ = 0; document.getElementById('body').innerHTML = PAGES[UI.route]().body(); }
+function route() {
+  const m = location.hash.match(/^#\/([a-z]+)/);
+  UI.route = m ? m[1] : 'dashboard';
+  UI.q = '';
+  closeModal();
+  render();
+}
+
+/* Événements */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const fn = ACTIONS[t.dataset.act];
+  if (!fn) return;
+  if (t.tagName !== 'A') e.preventDefault();
+  fn(t.dataset, t);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.name === 'l_prod') {
+    const row = el.closest('[data-line]'); const p = byId(S.products, el.value);
+    if (p && row) { row.querySelector('[name=l_des]').value = p.name; row.querySelector('[name=l_price]').value = p.price; }
+    return;
+  }
+  const t = el.closest && el.closest('[data-change]');
+  if (t && CHANGES[t.dataset.change]) CHANGES[t.dataset.change](t.dataset, el);
+});
+document.addEventListener('input', (e) => {
+  if (e.target.matches && e.target.matches('[data-q]')) { UI.q = e.target.value; renderBody(); return; }
+  if (e.target.matches && e.target.matches('[data-qt]')) { const id = e.target.dataset.qt; UI.tq[id] = e.target.value; const el = document.querySelector('[data-tbody="' + id + '"]'); if (el) el.innerHTML = tableContent(id); }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  if (f.id === 'mform' && formHandler) { e.preventDefault(); formHandler(Object.fromEntries(new FormData(f)), f); return; }
+  if (f.dataset && f.dataset.form && FORMS[f.dataset.form]) { e.preventDefault(); FORMS[f.dataset.form](f); }
+});
+document.getElementById('overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+document.getElementById('importFile').addEventListener('change', (e) => {
+  const el = e.target; const f = el.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      let obj = JSON.parse(r.result);
+      if(obj?.format==='appforge-business-ultimate-local-encrypted-v1'){
+        const pin=prompt('PIN à 4 chiffres pour déchiffrer cette sauvegarde :')||'';
+        if(!/^\\d{4}$/.test(pin))throw new Error('PIN invalide : 4 chiffres requis.');
+        obj=await decryptCloudSnapshot({...obj,format:'appforge-business-ultimate-encrypted-v1'},pin);
+      }
+      const lists = ['users', 'clients', 'products', 'leads', 'quotes', 'orders', 'invoices', 'credits', 'payments', 'projects', 'licenses', 'licenseRegister', 'tasks', 'deliveries', 'tickets', 'relances', 'audit', 'paymentModes'];
+      if (!obj || obj.schema !== 1 || lists.some((k) => !Array.isArray(obj[k]))) throw new Error('format de sauvegarde non reconnu');
+      if (!confirm('Remplacer les données actuelles par cette sauvegarde ? L’état actuel sera conservé dans ce navigateur.')) return;
+      try { localStorage.setItem(APP.KEY + '_before_import', JSON.stringify(S)); } catch (err) { /* stockage plein */ }
+      S = D.ensureP2(obj); run(() => {});
+    } catch (err) { toast('Fichier invalide : ' + err.message, 'err'); }
+    el.value = '';
+  };
+  r.readAsText(f);
+});
+
+document.addEventListener('change',e=>{if(e.target?.id==='cloudAttachmentsToggle'){try{setCloudAttachments(e.target.checked);const file=document.getElementById('r2File'),upload=document.querySelector('[data-act=\"cloudUpload\"]');if(file)file.disabled=!e.target.checked;if(upload)upload.disabled=!e.target.checked;toast(e.target.checked?'Synchronisation R2 activée pour les nouveaux envois.':'R2 désactivé pour les nouveaux envois; fichiers Cloud conservés.','ok')}catch(err){e.target.checked=false;toast('Préférence non enregistrée localement.','err')}}});
+window.addEventListener('hashchange', route);
+(function init() {
+  const theme = localStorage.getItem(APP.THEME);
+  if (theme) document.documentElement.dataset.theme = theme;
+  route();
+})();
+
+// Toggle R2 attachment-sync preference.
+document.addEventListener('change',e=>{if(e.target?.id==='cloudAttachmentsToggle'){try{setCloudAttachments(e.target.checked);const file=document.getElementById('r2File'),upload=document.querySelector('[data-act=\"cloudUpload\"]');if(file)file.disabled=!e.target.checked;if(upload)upload.disabled=!e.target.checked;toast(e.target.checked?'Synchronisation R2 activée pour les nouveaux envois.':'R2 désactivé pour les nouveaux envois; fichiers Cloud conservés.','ok')}catch(err){e.target.checked=false;toast('Préférence non enregistrée localement.','err')}}});
+</script>
+</body>
+</html>,
+      items:[card('Chiffre d’affaires net', money(k.ca), 'Factures émises moins avoirs'),
+      card('Ventes du mois', money(k.ventesMois), delta === null ? 'Pas de données le mois précédent' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} % vs mois précédent`),
+      card('Encaissements', money(k.encaisse), `Ce mois : ${money(k.encaisseMois)}`, 'ok'),
+      card('Créances clients', money(k.creances), 'Factures non soldées', k.creances > 0 ? 'warn' : ''),
+      card('Impayés', money(k.impayes), 'Échéance dépassée', k.impayes > 0 ? 'bad' : ''),
+      card('Devis en attente', k.devisAttente, 'Envoyés, sans réponse'),
+      card('Commandes en cours', k.commandesEnCours, 'Non livrées')] },
+    { id:'operations', title:'Projets & opérations', color:'operations', icon:'↗',
+      items:[card('Projets en production', k.projetsProduction, 'Conception, développement, tests'),
+      card('Projets en retard', k.projetsRetard, 'Échéance dépassée', k.projetsRetard ? 'bad' : ''),
+      card('Livraisons en cours', k.livraisonsAttente, 'Non archivées')] },
+    { id:'support', title:'Clients & support', color:'support', icon:'◉',
+      items:[card('Tickets support ouverts', k.ticketsOuverts, 'Ouverts ou en attente client'),
+      card('Tickets en retard', k.ticketsRetard, 'Délai de priorité dépassé', k.ticketsRetard ? 'bad' : '')] },
+    { id:'products', title:'Produits & licences', color:'products', icon:'◇',
+      items:[card('Applications commercialisées', k.appsCommercialisees, 'Produits standard actifs'),
+      card('Licences actives', k.licencesActives, 'Reçues du serveur'),
+      card('Licences expirant (30 j)', k.licencesExpirant, 'Dans les 30 prochains jours', k.licencesExpirant ? 'warn' : '')] }
+  ];
+  const cards = kpiGroups.map(g => `<section class="kpi-category ${g.color}"><header><span class="category-icon">${g.icon}</span><div><h2>${g.title}</h2><small>${g.items.length} indicateurs</small></div></header><div class="kpi-grid">${g.items.join('')}</div></section>`).join('');
   const late = S.invoices.filter((i) => i.dueDate && i.dueDate < today && D.invoiceDue(S, i) > 0.005);
   const lateP = S.projects.filter((p) => p.deadline && p.deadline < today && p.stage !== 'Maintenance');
   const alerts = [
