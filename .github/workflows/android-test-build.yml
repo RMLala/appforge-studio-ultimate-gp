@@ -30,7 +30,7 @@ jobs:
       - name: Upload standalone HTML preview for review
         uses: actions/upload-artifact@v4
         with:
-          name: AppForge-Business-Ultimate-HTML-Preview
+          name: AppForge-Business-Ultimate-v1.1.4-Build114-HTML-Preview
           path: app/src/main/assets/index.html
           retention-days: 30
       - name: Install required SDK packages
