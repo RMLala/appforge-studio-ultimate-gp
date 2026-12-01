@@ -2,6 +2,8 @@ name: AppForge Android Test APKs
 on:
   push:
     branches: ['fix/android-build-sdk-licenses']
+  pull_request:
+    branches: ['fix/android-build-sdk-licenses']
   workflow_dispatch:
 permissions:
   contents: read
