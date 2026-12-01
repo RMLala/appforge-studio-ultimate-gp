@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <!-- Release: v1.1.3 | AppForge Business Ultimate V3 + R2 | 2026-12-01 -->
+<!-- Premium dashboard: categorized KPIs, home hero and icon-labelled mobile quick navigation -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AppForge Studio Business Ultimate — V3 + R2 · v1.1.3</title>
@@ -103,8 +104,8 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:10px
 
 /* Premium categorized sidebar + AppForge identity */
 .brand{display:flex;align-items:center;gap:10px;margin:0 5px 18px;padding:7px 5px;color:var(--tx);background:none;-webkit-background-clip:initial;}
-.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;box-shadow:0 5px 14px #4f46e533}
-.brand-mark svg{width:25px;height:25px;display:block}
+.brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#02051e;display:grid;place-items:center;box-shadow:0 0 16px #00d9ff44;overflow:hidden}
+.brand-mark svg{width:44px;height:44px;display:block}
 .brand-copy{display:flex;flex-direction:column;line-height:1.15;font-size:14px;font-weight:800;letter-spacing:-.2px}
 .brand-copy small{font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--mu);margin-top:4px}
 #nav{display:flex;flex-direction:column;gap:2px}
@@ -145,12 +146,12 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:10px
 
 /* Conception guidée client — premium wizard */
 .cg-hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;padding:24px;border-radius:18px;margin-bottom:14px}.cg-hero h1{margin:7px 0;font-size:26px}.cg-hero p{margin:0;opacity:.9;max-width:720px}.cg-badge{font-size:11px;letter-spacing:.12em;font-weight:800;opacity:.9}.cg-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.cg-steps button{display:flex;gap:8px;align-items:center;justify-content:flex-start;white-space:normal;text-align:left;font-size:12px;padding:10px 8px;border-radius:11px}.cg-steps button span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--bd);font-weight:800;flex:none}.cg-steps button.active{background:var(--grad);color:#fff;border-color:transparent}.cg-steps button.done{border-color:#16a34a}.cg-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0}.cg-card h2{margin:0 0 6px}.cg-help{color:var(--mu);margin:0 0 16px}.cg-choice-group{margin:16px 0}.cg-choice-title{font-weight:750;margin-bottom:8px}.cg-choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;margin:7px 0;color:var(--tx);cursor:pointer;background:var(--bg)}.cg-choice:has(input:checked){border-color:var(--p1);box-shadow:0 0 0 2px color-mix(in srgb,var(--p1) 14%,transparent);background:color-mix(in srgb,var(--p1) 5%,var(--card))}.cg-choice input{width:auto;margin:3px 0 0;flex:none}.cg-choice span{font-weight:600}.cg-choice small{display:block;color:var(--mu);font-weight:400;margin-top:3px}.cg-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0}.cg-summary{background:color-mix(in srgb,var(--p1) 6%,var(--card));border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0}.cg-summary ul{padding-left:20px;margin:8px 0}.cg-summary li{margin:5px 0}@media(max-width:600px){.cg-hero{padding:17px}.cg-hero h1{font-size:22px}.cg-steps{grid-template-columns:repeat(2,1fr)}.cg-steps button{font-size:11px}.cg-card{padding:12px}.cg-choice{padding:10px}.cg-footer{align-items:stretch}.cg-footer .row{width:100%;justify-content:space-between}}
-</style>
+/* premium dashboard */.dashboard-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:20px;padding:24px;margin:4px 0 22px;border-radius:22px;color:#f8fafc;background:radial-gradient(circle at 85% 20%,rgba(93,80,255,.35),transparent 32%),linear-gradient(135deg,#10172e,#172c52 58%,#1d2551);border:1px solid rgba(110,140,255,.24);box-shadow:0 16px 40px rgba(21,34,70,.18)}.hero-eyebrow{font-size:11px;letter-spacing:.16em;color:#8bd9ff;font-weight:800}.hero-copy h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:10px 0}.hero-copy p{max-width:68ch;color:#cbd5e1;line-height:1.55;margin:0 0 16px}.hero-actions{display:flex;flex-wrap:wrap;gap:8px}.dashboard-hero button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}.dashboard-hero button.primary{background:linear-gradient(110deg,#00c8ff,#7657ff)}.hero-summary{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center}.hero-summary-label{font-size:12px;color:#cbd5e1}.hero-summary strong{font-size:42px;line-height:1.1;margin:5px 0}.hero-summary>span{font-size:12px;color:#cbd5e1}.hero-mini-stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.hero-mini-stats span{font-size:11px;background:rgba(255,255,255,.08);padding:6px 8px;border-radius:8px}.hero-mini-stats b{font-size:13px}.kpi-categories{display:grid;gap:18px;margin-bottom:22px}.kpi-category{border:1px solid var(--bd);background:var(--card);border-radius:17px;padding:15px 16px 16px;box-shadow:0 4px 14px rgba(15,23,42,.04)}.kpi-category header{display:flex;align-items:center;gap:10px;margin-bottom:13px}.kpi-category header h2{font-size:15px;margin:0}.kpi-category header small{color:var(--mu);font-size:11px}.category-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:800}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.kpi-category .kpi{border:1px solid var(--bd);border-left:4px solid var(--cat);border-top:1px solid var(--bd);border-radius:12px;padding:12px;text-align:left;transition:transform .16s,box-shadow .16s}.kpi-category .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}.kpi-category .kpi span{font-weight:600;color:var(--tx)}.kpi-category .kpi strong{font-size:clamp(16px,1.5vw,20px)}.kpi-category.finance{--cat:#0ea5e9}.kpi-category.finance .category-icon{background:#e0f2fe;color:#0369a1}.kpi-category.operations{--cat:#8b5cf6}.kpi-category.operations .category-icon{background:#ede9fe;color:#6d28d9}.kpi-category.support{--cat:#14b8a6}.kpi-category.support .category-icon{background:#ccfbf1;color:#0f766e}.kpi-category.products{--cat:#f59e0b}.kpi-category.products .category-icon{background:#fef3c7;color:#92400e}[data-theme=dark] .kpi-category.finance .category-icon{background:#0c4a6e;color:#bae6fd}[data-theme=dark] .kpi-category.operations .category-icon{background:#4c1d95;color:#ddd6fe}[data-theme=dark] .kpi-category.support .category-icon{background:#134e4a;color:#99f6e4}[data-theme=dark] .kpi-category.products .category-icon{background:#78350f;color:#fde68a}@media(max-width:760px){.dashboard-hero{grid-template-columns:1fr;padding:18px;border-radius:17px}.hero-summary{padding:12px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-category{padding:12px}.hero-actions button{white-space:normal}}.mnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:10px;line-height:1.1;font-weight:600}.mnav button svg{width:21px;height:21px;display:block}.mnav button.on{color:#fff;background:linear-gradient(120deg,#08b9f4,#7357ff);border-radius:12px}.mnav button span{display:block}.mnav{box-shadow:0 -8px 28px rgba(15,23,42,.08)}</style>
 </head>
 <body>
 <div class="shell">
   <aside>
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 28 10v12L16 29 4 22V10z" fill="none" stroke="white" stroke-width="1.7"/><path d="m10 20 6-11 6 11M12.8 15.5h6.4" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="white"/></svg></span><span class="brand-copy">AppForge Studio<small>BUSINESS ULTIMATE</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="afg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#0875ff"/><stop offset="1" stop-color="#d000ff"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="#02051e" stroke="url(#afg)" stroke-width="4"/><path d="M10 48 31 12 54 49 43 49 31 28 20 49Z" fill="url(#afg)"/><path d="M28 39h8" stroke="#00eaff" stroke-width="5" stroke-linecap="round"/><g transform="translate(25 30)"><rect width="7" height="7" rx="2" fill="#00e5ff"/><rect x="9" width="7" height="7" rx="2" fill="#c42aff"/><rect y="9" width="7" height="7" rx="2" fill="#078aff"/><rect x="9" y="9" width="7" height="7" rx="2" fill="#7d00ff"/></g></svg></span><span class="brand-copy">AppForge Studio<small>BUSINESS ULTIMATE</small></span></div>
     <nav id="nav"></nav>
   </aside>
   <main>
@@ -1029,23 +1030,13 @@ PAGES.dashboard = () => {
   const delta = k.ventesPrec ? ((k.ventesMois - k.ventesPrec) / k.ventesPrec * 100) : null;
   const KPI_ROUTES = {'Chiffre d’affaires net':'ventes','Ventes du mois':'ventes','Encaissements':'ventes','Créances clients':'ventes','Impayés':'ventes','Devis en attente':'ventes','Commandes en cours':'ventes','Projets en production':'projets','Projets en retard':'projets','Livraisons en cours':'livraisons','Tickets support ouverts':'support','Tickets en retard':'support','Applications commercialisées':'applications','Licences actives':'licences','Licences expirant (30 j)':'licences'};
   const card = (l, v, s = '', c = '') => `<button class="kpi ${c}" data-act="dashboardKpi" data-v="${KPI_ROUTES[l]||'reporting'}" title="Afficher le détail"><span>${esc(l)}</span><strong>${v}</strong>${s ? `<small>${s}</small>` : ''}</button>`;
-  const cards = [
-    card('Chiffre d’affaires net', money(k.ca), 'Factures émises moins avoirs'),
-    card('Ventes du mois', money(k.ventesMois), delta === null ? 'Pas de données le mois précédent' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} % vs mois précédent`),
-    card('Encaissements', money(k.encaisse), `Ce mois : ${money(k.encaisseMois)}`, 'ok'),
-    card('Créances clients', money(k.creances), 'Factures non soldées', k.creances > 0 ? 'warn' : ''),
-    card('Impayés', money(k.impayes), 'Échéance dépassée', k.impayes > 0 ? 'bad' : ''),
-    card('Devis en attente', k.devisAttente, 'Envoyés, sans réponse'),
-    card('Commandes en cours', k.commandesEnCours, 'Non livrées'),
-    card('Projets en production', k.projetsProduction, 'Conception, développement, tests'),
-    card('Projets en retard', k.projetsRetard, 'Échéance dépassée', k.projetsRetard ? 'bad' : ''),
-    card('Livraisons en cours', k.livraisonsAttente, 'Non archivées'),
-    card('Tickets support ouverts', k.ticketsOuverts, 'Ouverts ou en attente client'),
-    card('Tickets en retard', k.ticketsRetard, 'Délai de priorité dépassé', k.ticketsRetard ? 'bad' : ''),
-    card('Applications commercialisées', k.appsCommercialisees, 'Produits standard actifs'),
-    card('Licences actives', k.licencesActives, 'Reçues du serveur'),
-    card('Licences expirant (30 j)', k.licencesExpirant, '', k.licencesExpirant ? 'warn' : '')
-  ].join('');
+  const kpiGroups = [
+    { id:'finance', title:'Finance & ventes', color:'finance', icon:'$', items:[card('Chiffre d’affaires net', money(k.ca), 'Factures émises moins avoirs'), card('Ventes du mois', money(k.ventesMois), delta === null ? 'Pas de données le mois précédent' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} % vs mois précédent`), card('Encaissements', money(k.encaisse), `Ce mois : ${money(k.encaisseMois)}`, 'ok'), card('Créances clients', money(k.creances), 'Factures non soldées', k.creances > 0 ? 'warn' : ''), card('Impayés', money(k.impayes), 'Échéance dépassée', k.impayes > 0 ? 'bad' : ''), card('Devis en attente', k.devisAttente, 'Envoyés, sans réponse'), card('Commandes en cours', k.commandesEnCours, 'Non livrées')] },
+    { id:'operations', title:'Projets & opérations', color:'operations', icon:'↗', items:[card('Projets en production', k.projetsProduction, 'Conception, développement, tests'), card('Projets en retard', k.projetsRetard, 'Échéance dépassée', k.projetsRetard ? 'bad' : ''), card('Livraisons en cours', k.livraisonsAttente, 'Non archivées')] },
+    { id:'support', title:'Clients & support', color:'support', icon:'◉', items:[card('Tickets support ouverts', k.ticketsOuverts, 'Ouverts ou en attente client'), card('Tickets en retard', k.ticketsRetard, 'Délai de priorité dépassé', k.ticketsRetard ? 'bad' : '')] },
+    { id:'products', title:'Produits & licences', color:'products', icon:'◇', items:[card('Applications commercialisées', k.appsCommercialisees, 'Produits standard actifs'), card('Licences actives', k.licencesActives, 'Reçues du serveur'), card('Licences expirant (30 j)', k.licencesExpirant, 'Dans les 30 prochains jours', k.licencesExpirant ? 'warn' : '')] }
+  ];
+  const cards = kpiGroups.map(g => `<section class="kpi-category ${g.color}"><header><span class="category-icon">${g.icon}</span><div><h2>${g.title}</h2><small>${g.items.length} indicateurs</small></div></header><div class="kpi-grid">${g.items.join('')}</div></section>`).join('');
   const late = S.invoices.filter((i) => i.dueDate && i.dueDate < today && D.invoiceDue(S, i) > 0.005);
   const lateP = S.projects.filter((p) => p.deadline && p.deadline < today && p.stage !== 'Maintenance');
   const alerts = [
@@ -1057,13 +1048,11 @@ PAGES.dashboard = () => {
     title: 'Tableau de bord', sub: 'Tous les chiffres sont calculés à partir des données saisies. Aucun chiffre factice.',
     actions: '', search: false,
     body: () => `
-      ${empty ? `<div class="card"><h2>Bienvenue</h2><p class="note">Aucune donnée pour le moment. Vous pouvez saisir vos clients et produits, ou charger des données de démonstration (préfixées « [Démo] ») pour tester les workflows.</p>${W('admin') ? btn('Charger la démonstration', 'loadDemo') : ''}</div>` : ''}
-      <div class="kpis">${cards}</div>
-      <div class="grid2">
+      <section class="dashboard-hero"><div class="hero-copy"><span class="hero-eyebrow">APPFORGE STUDIO · BUSINESS ULTIMATE</span><h2>${empty ? 'Votre espace de pilotage est prêt' : 'Vue d’ensemble de votre activité'}</h2><p>${empty ? 'Commencez par créer vos clients, produits et projets. Les indicateurs se mettront à jour automatiquement à partir de vos données.' : 'Suivez les performances, les opérations, le support et les licences depuis un espace unifié.'}</p><div class="hero-actions">${W('crm') ? btn('＋ Ajouter un client','newClient') : ''}${W('catalogue') ? btn('＋ Créer un produit','newProduct') : ''}${W('projets') ? btn('＋ Nouveau projet','newProject') : ''}</div></div><div class="hero-summary"><div class="hero-summary-label">Données enregistrées</div><strong>${S.clients.length+S.products.length+S.projects.length}</strong><span>Clients · produits · projets</span><div class="hero-mini-stats"><span><b>${S.clients.length}</b> clients</span><span><b>${S.products.length}</b> produits</span><span><b>${S.projects.length}</b> projets</span></div></div></section><div class="kpi-categories">${cards}</div><div class="grid2">
         <div class="card"><h2>Alertes</h2>${alerts.length ? `<ul>${alerts.join('')}</ul>` : '<p class="mu">Aucune alerte.</p>'}</div>
         <div class="card"><h2>Dernières opérations</h2>${S.audit.length ? `<ul>${S.audit.slice(-5).reverse().map((a) => `<li>${esc(a.action)} — ${esc(a.label)} <span class="mu">(${esc(a.user)})</span></li>`).join('')}</ul>` : '<p class="mu">Aucune opération.</p>'}</div>
       </div>
-      <p class="note">Revenus récurrents : non affichés, prévus en Phase 3. Aucune donnée n’est simulée.</p>`
+`
   };
 };
 
@@ -1290,9 +1279,9 @@ PAGES.admin = () => {
       <div class="card"><h2>Matrice des droits</h2>${matrix}</div>
       <div class="card"><h2>Numérotation</h2>${counters ? `<div class="tablewrap"><table><thead><tr><th>Série</th><th>Dernier numéro</th></tr></thead><tbody>${counters}</tbody></table></div>` : '<p class="mu">Aucun document numéroté.</p>'}</div>
       <div class="card"><h2>Sauvegarde et données</h2>
-        <p class="note">Exportez régulièrement une sauvegarde JSON. Elle servira aussi de base à la migration.</p>
+        <p class="note">Les exports locaux sont désormais chiffrés AES-256-GCM et protégés par PIN 4 chiffres. Les anciennes sauvegardes JSON restent importables. Attention : le stockage de travail de cette application dans le navigateur reste actuellement non chiffré.</p>
         <div class="row">
-          <button data-act="exportJson">Exporter la sauvegarde</button>
+          <button data-act="exportJson">Sauvegarde locale chiffrée</button>
           ${ro ? '' : '<button data-act="importPick">Importer une sauvegarde</button><button data-act="loadDemo">Charger la démonstration</button><button data-act="resetData">Effacer les données locales</button>'}
         </div></div>`
   };
@@ -1928,14 +1917,20 @@ const ACTIONS = {
     }
   },
 
-  exportJson: () => {
-    const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  exportJson: () => runAsync(async()=>{
+    const pin=prompt('Choisis un PIN de sauvegarde à 4 chiffres :')||'';
+    if(!/^\\d{4}$/.test(pin))throw new Error('PIN invalide : 4 chiffres requis.');
+    const confirmPin=prompt('Confirme le PIN de sauvegarde :')||'';
+    if(confirmPin!==pin)throw new Error('La confirmation du PIN ne correspond pas.');
+    const envelope=await encryptCloudSnapshot(S,pin);
+    envelope.format='appforge-business-ultimate-local-encrypted-v1';
+    const blob = new Blob([JSON.stringify(envelope,null,2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `appforge-studio-sauvegarde-${D.isoDay()}.json`;
+    a.download = `appforge-studio-sauvegarde-chiffree-${D.isoDay()}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('Sauvegarde téléchargée.', 'ok');
-  },
+    toast('Sauvegarde locale chiffrée téléchargée.', 'ok');
+  }),
   importPick: () => document.getElementById('importFile').click(),
   loadDemo: () => {
     if ((S.clients.length || S.invoices.length) && !confirm('Des données existent déjà. Ajouter la démonstration quand même ?')) return;
@@ -2370,7 +2365,9 @@ function render() {
     if(!links.length)return '';
     return `<div class="nav-group-label">${g.title}</div>`+links.map(r=>`<a href="#/${r.id}" class="${r.id===UI.route?'active':''}" title="${esc(r.label)}"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${navIcons[r.id]||navIcons.dashboard}</svg></span><span class="nav-text">${esc(r.label)}</span></a>`).join('');
   }).join('')+PHASE2.map(p=>`<span class="soon">${esc(p)}<small>bientôt</small></span>`).join('');
-  document.getElementById('mnav').innerHTML = allowed.slice(0, 4).map((r) => `<button class="${r.id === UI.route ? 'on' : ''}" data-act="go" data-v="${r.id}">${esc(r.short)}</button>`).join('') + '<button data-act="more">Plus</button>';
+  const mobileNavIcons={dashboard:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5M9 21v-6h6v6"/>',crm:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M17 5.5a3 3 0 0 1 0 5.8M18 15c2 .7 3 2.3 3 5"/>',catalogue:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/>',ventes:'<path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 2-1.5L21 9H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+  const quickNavOrder=['dashboard','crm','catalogue','ventes','projets'];const quickNav=allowed.filter(r=>quickNavOrder.includes(r.id)).sort((a,b)=>quickNavOrder.indexOf(a.id)-quickNavOrder.indexOf(b.id)).slice(0,4);
+  document.getElementById('mnav').innerHTML=quickNav.map(r=>`<button class="${r.id===UI.route?'on':''}" data-act="go" data-v="${r.id}" aria-label="${esc(r.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${mobileNavIcons[r.id]||mobileNavIcons.dashboard}</g></svg><span>${esc(r.short)}</span></button>`).join('')+`<button data-act="more" aria-label="Plus de sections"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8">${mobileNavIcons.more}</g></svg><span>Plus</span></button>`;
   const page = PAGES[UI.route]();
   document.getElementById('title').textContent = page.title;
   document.getElementById('sub').textContent = page.sub || '';
@@ -2422,9 +2419,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 document.getElementById('importFile').addEventListener('change', (e) => {
   const el = e.target; const f = el.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = () => {
+  r.onload = async () => {
     try {
-      const obj = JSON.parse(r.result);
+      let obj = JSON.parse(r.result);
+      if(obj?.format==='appforge-business-ultimate-local-encrypted-v1'){
+        const pin=prompt('PIN à 4 chiffres pour déchiffrer cette sauvegarde :')||'';
+        if(!/^\\d{4}$/.test(pin))throw new Error('PIN invalide : 4 chiffres requis.');
+        obj=await decryptCloudSnapshot({...obj,format:'appforge-business-ultimate-encrypted-v1'},pin);
+      }
       const lists = ['users', 'clients', 'products', 'leads', 'quotes', 'orders', 'invoices', 'credits', 'payments', 'projects', 'licenses', 'licenseRegister', 'tasks', 'deliveries', 'tickets', 'relances', 'audit', 'paymentModes'];
       if (!obj || obj.schema !== 1 || lists.some((k) => !Array.isArray(obj[k]))) throw new Error('format de sauvegarde non reconnu');
       if (!confirm('Remplacer les données actuelles par cette sauvegarde ? L’état actuel sera conservé dans ce navigateur.')) return;
