@@ -38,7 +38,32 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 });
 
 test('Android release metadata remains aligned with the embedded app', () => {
-  assert.match(html, /v1\.1\.4/);
+  assert.match(html, /v1\.1\.5/);
   assert.match(gradle, /versionCode\s+115/);
-  assert.match(gradle, /versionName\s+'1\.1\.4'/);
+  assert.match(gradle, /versionName\s+'1\.1\.5'/);
+});
+
+test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
+  assert.match(html, /function licensePresentation/);
+  assert.match(html, /serverStatus:'active'/);
+  assert.match(html, /deviceAuthorized:true/);
+  assert.match(html, /Statut serveur/);
+  assert.match(html, /Temps restant/);
+  assert.match(html, /deviceStatus/);
+  assert.match(html, /Droit Cloud accordé par le Worker/);
+  assert.match(html, /checkedAt/);
+});
+
+test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
+  assert.match(html, /PAGES\.about =/);
+  assert.match(html, /À propos & Support/);
+  assert.match(html, /VERSION: '1\.1\.5'/);
+  assert.match(html, /EDITION: 'Studio Ultimate'/);
+  assert.match(html, /11 décembre 2026/);
+  assert.match(html, /Made in Madagascar/);
+  assert.match(html, /lalainaadclick@gmail\.com/);
+  assert.match(html, /Guide & FAQ/);
+  assert.match(html, /Confidentialité & mentions/);
+  assert.match(html, /Diagnostic/);
+  assert.doesNotMatch(html, /Historique des versions|Version history/i);
 });
