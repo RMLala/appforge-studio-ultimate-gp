@@ -166,7 +166,7 @@ const Domain = (() => {
   const ORDER_FLOW = { 'confirmée': ['en production'], 'en production': ['livrée'], 'livrée': [] };
   const INVOICE_TYPES = ['acompte', 'solde', 'standard'];
   const PRODUCT_TYPES = ['standard', 'sur mesure', 'prestation', 'extension', 'maintenance', 'support', 'renouvellement'];
-  const LICENSE_TYPES = ['essai 72 heures', 'mensuelle', 'annuelle', 'à vie'];
+  const LICENSE_TYPES = ['essai 7 jours', 'mensuelle', 'annuelle', 'à vie'];
   const UPDATABLE = {
     clients: ['type', 'name', 'contact', 'email', 'phone', 'nif', 'stat', 'address'],
     products: ['name', 'category', 'duration', 'description', 'status', 'licenseType'],
@@ -1198,7 +1198,7 @@ const APP_FILTERS = [
 PAGES.applications = () => {
   const canW = W('licences');
   const apps = UI.apps;
-  const head = `<div class="card"><h2>Catalogue des applications · Worker/D1</h2><p class="note">Enregistrer ici une application crée son éligibilité Trial automatique de 72 h. Le compteur Trial démarre uniquement à la première activation en ligne côté application cliente. Trial n’est pas une licence commerciale à créer manuellement.</p><div class="row">${localStorage.getItem(VAULT.tokenKey) ? btn('+ Enregistrer une application', 'appRegister') + btn('Actualiser', 'refreshApps') : ''}</div></div>`;
+  const head = `<div class="card"><h2>Catalogue des applications · Worker/D1</h2><p class="note">Enregistrer ici une application crée son éligibilité Trial automatique de 7 jours. Le compteur Trial démarre uniquement à la première activation en ligne côté application cliente. Trial n’est pas une licence commerciale à créer manuellement.</p><div class="row">${localStorage.getItem(VAULT.tokenKey) ? btn('+ Enregistrer une application', 'appRegister') + btn('Actualiser', 'refreshApps') : ''}</div></div>`;
   if (!apps) return { title: 'Applications', sub: 'Applications enregistrées dans le Worker et licences émises pour chacune.', actions: '', search: false,
     body: () => head + `<p class="mu">${localStorage.getItem(VAULT.tokenKey) ? 'Appuyez sur Actualiser.' : 'Enregistrez d’abord le jeton administrateur dans Licences.'}</p>` };
   return { title: 'Applications', sub: 'Applications enregistrées dans le Worker et licences émises pour chacune.', actions: '', search: true,
@@ -1529,11 +1529,11 @@ function quotasCard(canW) {
 
 PAGES.activation = () => {
   const meta=appLicenseMeta(),active=!!localStorage.getItem(APP.LICENSE_TOKEN);
-  return {title:'Activation AppForge',sub:'Essai 72 h, activation client et contrôle du statut auprès du Worker V3.',actions:'',search:false,body:()=>`
+  return {title:'Activation AppForge',sub:'Essai 7 jours, activation client et contrôle du statut auprès du Worker V3.',actions:'',search:false,body:()=>`
     <div class="grid2"><div class="card"><h2>État de l’accès</h2><p>${active?'<span class="badge ok">Preuve enregistrée sur cet appareil</span>':'<span class="badge warn">Non activé</span>'}</p><p><strong>${esc(meta.licenseType||meta.kind||'Aucun accès')}</strong></p><p class="mu">Expiration : ${esc(meta.expiresAt||'—')} · Dernière vérification : ${esc(meta.checkedAt||'—')}</p><div class="row">${btn('Vérifier le statut','appCheckStatus')}${active?btn('Désactiver cet appareil','appForgetLicense'):''}</div></div>
-    <div class="card"><h2>Démarrer l’essai gratuit</h2><p class="note">Essai 72 heures géré par le Worker et lié à cette installation. Une seule période selon l’identifiant appareil reconnu par le serveur.</p>${btn('Démarrer mon essai 72 h','appStartTrial')}</div></div>
+    <div class="card"><h2>Démarrer l’essai gratuit</h2><p class="note">Essai 7 jours géré par le Worker et lié à cette installation. Une seule période selon l’identifiant appareil reconnu par le serveur.</p>${btn('Démarrer mon essai 7 jours','appStartTrial')}</div></div>
     <div class="card"><h2>Activer une licence</h2><form data-form="appActivate"><div class="formgrid"><label class="full">Code d’activation<input name="code" required minlength="12" maxlength="80" autocomplete="off" placeholder="APF-XXXXX-XXXXX-XXXXX-XXXXX"></label></div><footer class="actions"><button class="primary">Vérifier et activer</button></footer></form></div>
-    <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 72 h</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
+    <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 7 jours</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
 };
 PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'Sauvegarde chiffrée D1, fichiers binaires R2, quotas et restauration avec fusion contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
  const m=appLicenseMeta();return `<div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled?'ok':'warn'}">${m.cloudEnabled?'Droit Cloud accordé':'Droit Cloud non confirmé'}</span></p><p class="mu">Plan : ${esc(m.licenseType||m.kind||'Non activé')} · Expiration : ${esc(m.expiresAt||'—')}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
@@ -1733,7 +1733,7 @@ const ACTIONS = {
     const {data}=await v3Request('/v1/trial',{method:'POST',body:{productId:APP.PRODUCT,installationId:installationId()}});
     if(!data.ok||!data.token)throw new Error(data.error||'Essai non accordé.');
     const claims=await verifyLicenseProof(data.token,data.publicKey);
-    await saveAppLicense(data.token,{kind:'trial',licenseType:'Essai 72 h',expiresAt:data.expiresAt,startedAt:data.startedAt,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:new Date().toISOString()});
+    await saveAppLicense(data.token,{kind:'trial',licenseType:'Essai 7 jours',expiresAt:data.expiresAt,startedAt:data.startedAt,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:new Date().toISOString()});
     if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
     UI.cloudStatus=data.cloudAccess?.enabled?'Essai actif · Cloud autorisé':'Essai actif · Cloud non accordé';
   }),
@@ -1979,7 +1979,7 @@ Object.assign(ACTIONS, {
   }),
   newLicense: async () => { if (!UI.apps) { try { const a = await adminApi('/admin/apps'); UI.apps = a.items || []; } catch (e) { return toast('Catalogue Worker inaccessible : ' + e.message, 'err'); } } if (!UI.apps.some(a => a.status === 'active')) return toast('Aucune application active : enregistre d’abord le catalogue Worker.', 'err'); return openForm({ title: 'Nouvelle licence', async: true, keepOpen: true, submitLabel: 'Créer et archiver',
     fields: [
-      { type: 'note', label: 'Trial gratuit 72 h automatique à la première activation cliente. Ce formulaire est réservé aux licences commerciales, Owner et tests internes.' },
+      { type: 'note', label: 'Trial gratuit 7 jours automatique à la première activation cliente. Ce formulaire est réservé aux licences commerciales, Owner et tests internes.' },
       { name: 'productId', label: 'Application enregistrée active', type: 'select', required: true, value: '', options: UI.apps.filter(a => a.status === 'active').map(a => [a.productId, a.name]) },
       { name: 'customerName', label: 'Client', required: true },
       { name: 'customerEmail', label: 'E-mail du client', type: 'email' },
@@ -2040,7 +2040,7 @@ Object.assign(ACTIONS, {
       fields: [
         { name: 'name', label: 'Nom de l’application', required: true },
         { name: 'productId', label: 'Product ID unique (A-Z, 0-9, tirets)', required: true },
-        { type: 'note', label: 'Le produit est enregistré côté Worker/D1. Il devient éligible au Trial automatique 72 h. Le compteur ne démarre qu’à la première activation en ligne du client.' }
+        { type: 'note', label: 'Le produit est enregistré côté Worker/D1. Il devient éligible au Trial automatique 7 jours. Le compteur ne démarre qu’à la première activation en ligne du client.' }
       ],
       submit: async (v) => {
         const name = String(v.name || '').trim(); const productId = String(v.productId || '').trim().toUpperCase();
