@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<!-- Release: v1.1.5 | AppForge Studio Ultimate V3 + R2 | 2026-12-11 -->
+<!-- Release: v1.1.6 | AppForge Studio Ultimate V3 + R2 | 2026-12-11 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AppForge Studio Ultimate — V3 + R2 · v1.1.5</title>
+<title>AppForge Studio Ultimate — V3 + R2 · v1.1.6</title>
 <style>
 :root{--p1:#2563eb;--p2:#7c3aed;--grad:linear-gradient(135deg,#2563eb,#7c3aed);--bg:#f4f5fb;--card:#fff;--tx:#18192b;--mu:#666c86;--bd:#e4e7f2;--r:12px;color-scheme:light}
 [data-theme=dark]{--bg:#0e1020;--card:#171a2e;--tx:#e9ebfa;--mu:#9da3c4;--bd:#2a2f4a;color-scheme:dark}
@@ -778,7 +778,7 @@ const Domain = (() => {
 /* @domain-end */
 
 /* ===================== INTERFACE ===================== */
-const APP = { KEY: 'asu_v1', THEME: 'asu_theme', VERSION: '1.1.5', EDITION: 'Studio Ultimate', UPDATED_AT: '11 décembre 2026', WORKER: 'https://appforge-license-api.lalainaadclick.workers.dev', PRODUCT: 'APPFORGE-STUDIO', LICENSE_TOKEN: 'asu_license_token_enc', CLOUD_TOKEN: 'asu_cloud_token_enc', LICENSE_META: 'asu_license_meta', INSTALL: 'asu_install_id', CLOUD_RESOURCE: 'business_ultimate' };
+const APP = { KEY: 'asu_v1', THEME: 'asu_theme', VERSION: '1.1.6', EDITION: 'Studio Ultimate', UPDATED_AT: '11 décembre 2026', WORKER: 'https://appforge-license-api.lalainaadclick.workers.dev', PRODUCT: 'APPFORGE-STUDIO', LICENSE_TOKEN: 'asu_license_token_enc', CLOUD_TOKEN: 'asu_cloud_token_enc', LICENSE_META: 'asu_license_meta', INSTALL: 'asu_install_id', CLOUD_RESOURCE: 'business_ultimate' };
 const D = Domain;
 let S = loadState();
 const UI = { route: 'dashboard', tab: 'devis', crmTab: 'prospects', q: '', prodView: 'kanban', prodProject: '', openDeliveryId: null, tq: {}, quotas: null, apps: null, appCounts: {}, cloudRevision: 0, cloudFiles: [], cloudQuota: null, cloudStatus: 'Non vérifié', filters: { apps: { status: '', sort: 'nom' }, lic: { status: '', product: '', sort: 'client' } } };
@@ -949,7 +949,7 @@ function licensePresentation(meta=appLicenseMeta()){
   const install=installationId();
   return {
     edition:APP.EDITION,
-    type:meta.licenseType||meta.kind||'Aucun accès',
+    type:meta.kind==='trial'||meta.licenseType==='trial'?'Essai 7 jours':meta.licenseType||meta.kind||'Aucun accès',
     status:meta.serverStatus==='active'?'Actif · confirmé par le Worker':meta.serverStatus==='inactive'?'Inactif · refusé par le Worker':'Non vérifié auprès du Worker',
     startedAt:serverDateLabel(meta.startedAt),
     expiresAt:Number.isFinite(expiry)?serverDateLabel(meta.expiresAt):unlimited?'Sans expiration':'—',
@@ -1778,7 +1778,7 @@ const ACTIONS = {
     try{
       const {data}=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token,installationId:installationId()}});
       if(!data.active){const e=new Error(data.error||'Licence inactive.');e.status=403;throw e}
-      const meta={...old,kind:data.kind||old.kind,licenseType:data.licenseType||old.licenseType,expiresAt:data.expiresAt||null,cloudEnabled:data.cloudEnabled??old.cloudEnabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:data.checkedAt||attemptAt,lastCheckError:''};
+      const meta={...old,kind:data.kind||old.kind,licenseType:data.kind==='trial'?'Essai 7 jours':data.licenseType||old.licenseType,expiresAt:data.expiresAt||null,cloudEnabled:data.cloudEnabled??old.cloudEnabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:data.checkedAt||attemptAt,lastCheckError:''};
       localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta));
     }catch(e){
       const revoked=e.status===403;

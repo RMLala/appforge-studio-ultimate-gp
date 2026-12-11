@@ -5,7 +5,7 @@
 - Licence product ID used by the embedded application: `APPFORGE-STUDIO`.
 - Central Worker: `https://appforge-license-api.lalainaadclick.workers.dev`.
 - Cloud resource: `business_ultimate`.
-- Version: 1.1.5 (versionCode 114).
+- Version: 1.1.6 (versionCode 114).
 - Minimum Android versions: API 23 and API 29 variants; target SDK 35.
 - JavaScript and DOM storage are enabled for the local application and V3 licence/Cloud workflows.
 - HTTPS-only network policy; external non-file links are handed to Android.
