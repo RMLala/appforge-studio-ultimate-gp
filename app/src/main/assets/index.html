@@ -1229,7 +1229,7 @@ PAGES.applications = () => {
       { h: 'Statut', f: (a) => statusBadge(a.status === 'active' ? 'actif' : 'inactif') },
       { h: 'Licences actives', f: (a) => String((UI.appCounts[a.productId] || {}).active || 0) },
       { h: 'Révoquées', f: (a) => String((UI.appCounts[a.productId] || {}).revoked || 0) },
-      { h: '', f: (a) => (canW ? `<div class="row">${btn('Renommer', 'appRename', { id: a.productId })}${btn(a.status === 'active' ? 'Désactiver' : 'Activer', 'toggleApp', { id: a.productId })}${btn('Supprimer', 'appDelete', { id: a.productId })}</div>` : '') }
+      { h: '', f: (a) => (canW ? `<div class="row">${btn('Renommer', 'appRename', { id: a.productId })}${btn(a.status === 'active' ? 'Désactiver' : 'Activer', 'toggleApp', { id: a.productId })}${btn('Paramètres Cloud & utilisateurs', 'appFeatures', { id: a.productId })}${btn('Supprimer', 'appDelete', { id: a.productId })}</div>` : '') }
     ], { textOf: (a) => [a.name, a.productId].join(' '), empty: 'Aucune application dans le Worker.' })
   };
 };
@@ -2138,6 +2138,34 @@ Object.assign(ACTIONS, {
       await adminApi('/admin/licenses/' + l.id, { method: 'DELETE' });
       D.deleteLicenseRecord(S, l.id);
     });
+  },
+  appFeatures: async (ds) => {
+    const app = (UI.apps || []).find((x) => x.productId === ds.id);
+    if (!app) return toast('Application introuvable : actualisez la liste.', 'err');
+    try {
+      const p = await adminApi('/admin/apps/' + encodeURIComponent(app.productId) + '/features');
+      openForm({ title: 'Cloud & utilisateurs · ' + app.name, async: true, submitLabel: 'Enregistrer la politique',
+        fields: [
+          { type: 'note', label: 'Réglages indépendants par Product ID. Une licence peut couvrir plusieurs utilisateurs si le mode collaboratif est autorisé.' },
+          { name: 'cloudEnabled', label: 'Cloud autorisé pour ce produit', type: 'checkbox', value: !!p.cloudEnabled },
+          { name: 'workspaceEnabled', label: 'Espace de travail partagé', type: 'checkbox', value: !!p.workspaceEnabled },
+          { name: 'collaborationEnabled', label: 'Mode collaboratif (une licence, plusieurs comptes)', type: 'checkbox', value: !!p.collaborationEnabled },
+          { name: 'maxUsers', label: 'Nombre maximal d’utilisateurs (1 à 100)', type: 'number', value: Number(p.maxUsers || 1) },
+          { name: 'maxDevices', label: 'Nombre maximal d’appareils par licence (1 à 10)', type: 'number', value: Number(p.maxDevices || 10) },
+          { type: 'note', label: 'Attention : la politique est enregistrée dans D1. Le partage opérationnel, les comptes, rôles et invitations nécessitent encore le déploiement du runtime collaboratif complet.' }
+        ],
+        submit: async (v) => {
+          const maxUsers = Number(v.maxUsers), maxDevices = Number(v.maxDevices);
+          if (!Number.isInteger(maxUsers) || maxUsers < 1 || maxUsers > 100) throw new Error('Nombre maximal d’utilisateurs invalide (1 à 100).');
+          if (!Number.isInteger(maxDevices) || maxDevices < 1 || maxDevices > 10) throw new Error('Nombre maximal d’appareils invalide (1 à 10).');
+          await adminApi('/admin/apps/' + encodeURIComponent(app.productId) + '/features', { method: 'PUT', body: {
+            cloudEnabled: !!v.cloudEnabled, workspaceEnabled: !!v.workspaceEnabled,
+            collaborationEnabled: !!v.collaborationEnabled, maxUsers, maxDevices
+          }});
+          toast('Politique Cloud & utilisateurs enregistrée dans D1.');
+        }
+      });
+    } catch (e) { toast('Impossible de charger la politique : ' + e.message, 'err'); }
   },
   appRename: (ds) => {
     const a = (UI.apps || []).find((x) => x.productId === ds.id);

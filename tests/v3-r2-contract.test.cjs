@@ -71,3 +71,10 @@ test('About and Support page includes app metadata, help, privacy and diagnostic
   assert.match(html, /Diagnostic/);
   assert.doesNotMatch(html, /Historique des versions|Version history/i);
 });
+
+test('Ultimate exposes per-product Cloud and collaboration administration', () => {
+  assert.match(html, /appFeatures/);
+  assert.match(html, /\/admin\/apps\/.*\/features/);
+  assert.match(html, /collaborationEnabled/);
+  assert.match(html, /maxUsers/);
+});
