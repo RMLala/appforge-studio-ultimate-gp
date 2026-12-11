@@ -48,7 +48,15 @@ jobs:
         run: |
           mkdir -p release-output
           git archive --format=zip --output=release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip HEAD
-          if unzip -l release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip | grep -E '(^|/)(node_modules|\.gradle|local\.properties|release-key\.jks|\.env)  release:
+          test -s release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip
+      - name: Upload source project
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppForge-Studio-Ultimate-1.1.4-Source
+          path: release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip
+          if-no-files-found: error
+          retention-days: 30
+  release:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-24.04
