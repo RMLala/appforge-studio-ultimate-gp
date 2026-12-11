@@ -44,6 +44,18 @@ jobs:
           path: app/src/main/assets/index.html
           if-no-files-found: error
           retention-days: 30
+      - name: Package complete source project (tracked files only)
+        run: |
+          mkdir -p release-output
+          git archive --format=zip --output=release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip HEAD
+          test -s release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip
+      - name: Upload source project
+        uses: actions/upload-artifact@v4
+        with:
+          name: AppForge-Studio-Ultimate-1.1.4-Source
+          path: release-output/AppForge-Studio-Ultimate-1.1.4-Source.zip
+          if-no-files-found: error
+          retention-days: 30
   release:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
