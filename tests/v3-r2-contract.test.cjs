@@ -52,6 +52,8 @@ test('Licence and Cloud screens expose server-backed status, edition, remaining 
   assert.match(html, /deviceStatus/);
   assert.match(html, /Droit Cloud accordé par le Worker/);
   assert.match(html, /checkedAt/);
+  assert.match(html, /localStorage\.removeItem\(APP\.CLOUD_TOKEN\)/);
+  assert.match(html, /serverStatus:revoked\?'inactive':'unverified'/);
 });
 
 test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
