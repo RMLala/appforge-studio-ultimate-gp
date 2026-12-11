@@ -17,7 +17,7 @@ test('Ultimate embeds the canonical V3 Worker and required licence routes', () =
 test('Ultimate trial is seven days and legacy 72-hour policy is absent', () => {
   assert.match(html, /Essai 7 jours/);
   assert.match(html, /\/v1\/trial/);
-  assert.doesNotMatch(html, /Essai 72|72\\s*(?:h|heures|hours)/i);
+  assert.doesNotMatch(html, /Essai 72|72\s*(?:h|heures|hours)/i);
 });
 
 test('D1 snapshots use encryption, revision checks and conflict handling', () => {
