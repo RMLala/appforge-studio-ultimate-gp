@@ -22,3 +22,9 @@ gradle assembleApi23Debug assembleApi29Debug
 Production API29 Release is built only in GitHub Actions on `main`, using the organisation secrets `KEYSTORE_BASE64`, `KEY_ALIAS`, `KEYSTORE_PASSWORD`, and `KEY_PASSWORD`. The workflow decodes the signing key into the runner workspace and does not store it in the repository. Pull requests build Debug variants only.
 
 Do not use test keystores or hard-coded passwords for distributable releases.
+
+## Administration Cloud & utilisateurs
+
+La page Applications permet de configurer, pour chaque Product ID, l'autorisation Cloud, le mode collaboratif souhaité, le plafond d'utilisateurs, le plafond d'appareils et l'espace partagé. Les paramètres sont stockés dans D1 par le Worker V3 central.
+
+Le mode collaboratif reste une politique préparatoire tant que le runtime multi-utilisateur (comptes, invitations, rôles serveur, audit et synchronisation partagée) n'est pas livré. La console l'indique explicitement.
