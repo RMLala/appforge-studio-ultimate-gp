@@ -40,20 +40,20 @@ jobs:
       - name: Upload HTML preview
         uses: actions/upload-artifact@v4
         with:
-          name: AppForge-Studio-Ultimate-HTML-v1.1.5
+          name: AppForge-Studio-Ultimate-HTML-v1.1.6
           path: app/src/main/assets/index.html
           if-no-files-found: error
           retention-days: 30
       - name: Package complete source project (tracked files only)
         run: |
           mkdir -p release-output
-          git archive --format=zip --output=release-output/AppForge-Studio-Ultimate-1.1.5-Source.zip HEAD
-          test -s release-output/AppForge-Studio-Ultimate-1.1.5-Source.zip
+          git archive --format=zip --output=release-output/AppForge-Studio-Ultimate-1.1.6-Source.zip HEAD
+          test -s release-output/AppForge-Studio-Ultimate-1.1.6-Source.zip
       - name: Upload source project
         uses: actions/upload-artifact@v4
         with:
-          name: AppForge-Studio-Ultimate-1.1.5-Source
-          path: release-output/AppForge-Studio-Ultimate-1.1.5-Source.zip
+          name: AppForge-Studio-Ultimate-1.1.6-Source
+          path: release-output/AppForge-Studio-Ultimate-1.1.6-Source.zip
           if-no-files-found: error
           retention-days: 30
   release:
@@ -104,11 +104,11 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
           mkdir -p release-output
-          cp "$APK" release-output/AppForge-Studio-Ultimate-1.1.5-API29-Release.apk
+          cp "$APK" release-output/AppForge-Studio-Ultimate-1.1.6-API29-Release.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: AppForge-Studio-Ultimate-1.1.5-API29-Release
-          path: release-output/AppForge-Studio-Ultimate-1.1.5-API29-Release.apk
+          name: AppForge-Studio-Ultimate-1.1.6-API29-Release
+          path: release-output/AppForge-Studio-Ultimate-1.1.6-API29-Release.apk
           if-no-files-found: error
           retention-days: 30
   launch-smoke:
@@ -118,7 +118,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: AppForge-Studio-Ultimate-1.1.5-API29-Release
+          name: AppForge-Studio-Ultimate-1.1.6-API29-Release
           path: release-output
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -130,7 +130,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-animations: true
           script: |
-            adb install -r release-output/AppForge-Studio-Ultimate-1.1.5-API29-Release.apk
+            adb install -r release-output/AppForge-Studio-Ultimate-1.1.6-API29-Release.apk
             adb shell am force-stop com.rmlala.appforgebusiness
             adb shell am start -n com.rmlala.appforgebusiness/.MainActivity
             sleep 20
