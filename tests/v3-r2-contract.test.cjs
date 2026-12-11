@@ -44,6 +44,8 @@ test('Android release metadata remains aligned with the embedded app', () => {
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
+  assert.ok(html.includes("meta.kind==='trial'||meta.licenseType==='trial'?'Essai 7 jours'"));
+  assert.ok(html.includes("licenseType:data.kind==='trial'?'Essai 7 jours'"));
   assert.match(html, /function licensePresentation/);
   assert.match(html, /serverStatus:'active'/);
   assert.match(html, /deviceAuthorized:true/);
