@@ -39,7 +39,7 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 
 test('Android release metadata remains aligned with the embedded app', () => {
   assert.match(html, /v1\.1\.5/);
-  assert.match(gradle, /versionCode\s+115/);
+  assert.match(gradle, /versionCode\s+116/);
   assert.match(gradle, /versionName\s+'1\.1\.5'/);
 });
 
