@@ -3,23 +3,49 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.rmlala.appforgebusiness'
     compileSdk 35
+
     defaultConfig {
         applicationId 'com.rmlala.appforgebusiness'
-        minSdk 23
         targetSdk 35
-        versionCode 111
-        versionName '1.1.1'
+        versionCode 114
+        versionName '1.1.4'
     }
-    signingConfigs {
-        release {
-            storeFile file(System.getenv('TEST_KEYSTORE') ?: 'test-release.keystore')
-            storePassword System.getenv('TEST_STORE_PASSWORD') ?: 'test-password'
-            keyAlias System.getenv('TEST_KEY_ALIAS') ?: 'test-key'
-            keyPassword System.getenv('TEST_KEY_PASSWORD') ?: 'test-password'
+
+    flavorDimensions 'sdkcompat'
+    productFlavors {
+        api23 {
+            dimension 'sdkcompat'
+            minSdk 23
+        }
+        api29 {
+            dimension 'sdkcompat'
+            minSdk 29
         }
     }
+
+    // Production signing is supplied only by GitHub Actions secrets.
+    // Never fall back to a committed or generated test keystore.
+    if (System.getenv('ANDROID_KEYSTORE_PATH')) {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
-        debug { applicationIdSuffix '.debug'; versionNameSuffix '-debug' }
-        release { minifyEnabled false; signingConfig signingConfigs.release }
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+            if (System.getenv('ANDROID_KEYSTORE_PATH')) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 }
