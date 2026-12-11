@@ -38,9 +38,9 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 });
 
 test('Android release metadata remains aligned with the embedded app', () => {
-  assert.match(html, /v1\.1\.5/);
+  assert.match(html, /v1\.1\.6/);
   assert.match(gradle, /versionCode\s+116/);
-  assert.match(gradle, /versionName\s+'1\.1\.5'/);
+  assert.match(gradle, /versionName\s+'1\.1\.6'/);
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
@@ -61,7 +61,7 @@ test('Licence and Cloud screens expose server-backed status, edition, remaining 
 test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
   assert.match(html, /PAGES\.about =/);
   assert.match(html, /À propos & Support/);
-  assert.match(html, /VERSION: '1\.1\.5'/);
+  assert.match(html, /VERSION: '1\.1\.6'/);
   assert.match(html, /EDITION: 'Studio Ultimate'/);
   assert.match(html, /11 décembre 2026/);
   assert.match(html, /Made in Madagascar/);
