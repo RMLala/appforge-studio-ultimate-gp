@@ -7,8 +7,8 @@ android {
     defaultConfig {
         applicationId 'com.rmlala.appforgebusiness'
         targetSdk 35
-        versionCode 114
-        versionName '1.1.4'
+        versionCode 115
+        versionName '1.1.5'
     }
 
     flavorDimensions 'sdkcompat'
