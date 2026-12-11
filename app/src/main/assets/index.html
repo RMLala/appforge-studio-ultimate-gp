@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<!-- Release: v1.1.4 | AppForge Studio Ultimate V3 + R2 | 2026-12-11 -->
+<!-- Release: v1.1.5 | AppForge Studio Ultimate V3 + R2 | 2026-12-11 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AppForge Studio Ultimate — V3 + R2 · v1.1.4</title>
+<title>AppForge Studio Ultimate — V3 + R2 · v1.1.5</title>
 <style>
 :root{--p1:#2563eb;--p2:#7c3aed;--grad:linear-gradient(135deg,#2563eb,#7c3aed);--bg:#f4f5fb;--card:#fff;--tx:#18192b;--mu:#666c86;--bd:#e4e7f2;--r:12px;color-scheme:light}
 [data-theme=dark]{--bg:#0e1020;--card:#171a2e;--tx:#e9ebfa;--mu:#9da3c4;--bd:#2a2f4a;color-scheme:dark}
@@ -778,7 +778,7 @@ const Domain = (() => {
 /* @domain-end */
 
 /* ===================== INTERFACE ===================== */
-const APP = { KEY: 'asu_v1', THEME: 'asu_theme', WORKER: 'https://appforge-license-api.lalainaadclick.workers.dev', PRODUCT: 'APPFORGE-STUDIO', LICENSE_TOKEN: 'asu_license_token_enc', CLOUD_TOKEN: 'asu_cloud_token_enc', LICENSE_META: 'asu_license_meta', INSTALL: 'asu_install_id', CLOUD_RESOURCE: 'business_ultimate' };
+const APP = { KEY: 'asu_v1', THEME: 'asu_theme', VERSION: '1.1.5', EDITION: 'Studio Ultimate', UPDATED_AT: '11 décembre 2026', WORKER: 'https://appforge-license-api.lalainaadclick.workers.dev', PRODUCT: 'APPFORGE-STUDIO', LICENSE_TOKEN: 'asu_license_token_enc', CLOUD_TOKEN: 'asu_cloud_token_enc', LICENSE_META: 'asu_license_meta', INSTALL: 'asu_install_id', CLOUD_RESOURCE: 'business_ultimate' };
 const D = Domain;
 let S = loadState();
 const UI = { route: 'dashboard', tab: 'devis', crmTab: 'prospects', q: '', prodView: 'kanban', prodProject: '', openDeliveryId: null, tq: {}, quotas: null, apps: null, appCounts: {}, cloudRevision: 0, cloudFiles: [], cloudQuota: null, cloudStatus: 'Non vérifié', filters: { apps: { status: '', sort: 'nom' }, lic: { status: '', product: '', sort: 'client' } } };
@@ -793,6 +793,7 @@ const ROUTES = [
   { id: 'production', label: 'Production', short: 'Prod.', res: 'projets' },
   { id: 'livraisons', label: 'Livraisons', short: 'Livr.', res: 'projets' },
   { id: 'support', label: 'Support', short: 'Support', res: 'support' },
+  { id: 'about', label: 'À propos & Support', short: 'À propos', res: 'support' },
   { id: 'renouvellement', label: 'Renouvellement', short: 'Renouv.', res: 'ventes' },
   { id: 'reporting', label: 'Reporting', short: 'Rapports', res: 'dashboard' },
   { id: 'licences', label: 'Licences', short: 'Licences', res: 'licences' },
@@ -939,6 +940,27 @@ async function v3Request(path,opts={}){
 async function saveAppLicense(token,meta){await localStorage.setItem(APP.LICENSE_TOKEN,JSON.stringify(await seal(token)));localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta||{}));localStorage.removeItem(APP.CLOUD_TOKEN)}
 async function appLicenseToken(){const raw=localStorage.getItem(APP.LICENSE_TOKEN);if(!raw)return null;return unseal(JSON.parse(raw))}
 function appLicenseMeta(){try{return JSON.parse(localStorage.getItem(APP.LICENSE_META)||'{}')}catch{return {}}}
+function serverDateLabel(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('fr-FR')}
+function licensePresentation(meta=appLicenseMeta()){
+  const now=Date.now(),expiry=meta.expiresAt?Date.parse(meta.expiresAt):NaN;
+  const typeText=String(meta.licenseType||meta.kind||'').toLowerCase();
+  const unlimited=/à vie|lifetime|owner/.test(typeText);
+  const remaining=Number.isFinite(expiry)?(expiry<=now?'Expirée':Math.ceil((expiry-now)/86400000)+' jour(s)'):unlimited?'Illimitée':'—';
+  const install=installationId();
+  return {
+    edition:APP.EDITION,
+    type:meta.licenseType||meta.kind||'Aucun accès',
+    status:meta.serverStatus==='active'?'Actif · confirmé par le Worker':meta.serverStatus==='inactive'?'Inactif · refusé par le Worker':'Non vérifié auprès du Worker',
+    startedAt:serverDateLabel(meta.startedAt),
+    expiresAt:Number.isFinite(expiry)?serverDateLabel(meta.expiresAt):unlimited?'Sans expiration':'—',
+    remaining,
+    device:install.length>14?install.slice(0,6)+'…'+install.slice(-4):install,
+    deviceStatus:meta.deviceAuthorized?'Autorisation confirmée par le Worker':'Autorisation non confirmée',
+    cloud:meta.serverStatus==='active'?(meta.cloudEnabled?'Droit Cloud accordé par le Worker':'Droit Cloud non accordé par le Worker'):(meta.cloudEnabled?'Droit Cloud précédemment accordé · statut à revérifier':'Droit Cloud non confirmé'),
+    checkedAt:serverDateLabel(meta.checkedAt),
+    cloudEnabled:meta.cloudEnabled===true
+  };
+}
 async function saveCloudToken(token,expiresAt){localStorage.setItem(APP.CLOUD_TOKEN,JSON.stringify(await seal(token)));localStorage.setItem('asu_cloud_expiry',expiresAt||'')}
 async function cloudBearer(force=false){
   const licenseToken=await appLicenseToken();if(!licenseToken)throw new Error('Active d’abord ton accès AppForge.');
@@ -1349,6 +1371,18 @@ PAGES.support = () => {
       ], { textOf: (t) => [t.number, t.title, clientName(t.clientId), t.status, t.priority].join(' '), empty: 'Aucun ticket.' })}`
   };
 };
+PAGES.about = () => {
+  const p=licensePresentation(),meta=appLicenseMeta();
+  const diagnostic={application:'AppForge Studio Ultimate',version:APP.VERSION,edition:APP.EDITION,productId:APP.PRODUCT,worker:APP.WORKER,licenseType:p.type,licenseStatus:p.status,expiresAt:p.expiresAt,remaining:p.remaining,device:p.device,deviceStatus:p.deviceStatus,cloud:p.cloud,checkedAt:p.checkedAt,cloudSync:UI.cloudStatus,d1Revision:UI.cloudRevision,r2Files:UI.cloudFiles.length,online:navigator.onLine};
+  return {title:'À propos & Support',sub:'Informations de version, licence, Cloud, aide et diagnostic.',actions:`${btn('Vérifier la licence','appCheckStatus')}${btn('Actualiser le Cloud','cloudRefresh')}`,search:false,body:()=>`
+    <div class="card"><h2>AppForge Studio Ultimate</h2><p><strong>Version ${esc(APP.VERSION)}</strong> · Édition ${esc(APP.EDITION)} · Mise à jour : ${esc(APP.UPDATED_AT)}</p><p class="mu">AppForge Studio · Made in Madagascar</p><p class="mu">Produit : ${esc(APP.PRODUCT)} · Worker V3 central</p></div>
+    <div class="grid2"><div class="card"><h2>Licence & appareil</h2><p>Type : <strong>${esc(p.type)}</strong></p><p>Statut : <span class="badge ${meta.serverStatus==='active'?'ok':meta.serverStatus==='inactive'?'danger':'warn'}">${esc(p.status)}</span></p><p>Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p>Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p>Dernière vérification : ${esc(p.checkedAt)}</p></div><div class="card"><h2>Cloud & sauvegardes</h2><p>${esc(p.cloud)}</p><p>État de synchronisation : ${esc(UI.cloudStatus)}</p><p>Révision D1 connue : ${UI.cloudRevision}</p><p>Fichiers R2 chargés : ${UI.cloudFiles.length}</p><p class="mu">Les instantanés D1 sont chiffrés côté client. Les pièces jointes R2 sont gérées séparément.</p></div></div>
+    <div class="card"><h2>Guide & FAQ</h2><p><strong>Essai :</strong> l’essai gratuit dure 7 jours et son début/expiration sont gérés par le Worker.</p><p><strong>Activation :</strong> saisis le code fourni puis vérifie le statut serveur. L’identifiant appareil est propre à cette installation.</p><p><strong>Cloud :</strong> un jeton court est renouvelé automatiquement après activation. D1 conserve les instantanés métier ; R2 conserve les fichiers binaires.</p><p><strong>Restauration :</strong> utilise « Fusionner depuis le Cloud » pour préserver les données locales ; les fichiers R2 se téléchargent séparément.</p><p><strong>Chiffrement :</strong> le PIN de sauvegarde à 4 chiffres est faible ; ne le réutilise pas comme mot de passe et ne le partage pas.</p></div>
+    <div class="card"><h2>Diagnostic</h2><p class="mu">Ces informations n’incluent ni code de licence ni jeton secret.</p><pre class="diagnostic">${esc(JSON.stringify(diagnostic,null,2))}</pre></div>
+    <div class="card"><h2>Confidentialité & mentions</h2><p>Les données métier sont conservées localement sur cet appareil. Les instantanés Cloud sont chiffrés avant transfert ; le Worker contrôle les droits et les quotas. N’intègre aucun mot de passe ou secret dans les données métier.</p><p class="mu">AppForge Studio Ultimate · Made in Madagascar.</p></div>
+    <div class="card"><h2>Support</h2><p>Assistance : <a href="mailto:lalainaadclick@gmail.com">lalainaadclick@gmail.com</a></p><p class="mu">AppForge Studio · RMLala</p></div>
+    <div class="card"><h2>Mises à jour</h2><p>Consulte le dépôt et les versions publiées : <a href="https://github.com/RMLala/appforge-studio-ultimate-gp/releases" target="_blank" rel="noopener">AppForge Studio Ultimate — Releases</a>.</p></div>`};
+};
 function supportActions(t) {
   if (!W('support')) return '';
   const b = [btn('Commenter', 'ticketComment', { id: t.id })];
@@ -1528,15 +1562,15 @@ function quotasCard(canW) {
 }
 
 PAGES.activation = () => {
-  const meta=appLicenseMeta(),active=!!localStorage.getItem(APP.LICENSE_TOKEN);
+  const meta=appLicenseMeta(),active=!!localStorage.getItem(APP.LICENSE_TOKEN),p=licensePresentation(meta);
   return {title:'Activation AppForge',sub:'Essai 7 jours, activation client et contrôle du statut auprès du Worker V3.',actions:'',search:false,body:()=>`
-    <div class="grid2"><div class="card"><h2>État de l’accès</h2><p>${active?'<span class="badge ok">Preuve enregistrée sur cet appareil</span>':'<span class="badge warn">Non activé</span>'}</p><p><strong>${esc(meta.licenseType||meta.kind||'Aucun accès')}</strong></p><p class="mu">Expiration : ${esc(meta.expiresAt||'—')} · Dernière vérification : ${esc(meta.checkedAt||'—')}</p><div class="row">${btn('Vérifier le statut','appCheckStatus')}${active?btn('Désactiver cet appareil','appForgetLicense'):''}</div></div>
+    <div class="grid2"><div class="card"><h2>État de l’accès</h2><p>${active?'<span class="badge ok">Preuve enregistrée sur cet appareil</span>':'<span class="badge warn">Non activé</span>'}</p><p><strong>${esc(p.type)}</strong> · Édition : <strong>${esc(p.edition)}</strong></p><p>Statut serveur : <span class="badge ${meta.serverStatus==='active'?'ok':meta.serverStatus==='inactive'?'danger':'warn'}">${esc(p.status)}</span></p><p class="mu">Début : ${esc(p.startedAt)} · Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p class="mu">Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p class="mu">Cloud : ${esc(p.cloud)}</p><p class="mu">Dernière vérification : ${esc(p.checkedAt)}</p>${meta.lastCheckError?`<p class="warnText">${esc(meta.lastCheckError)}</p>`:''}<div class="row">${btn('Vérifier le statut','appCheckStatus')}${active?btn('Désactiver cet appareil','appForgetLicense'):''}</div></div>
     <div class="card"><h2>Démarrer l’essai gratuit</h2><p class="note">Essai 7 jours géré par le Worker et lié à cette installation. Une seule période selon l’identifiant appareil reconnu par le serveur.</p>${btn('Démarrer mon essai 7 jours','appStartTrial')}</div></div>
     <div class="card"><h2>Activer une licence</h2><form data-form="appActivate"><div class="formgrid"><label class="full">Code d’activation<input name="code" required minlength="12" maxlength="80" autocomplete="off" placeholder="APF-XXXXX-XXXXX-XXXXX-XXXXX"></label></div><footer class="actions"><button class="primary">Vérifier et activer</button></footer></form></div>
     <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 7 jours</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
 };
 PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'Sauvegarde chiffrée D1, fichiers binaires R2, quotas et restauration avec fusion contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
- const m=appLicenseMeta();return `<div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled?'ok':'warn'}">${m.cloudEnabled?'Droit Cloud accordé':'Droit Cloud non confirmé'}</span></p><p class="mu">Plan : ${esc(m.licenseType||m.kind||'Non activé')} · Expiration : ${esc(m.expiresAt||'—')}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
+ const m=appLicenseMeta(),p=licensePresentation(m);return `<div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled&&m.serverStatus==='active'?'ok':'warn'}">${esc(p.cloud)}</span></p><p class="mu">Édition : ${esc(p.edition)} · Plan : ${esc(p.type)} · Statut : ${esc(p.status)}</p><p class="mu">Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p class="mu">Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p class="mu">Droits : ${esc(p.cloud)}</p><p class="mu">Dernière vérification : ${esc(p.checkedAt)}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
  <div class="card"><h2>Sauvegarde métier D1</h2><p class="note">Synchronisation des données métier (D1) : clients, projets, devis, commandes, etc. Chiffrement côté navigateur. Le PIN n’est jamais envoyé au Worker. La sauvegarde et la restauration restent manuelles avec ces boutons.</p>${pinInput('cloudPass','PIN de sauvegarde (4 chiffres)','••••')}<label>Confirmer le PIN (pour une nouvelle sauvegarde ou un envoi R2)<input id="cloudPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="off" placeholder="Confirme les 4 chiffres"></label><label>Ancienne phrase secrète (restauration d’une sauvegarde antérieure uniquement)<input id="cloudLegacyPassphrase" type="password" autocomplete="off" placeholder="Facultatif · ancien mot de passe"></label><div class="row gap">${btn('Fusionner depuis le Cloud','cloudMerge')}${btn('Envoyer une sauvegarde','cloudPush')}</div><p class="mu">Révision D1 connue : ${UI.cloudRevision}</p><p class="warnText">Sécurité : un PIN à 4 chiffres est faible pour un chiffrement de sauvegarde exportable. Conserve un appareil protégé et ne partage pas le PIN.</p></div>
  <div class="card"><h2>Pièces jointes Cloud (R2)</h2><p class="note">Le transfert des pièces jointes est une option distincte. Désactivée par défaut. Quand elle est désactivée, les fichiers restent locaux pour les nouveaux transferts; les fichiers déjà stockés dans R2 ne sont pas supprimés et restent accessibles au téléchargement.</p><label class="row"><input id="cloudAttachmentsToggle" type="checkbox" style="width:auto" ${cloudPrefs().attachments?'checked':''}><span><strong>Synchroniser également les pièces jointes (R2)</strong><br><small>Autoriser l’envoi des nouveaux fichiers dans le Cloud</small></span></label><p class="note">Chiffrement navigateur AES-256-GCM + PBKDF2. Même PIN de 4 chiffres. Taille maximale Worker : 10 Mo par fichier. Suppression distante non disponible.</p><div class="row"><input id="r2File" type="file" style="max-width:360px" ${cloudPrefs().attachments?'':'disabled'}><button class="primary" data-act="cloudUpload" ${cloudPrefs().attachments?'':'disabled'}>Envoyer vers R2</button>${btn('Actualiser la liste','cloudFilesRefresh')}</div><div class="gap" id="r2Files">${cloudFileTable()}</div></div>
  <div class="card"><h2>Migration des anciennes versions</h2><p class="note">Migration non exécutée (aucune tâche en arrière-plan). Lors d’une mise à jour, sauvegarder les données locales, convertir le format, vérifier les totaux et contrôler les fichiers avant validation. Les anciennes sauvegardes D1/R2 restent restaurables via le champ « Ancienne phrase secrète ». Aucune ancienne donnée ne sera supprimée automatiquement.</p><span class="badge warn">À préparer — aucune migration en cours</span></div><div class="card"><h2>Règles de restauration</h2><ul><li>La restauration fusionne les enregistrements par identifiant, sans écrasement silencieux.</li><li>En cas de conflit de révision HTTP 409, aucune écriture automatique n’est forcée.</li><li>Les fichiers R2 sont téléchargés séparément et leur empreinte SHA-256 est vérifiée.</li><li>Les sauvegardes D1 et fichiers R2 sont séparés : la liste des pièces jointes est conservée dans R2, sans suppression distante.</li></ul></div>`;
@@ -1733,16 +1767,26 @@ const ACTIONS = {
     const {data}=await v3Request('/v1/trial',{method:'POST',body:{productId:APP.PRODUCT,installationId:installationId()}});
     if(!data.ok||!data.token)throw new Error(data.error||'Essai non accordé.');
     const claims=await verifyLicenseProof(data.token,data.publicKey);
-    await saveAppLicense(data.token,{kind:'trial',licenseType:'Essai 7 jours',expiresAt:data.expiresAt,startedAt:data.startedAt,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:new Date().toISOString()});
+    await saveAppLicense(data.token,{kind:'trial',licenseType:'Essai 7 jours',expiresAt:data.expiresAt,startedAt:data.startedAt,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:new Date().toISOString()});
     if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
     UI.cloudStatus=data.cloudAccess?.enabled?'Essai actif · Cloud autorisé':'Essai actif · Cloud non accordé';
   }),
   appForgetLicense:()=>{if(!confirm('Retirer la preuve de licence de cet appareil ? Les données métier locales ne seront pas supprimées.'))return;localStorage.removeItem(APP.LICENSE_TOKEN);localStorage.removeItem(APP.CLOUD_TOKEN);localStorage.removeItem(APP.LICENSE_META);toast('Accès local retiré. Les données métier sont conservées.','ok');render()},
   appCheckStatus:()=>runAsync(async()=>{
     const token=await appLicenseToken();if(!token)throw new Error('Aucune preuve enregistrée.');
-    const {data}=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token,installationId:installationId()}});
-    if(!data.active)throw new Error(data.error||'Licence inactive.');
-    const old=appLicenseMeta();const meta={...old,kind:data.kind||old.kind,licenseType:data.licenseType||old.licenseType,expiresAt:data.expiresAt||null,cloudEnabled:data.cloudEnabled??old.cloudEnabled,checkedAt:data.checkedAt||new Date().toISOString()};localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta));
+    const old=appLicenseMeta(),attemptAt=new Date().toISOString();
+    try{
+      const {data}=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token,installationId:installationId()}});
+      if(!data.active){const e=new Error(data.error||'Licence inactive.');e.status=403;throw e}
+      const meta={...old,kind:data.kind||old.kind,licenseType:data.licenseType||old.licenseType,expiresAt:data.expiresAt||null,cloudEnabled:data.cloudEnabled??old.cloudEnabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:data.checkedAt||attemptAt,lastCheckError:''};
+      localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta));
+    }catch(e){
+      const revoked=e.status===403;
+      const meta={...old,cloudEnabled:revoked?false:old.cloudEnabled,serverStatus:revoked?'inactive':'unverified',deviceAuthorized:false,lastAttemptAt:attemptAt,lastCheckError:String(e.message||'Vérification impossible').slice(0,200)};
+      localStorage.setItem(APP.LICENSE_META,JSON.stringify(meta));
+      if(revoked){localStorage.removeItem(APP.CLOUD_TOKEN);localStorage.removeItem('asu_cloud_expiry');}
+      throw e;
+    }
   }),
   cloudRefresh:()=>runAsync(async()=>{
     const token=await cloudBearer(true);const [q,s,files]=await Promise.all([cloudQuota(),readCloudSnapshot(),renderCloudFiles()]);
@@ -1951,7 +1995,7 @@ Object.assign(FORMS, {
       const claims=await verifyLicenseProof(data.token,data.publicKey);
       const statusResult=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token:data.token,installationId:installationId()}});
       if(!statusResult.data.active)throw new Error(statusResult.data.error||'La licence ne passe pas la vérification de statut.');
-      const meta={kind:'license',licenseType:statusResult.data.licenseType||'Licence active',expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
+      const meta={kind:'license',licenseType:statusResult.data.licenseType||'Licence active',expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
       await saveAppLicense(data.token,meta);if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
       toast('Licence activée et signature vérifiée.','ok');render();
     }catch(e){toast(e.message||'Activation impossible.','err')}
