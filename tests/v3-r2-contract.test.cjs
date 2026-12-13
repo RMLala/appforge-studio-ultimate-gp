@@ -38,9 +38,9 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 });
 
 test('Android release metadata remains aligned with the embedded app', () => {
-  assert.match(html, /v1\.1\.6/);
-  assert.match(gradle, /versionCode\s+116/);
-  assert.match(gradle, /versionName\s+'1\.1\.6'/);
+  assert.match(html, /v1\.1\.7/);
+  assert.match(gradle, /versionCode\s+117/);
+  assert.match(gradle, /versionName\s+'1\.1\.7'/);
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
@@ -61,15 +61,22 @@ test('Licence and Cloud screens expose server-backed status, edition, remaining 
 test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
   assert.match(html, /PAGES\.about =/);
   assert.match(html, /À propos & Support/);
-  assert.match(html, /VERSION: '1\.1\.6'/);
+  assert.match(html, /VERSION: '1\.1\.7'/);
   assert.match(html, /EDITION: 'Studio Ultimate'/);
-  assert.match(html, /11 décembre 2026/);
+  assert.match(html, /13 décembre 2026/);
   assert.match(html, /Made in Madagascar/);
   assert.match(html, /lalainaadclick@gmail\.com/);
   assert.match(html, /Guide & FAQ/);
   assert.match(html, /Confidentialité & mentions/);
   assert.match(html, /Diagnostic/);
   assert.doesNotMatch(html, /Historique des versions|Version history/i);
+});
+
+test('Ultimate explains that the V3 collaboration runtime is deployed and product activation is policy-controlled', () => {
+  assert.match(html, /runtime collaboratif V3 du Worker est déployé/);
+  assert.match(html, /le client doit intégrer et valider les parcours Owner/);
+  assert.match(html, /collaborationEnabled/);
+  assert.match(html, /maxUsers/);
 });
 
 test('Ultimate exposes per-product Cloud and collaboration administration', () => {
