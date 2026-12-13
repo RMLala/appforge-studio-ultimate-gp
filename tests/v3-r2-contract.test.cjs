@@ -74,7 +74,7 @@ test('About and Support page includes app metadata, help, privacy and diagnostic
 
 test('Ultimate explains that the V3 collaboration runtime is deployed and product activation is policy-controlled', () => {
   assert.match(html, /runtime collaboratif V3 du Worker est déployé/);
-  assert.match(html, /Le client doit intégrer et valider les parcours Owner/);
+  assert.match(html, /le client doit intégrer et valider les parcours Owner/);
   assert.match(html, /collaborationEnabled/);
   assert.match(html, /maxUsers/);
 });
