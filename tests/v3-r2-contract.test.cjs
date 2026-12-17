@@ -38,9 +38,9 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 });
 
 test('Android release metadata remains aligned with the embedded app', () => {
-  assert.match(html, /v1\.1\.7/);
-  assert.match(gradle, /versionCode\s+117/);
-  assert.match(gradle, /versionName\s+'1\.1\.7'/);
+  assert.match(html, /v1\.2\.0/);
+  assert.match(gradle, /versionCode\s+120/);
+  assert.match(gradle, /versionName\s+'1\.2\.0'/);
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
@@ -61,9 +61,9 @@ test('Licence and Cloud screens expose server-backed status, edition, remaining 
 test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
   assert.match(html, /PAGES\.about =/);
   assert.match(html, /À propos & Support/);
-  assert.match(html, /VERSION: '1\.1\.7'/);
-  assert.match(html, /EDITION: 'Studio Ultimate'/);
-  assert.match(html, /13 décembre 2026/);
+  assert.match(html, /VERSION: '1\.2\.0'/);
+  assert.match(html, /EDITION: 'Ultimate Business Manager'/);
+  assert.match(html, /17 décembre 2026/);
   assert.match(html, /Made in Madagascar/);
   assert.match(html, /lalainaadclick@gmail\.com/);
   assert.match(html, /Guide & FAQ/);
@@ -73,8 +73,8 @@ test('About and Support page includes app metadata, help, privacy and diagnostic
 });
 
 test('Ultimate explains that the V3 collaboration runtime is deployed and product activation is policy-controlled', () => {
-  assert.match(html, /runtime collaboratif V3 du Worker est déployé/);
-  assert.match(html, /le client doit intégrer et valider les parcours Owner/);
+  assert.match(html, /espace partagé Workspace V3/);
+  assert.match(html, /les parcours Owner, invitations, rôles et synchronisation sont intégrés/);
   assert.match(html, /collaborationEnabled/);
   assert.match(html, /maxUsers/);
 });
@@ -84,4 +84,28 @@ test('Ultimate exposes per-product Cloud and collaboration administration', () =
   assert.match(html, /\/admin\/apps\/.*\/features/);
   assert.match(html, /collaborationEnabled/);
   assert.match(html, /maxUsers/);
+});
+
+test('Business Manager uses the official name and retains the existing Android launcher icon', () => {
+  const manifest = fs.readFileSync(path.join(root, 'app/src/main/AndroidManifest.xml'), 'utf8');
+  const icon = fs.readFileSync(path.join(root, 'app/src/main/res/drawable/ic_launcher.xml'), 'utf8');
+  assert.match(html, /AppForge Ultimate Business Manager/);
+  assert.match(manifest, /android:label="AppForge Ultimate Business Manager"/);
+  assert.match(manifest, /android:icon="@drawable\/ic_launcher"/);
+  assert.match(icon, /#00E5FF/);
+  assert.match(html, /PRODUCT: 'APPFORGE-STUDIO'/);
+  assert.match(html, /CLOUD_RESOURCE: 'business_ultimate'/);
+});
+
+test('Workspace V3 client integrates bootstrap, login, invitation, role management and shared snapshots', () => {
+  for (const route of ['/v1/workspace/bootstrap','/v1/workspace/login','/v1/workspace/invitations/accept','/v1/workspace/invitations','/v1/workspace/users','/v1/workspace/audit','/v1/workspace/snapshot']) {
+    assert.ok(html.includes(route), 'Missing Workspace route ' + route);
+  }
+  assert.match(html, /function workspaceApi/);
+  assert.match(html, /function workspaceRefresh/);
+  assert.match(html, /workspaceSnapshotWrite/);
+  assert.match(html, /expectedRevision/);
+  assert.match(html, /workspaceMeta\(\)\?\.role==='viewer'/);
+  assert.match(html, /workspaceUserEdit/);
+  assert.match(html, /workspaceCopyInvite/);
 });
