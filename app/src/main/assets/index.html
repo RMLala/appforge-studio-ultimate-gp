@@ -845,7 +845,7 @@ async function runAsync(fn) {
 }
 function run(fn) {
   try {
-    if(workspaceMeta()?.role==='viewer'){toast('Accès en lecture seule : le rôle Viewer ne peut pas modifier les données métier.', 'err');return false;}
+    if(UI.workspace?.role==='viewer'){toast('Accès en lecture seule : le rôle Viewer ne peut pas modifier les données métier.', 'err');return false;}
     fn(); save(); toast('Enregistré.', 'ok'); render();
     if (UI.openDeliveryId && document.getElementById('overlay').classList.contains('open')) showDelivery(UI.openDeliveryId);
     return true;
@@ -975,6 +975,7 @@ async function cloudApi(path,opts={}){const token=await cloudBearer();return v3R
 
 /* ===================== WORKSPACE V3 · ESPACE PARTAGÉ ===================== */
 const WORKSPACE_KEYS={token:'asu_workspace_session_enc',meta:'asu_workspace_meta'};
+UI.workspace=localStorage.getItem(WORKSPACE_KEYS.token)?workspaceMeta():null;
 function workspaceMeta(){try{return JSON.parse(localStorage.getItem(WORKSPACE_KEYS.meta)||'null')}catch{return null}}
 async function workspaceSessionToken(){const raw=localStorage.getItem(WORKSPACE_KEYS.token);if(!raw)return null;try{return await unseal(JSON.parse(raw))}catch{localStorage.removeItem(WORKSPACE_KEYS.token);return null}}
 async function saveWorkspaceSession(data){
@@ -1604,8 +1605,9 @@ PAGES.activation = () => {
     <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 7 jours</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
 };
 PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'D1 individuel ou espace partagé Workspace, fichiers R2, quotas et restauration contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
- const m=appLicenseMeta(),p=licensePresentation(m),wm=UI.workspace||workspaceMeta(),owner=wm?.role==='owner',viewer=wm?.role==='viewer';
+ const m=appLicenseMeta(),p=licensePresentation(m),meta=workspaceMeta(),wm=UI.workspace,owner=wm?.role==='owner',viewer=wm?.role==='viewer';
  const workspaceBlock=wm? `<div class="card"><div class="row"><h2 style="margin:0">Espace partagé · ${esc(wm.workspaceName||wm.workspaceId)}</h2><span class="badge ${viewer?'warn':'ok'}">${esc(wm.role||'membre')}</span></div><p class="mu">Compte : ${esc(wm.displayName||wm.username||'—')} · Identifiant espace : ${esc(wm.workspaceId||'—')}</p><p class="note">Les utilisateurs de cet espace partagent le snapshot D1 ${esc(APP.CLOUD_RESOURCE)}. Le Worker contrôle les rôles et les révisions. Les sessions expirent selon la politique serveur.</p><div class="row">${btn('Actualiser les membres','workspaceRefresh')}${owner?btn('Inviter un utilisateur','workspaceInvite'):''}${btn('Déconnexion Workspace','workspaceLogout')}</div>${viewer?'<p class="warnText">Lecture seule : les modifications métier sont bloquées dans cette session.</p>':''}${owner?`<h3>Utilisateurs & rôles</h3>${UI.workspaceUsers.length?table(UI.workspaceUsers,[{h:'Utilisateur',f:u=>`<strong>${esc(u.displayName)}</strong><br><small class="mu">${esc(u.username)}</small>`},{h:'Rôle',f:u=>esc(u.role)},{h:'Statut',f:u=>statusBadge(u.membershipStatus)},{h:'Dernière connexion',f:u=>esc(serverDateLabel(u.lastLoginAt))},{h:'',f:u=>u.role==='owner'?'Propriétaire':btn('Gérer','workspaceUserEdit',{id:u.id})}],{id:'workspace-users',textOf:u=>[u.username,u.displayName,u.role,u.membershipStatus].join(' '),empty:'Aucun utilisateur.'}):'<div class="empty">Aucun utilisateur chargé. Actualise.</div>'}<h3>Journal d’audit Workspace</h3>${UI.workspaceAudit.length?table(UI.workspaceAudit,[{h:'Date',f:e=>esc(serverDateLabel(e.createdAt))},{h:'Action',f:e=>esc(e.action)},{h:'Entité',f:e=>esc(e.entityType+' · '+(e.entityId||''))}],{id:'workspace-audit',textOf:e=>[e.action,e.entityType,e.entityId].join(' '),empty:'Aucun événement.'}):'<div class="empty">Aucun événement chargé.</div>'}`:''}</div>`:
+ meta?`<div class="card"><h2>Session Workspace fermée</h2><p class="mu">Espace mémorisé : ${esc(meta.workspaceName||meta.workspaceId)} · Compte : ${esc(meta.username||'—')}</p><div class="row">${btn('Se reconnecter','workspaceLogin')}${btn('Accepter une autre invitation','workspaceAccept')}</div></div>`:
  `<div class="card"><h2>Espace partagé Workspace V3</h2><p class="note">Une licence payante avec Cloud, collaboration et espace partagé autorisés peut héberger plusieurs comptes. Le propriétaire crée l’espace ; les autres utilisateurs le rejoignent avec une invitation à usage unique. Le mot de passe est haché côté Worker et n’est jamais stocké localement.</p><div class="row">${btn('Créer un espace (propriétaire)','workspaceBootstrap')}${btn('Se connecter','workspaceLogin')}${btn('Accepter une invitation','workspaceAccept')}</div><p class="mu">Si le Worker indique qu’un espace existe déjà, utilise « Se connecter ». Pour un nouvel appareil, accepte d’abord l’invitation reçue du propriétaire.</p></div>`;
  return `${workspaceBlock}
  <div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled&&m.serverStatus==='active'?'ok':'warn'}">${esc(p.cloud)}</span></p><p class="mu">Édition : ${esc(p.edition)} · Plan : ${esc(p.type)} · Statut : ${esc(p.status)}</p><p class="mu">Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p class="mu">Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p class="mu">Droits : ${esc(p.cloud)}</p><p class="mu">Dernière vérification : ${esc(p.checkedAt)}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
@@ -2034,7 +2036,7 @@ Object.assign(ACTIONS,{
     await saveWorkspaceSession(data);await workspaceRefresh();UI.cloudStatus='Invitation acceptée. Cet appareil est autorisé.';
   }}),
   workspaceRefresh:()=>runAsync(async()=>{await workspaceRefresh();UI.cloudStatus='Membres et journal Workspace actualisés.'}),
-  workspaceInvite:()=>openForm({title:'Inviter un utilisateur',async:true,submitLabel:'Créer une invitation',fields:[
+  workspaceInvite:()=>openForm({title:'Inviter un utilisateur',async:true,keepOpen:true,submitLabel:'Créer une invitation',fields:[
     {name:'role',label:'Rôle à attribuer',type:'select',value:'editor',options:[['editor','Editor · lecture et écriture'],['viewer','Viewer · lecture seule']]}
   ],submit:async v=>{
     const {data}=await workspaceApi('/v1/workspace/invitations',{method:'POST',body:{role:v.role}});
@@ -2052,7 +2054,7 @@ Object.assign(ACTIONS,{
   workspaceLogout:async()=>{
     if(!confirm('Fermer cette session Workspace sur cet appareil ?'))return;
     try{await workspaceApi('/v1/workspace/logout',{method:'POST'});}catch(e){}
-    localStorage.removeItem(WORKSPACE_KEYS.token);localStorage.removeItem(WORKSPACE_KEYS.meta);
+    localStorage.removeItem(WORKSPACE_KEYS.token);
     UI.workspace=null;UI.workspaceUsers=[];UI.workspaceAudit=[];UI.workspaceInvite=null;UI.cloudRevision=0;UI.cloudStatus='Session Workspace fermée.';render();
   }
 });
