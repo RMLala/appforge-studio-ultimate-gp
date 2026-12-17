@@ -105,7 +105,7 @@ test('Workspace V3 client integrates bootstrap, login, invitation, role manageme
   assert.match(html, /function workspaceRefresh/);
   assert.match(html, /workspaceSnapshotWrite/);
   assert.match(html, /expectedRevision/);
-  assert.match(html, /workspaceMeta\(\)\?\.role==='viewer'/);
+  assert.match(html, /UI\.workspace\?\.role==='viewer'/);
   assert.match(html, /workspaceUserEdit/);
   assert.match(html, /workspaceCopyInvite/);
 });
