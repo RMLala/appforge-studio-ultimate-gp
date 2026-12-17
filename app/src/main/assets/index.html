@@ -1883,7 +1883,7 @@ const ACTIONS = {
   exportJson: () => {
     const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `appforge-studio-sauvegarde-${D.isoDay()}.json`;
+    a.download = `appforge-ultimate-business-manager-sauvegarde-${D.isoDay()}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('Sauvegarde téléchargée.', 'ok');
