@@ -2244,7 +2244,7 @@ Object.assign(ACTIONS, {
           { name: 'collaborationEnabled', label: 'Mode collaboratif (une licence, plusieurs comptes)', type: 'checkbox', value: !!p.collaborationEnabled },
           { name: 'maxUsers', label: 'Nombre maximal d’utilisateurs (1 à 100)', type: 'number', value: Number(p.maxUsers || 1) },
           { name: 'maxDevices', label: 'Nombre maximal d’appareils par licence (1 à 10)', type: 'number', value: Number(p.maxDevices || 10) },
-          { type: 'note', label: 'Le runtime collaboratif V3 du Worker est déployé. L’activation de cette politique autorise ce produit côté serveur ; le client doit intégrer et valider les parcours Owner, invitations, rôles et synchronisation sur plusieurs appareils.' }
+          { type: 'note', label: 'Le Worker V3 fournit les routes Workspace (Owner, invitations, rôles, sessions et snapshots). Cette console intègre ces parcours pour ses propres données métier ; chaque application cliente doit également intégrer son runtime Workspace avant d’activer la collaboration pour ses utilisateurs.' }
         ],
         submit: async (v) => {
           const maxUsers = Number(v.maxUsers), maxDevices = Number(v.maxDevices);
