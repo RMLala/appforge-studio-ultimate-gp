@@ -72,9 +72,9 @@ test('About and Support page includes app metadata, help, privacy and diagnostic
   assert.doesNotMatch(html, /Historique des versions|Version history/i);
 });
 
-test('Ultimate explains that the V3 collaboration runtime is deployed and product activation is policy-controlled', () => {
-  assert.match(html, /espace partagé Workspace V3/);
-  assert.match(html, /les parcours Owner, invitations, rôles et synchronisation sont intégrés/);
+test('Business Manager separates its own Workspace runtime from per-product client policies', () => {
+  assert.match(html, /Espace partagé Workspace V3/i);
+  assert.match(html, /chaque application cliente doit également intégrer son runtime Workspace/);
   assert.match(html, /collaborationEnabled/);
   assert.match(html, /maxUsers/);
 });
