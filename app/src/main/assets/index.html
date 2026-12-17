@@ -781,7 +781,7 @@ const Domain = (() => {
 const APP = { KEY: 'asu_v1', THEME: 'asu_theme', VERSION: '1.2.0', EDITION: 'Ultimate Business Manager', UPDATED_AT: '17 décembre 2026', WORKER: 'https://appforge-license-api.lalainaadclick.workers.dev', PRODUCT: 'APPFORGE-STUDIO', LICENSE_TOKEN: 'asu_license_token_enc', CLOUD_TOKEN: 'asu_cloud_token_enc', LICENSE_META: 'asu_license_meta', INSTALL: 'asu_install_id', CLOUD_RESOURCE: 'business_ultimate' };
 const D = Domain;
 let S = loadState();
-const UI = { route: 'dashboard', tab: 'devis', crmTab: 'prospects', q: '', prodView: 'kanban', prodProject: '', openDeliveryId: null, tq: {}, quotas: null, apps: null, appCounts: {}, cloudRevision: 0, cloudFiles: [], cloudQuota: null, cloudStatus: 'Non vérifié', filters: { apps: { status: '', sort: 'nom' }, lic: { status: '', product: '', sort: 'client' } } };
+const UI = { route: 'dashboard', tab: 'devis', crmTab: 'prospects', q: '', prodView: 'kanban', prodProject: '', openDeliveryId: null, tq: {}, quotas: null, apps: null, appCounts: {}, cloudRevision: 0, cloudFiles: [], cloudQuota: null, cloudStatus: 'Non vérifié', workspace: null, workspaceUsers: [], workspaceAudit: [], workspaceInvite: null, filters: { apps: { status: '', sort: 'nom' }, lic: { status: '', product: '', sort: 'client' } } };
 let formHandler = null;
 
 const ROUTES = [
@@ -845,6 +845,7 @@ async function runAsync(fn) {
 }
 function run(fn) {
   try {
+    if(workspaceMeta()?.role==='viewer'){toast('Accès en lecture seule : le rôle Viewer ne peut pas modifier les données métier.', 'err');return false;}
     fn(); save(); toast('Enregistré.', 'ok'); render();
     if (UI.openDeliveryId && document.getElementById('overlay').classList.contains('open')) showDelivery(UI.openDeliveryId);
     return true;
@@ -971,6 +972,39 @@ async function cloudBearer(force=false){
   await saveCloudToken(data.token,data.expiresAt);return data.token;
 }
 async function cloudApi(path,opts={}){const token=await cloudBearer();return v3Request(path,{...opts,token})}
+
+/* ===================== WORKSPACE V3 · ESPACE PARTAGÉ ===================== */
+const WORKSPACE_KEYS={token:'asu_workspace_session_enc',meta:'asu_workspace_meta'};
+function workspaceMeta(){try{return JSON.parse(localStorage.getItem(WORKSPACE_KEYS.meta)||'null')}catch{return null}}
+async function workspaceSessionToken(){const raw=localStorage.getItem(WORKSPACE_KEYS.token);if(!raw)return null;try{return await unseal(JSON.parse(raw))}catch{localStorage.removeItem(WORKSPACE_KEYS.token);return null}}
+async function saveWorkspaceSession(data){
+  if(!data?.session?.token||!data?.workspace?.id||!data?.user?.id)throw new Error('Réponse Workspace incomplète : session non enregistrée.');
+  localStorage.setItem(WORKSPACE_KEYS.token,JSON.stringify(await seal(data.session.token)));
+  const meta={workspaceId:data.workspace.id,workspaceName:data.workspace.name,userId:data.user.id,username:data.user.username,displayName:data.user.displayName,role:data.user.role,expiresAt:data.session.expiresAt};
+  localStorage.setItem(WORKSPACE_KEYS.meta,JSON.stringify(meta));UI.workspace=meta;return meta;
+}
+async function workspaceApi(path,opts={}){
+  const token=await workspaceSessionToken();if(!token)throw new Error('Aucune session Workspace. Connecte-toi ou accepte une invitation.');
+  return v3Request(path,{...opts,token});
+}
+async function workspaceRefresh(){
+  const {data}=await workspaceApi('/v1/workspace/me');const meta=workspaceMeta()||{};
+  UI.workspace={...meta,workspaceId:data.workspace.id,productId:data.workspace.productId,userId:data.user.id,username:data.user.username,displayName:data.user.displayName,role:data.user.role};
+  localStorage.setItem(WORKSPACE_KEYS.meta,JSON.stringify(UI.workspace));
+  if(data.user.role==='owner'){
+    const [users,audit]=await Promise.all([workspaceApi('/v1/workspace/users'),workspaceApi('/v1/workspace/audit?limit=30')]);
+    UI.workspaceUsers=users.data.users||[];UI.workspaceAudit=audit.data.events||[];
+  }else{UI.workspaceUsers=[];UI.workspaceAudit=[]}
+  return UI.workspace;
+}
+async function workspaceSnapshotWrite(snapshot,expectedRevision){
+  return workspaceApi('/v1/workspace/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision,snapshot}});
+}
+async function cloudSnapshotWrite(snapshot,expectedRevision){
+  if(await workspaceSessionToken())return workspaceSnapshotWrite(snapshot,expectedRevision);
+  return cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision,snapshot}});
+}
+
 const CLOUD_PREF_KEY='appforge-business-cloud-preferences-v1';
 function cloudPrefs(){try{return {attachments:JSON.parse(localStorage.getItem(CLOUD_PREF_KEY)||'{}').attachments===true}}catch{return {attachments:false}}}
 function setCloudAttachments(enabled){localStorage.setItem(CLOUD_PREF_KEY,JSON.stringify({attachments:!!enabled,updatedAt:new Date().toISOString()}))}
@@ -990,7 +1024,7 @@ function mergeBusinessState(remote){
   for(const key of Object.keys(merged)){if(Array.isArray(merged[key])&&Array.isArray(remote[key])){const map=new Map(remote[key].filter(x=>x&&x.id).map(x=>[x.id,x]));for(const item of merged[key])if(item&&item.id)map.set(item.id,item);merged[key]=[...map.values()]}else if(key==='company'&&remote.company){merged.company={...remote.company,...merged.company}}else if(key==='counters'&&remote.counters){merged.counters={...remote.counters,...merged.counters}}}
   return D.ensureP2(merged);
 }
-async function readCloudSnapshot(){const {data}=await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE));UI.cloudRevision=Number(data.revision)||0;return data}
+async function readCloudSnapshot(){const shared=!!(await workspaceSessionToken());const {data}=shared?await workspaceApi('/v1/workspace/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE)):await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE));UI.cloudRevision=Number(data.revision)||0;return data}
 async function cloudQuota(){const {data}=await cloudApi('/v1/cloud/quota');UI.cloudQuota=data;return data}
 async function renderCloudFiles(){const {data}=await cloudApi('/v1/cloud/files');UI.cloudFiles=data.items||[];return data}
 function cloudFileTable(){if(!UI.cloudFiles.length)return '<div class="empty">Aucun fichier dans R2 pour cet accès.</div>';return `<div class="tablewrap"><table><thead><tr><th>Fichier</th><th>Taille</th><th>Révision</th><th>SHA-256</th><th>Action</th></tr></thead><tbody>${UI.cloudFiles.map(f=>`<tr><td>${esc(f.fileId)}</td><td>${(f.sizeBytes/1024).toFixed(1)} Ko</td><td>${f.revision}</td><td><small>${esc(String(f.sha256||'').slice(0,16))}…</small></td><td>${btn('Télécharger','cloudDownload',{id:f.fileId})}</td></tr>`).join('')}</tbody></table></div>`}
@@ -1569,12 +1603,17 @@ PAGES.activation = () => {
     <div class="card"><h2>Activer une licence</h2><form data-form="appActivate"><div class="formgrid"><label class="full">Code d’activation<input name="code" required minlength="12" maxlength="80" autocomplete="off" placeholder="APF-XXXXX-XXXXX-XXXXX-XXXXX"></label></div><footer class="actions"><button class="primary">Vérifier et activer</button></footer></form></div>
     <div class="card"><h2>Plans pris en charge</h2><div class="row"><span class="badge info">Essai 7 jours</span><span class="badge info">Mensuel</span><span class="badge info">Annuel</span><span class="badge info">À vie</span></div><p class="note gap">Les droits Cloud et les dates effectives proviennent du Worker pour chaque licence. L’application n’invente aucun quota et ne déverrouille pas un plan localement.</p></div>`};
 };
-PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'Sauvegarde chiffrée D1, fichiers binaires R2, quotas et restauration avec fusion contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
- const m=appLicenseMeta(),p=licensePresentation(m);return `<div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled&&m.serverStatus==='active'?'ok':'warn'}">${esc(p.cloud)}</span></p><p class="mu">Édition : ${esc(p.edition)} · Plan : ${esc(p.type)} · Statut : ${esc(p.status)}</p><p class="mu">Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p class="mu">Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p class="mu">Droits : ${esc(p.cloud)}</p><p class="mu">Dernière vérification : ${esc(p.checkedAt)}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
- <div class="card"><h2>Sauvegarde métier D1</h2><p class="note">Synchronisation des données métier (D1) : clients, projets, devis, commandes, etc. Chiffrement côté navigateur. Le PIN n’est jamais envoyé au Worker. La sauvegarde et la restauration restent manuelles avec ces boutons.</p>${pinInput('cloudPass','PIN de sauvegarde (4 chiffres)','••••')}<label>Confirmer le PIN (pour une nouvelle sauvegarde ou un envoi R2)<input id="cloudPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="off" placeholder="Confirme les 4 chiffres"></label><label>Ancienne phrase secrète (restauration d’une sauvegarde antérieure uniquement)<input id="cloudLegacyPassphrase" type="password" autocomplete="off" placeholder="Facultatif · ancien mot de passe"></label><div class="row gap">${btn('Fusionner depuis le Cloud','cloudMerge')}${btn('Envoyer une sauvegarde','cloudPush')}</div><p class="mu">Révision D1 connue : ${UI.cloudRevision}</p><p class="warnText">Sécurité : un PIN à 4 chiffres est faible pour un chiffrement de sauvegarde exportable. Conserve un appareil protégé et ne partage pas le PIN.</p></div>
- <div class="card"><h2>Pièces jointes Cloud (R2)</h2><p class="note">Le transfert des pièces jointes est une option distincte. Désactivée par défaut. Quand elle est désactivée, les fichiers restent locaux pour les nouveaux transferts; les fichiers déjà stockés dans R2 ne sont pas supprimés et restent accessibles au téléchargement.</p><label class="row"><input id="cloudAttachmentsToggle" type="checkbox" style="width:auto" ${cloudPrefs().attachments?'checked':''}><span><strong>Synchroniser également les pièces jointes (R2)</strong><br><small>Autoriser l’envoi des nouveaux fichiers dans le Cloud</small></span></label><p class="note">Chiffrement navigateur AES-256-GCM + PBKDF2. Même PIN de 4 chiffres. Taille maximale Worker : 10 Mo par fichier. Suppression distante non disponible.</p><div class="row"><input id="r2File" type="file" style="max-width:360px" ${cloudPrefs().attachments?'':'disabled'}><button class="primary" data-act="cloudUpload" ${cloudPrefs().attachments?'':'disabled'}>Envoyer vers R2</button>${btn('Actualiser la liste','cloudFilesRefresh')}</div><div class="gap" id="r2Files">${cloudFileTable()}</div></div>
- <div class="card"><h2>Migration des anciennes versions</h2><p class="note">Migration non exécutée (aucune tâche en arrière-plan). Lors d’une mise à jour, sauvegarder les données locales, convertir le format, vérifier les totaux et contrôler les fichiers avant validation. Les anciennes sauvegardes D1/R2 restent restaurables via le champ « Ancienne phrase secrète ». Aucune ancienne donnée ne sera supprimée automatiquement.</p><span class="badge warn">À préparer — aucune migration en cours</span></div><div class="card"><h2>Règles de restauration</h2><ul><li>La restauration fusionne les enregistrements par identifiant, sans écrasement silencieux.</li><li>En cas de conflit de révision HTTP 409, aucune écriture automatique n’est forcée.</li><li>Les fichiers R2 sont téléchargés séparément et leur empreinte SHA-256 est vérifiée.</li><li>Les sauvegardes D1 et fichiers R2 sont séparés : la liste des pièces jointes est conservée dans R2, sans suppression distante.</li></ul></div>`;
+PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'D1 individuel ou espace partagé Workspace, fichiers R2, quotas et restauration contrôlée.',actions:`${btn('Actualiser état Cloud','cloudRefresh')}`,search:false,body:()=>{
+ const m=appLicenseMeta(),p=licensePresentation(m),wm=UI.workspace||workspaceMeta(),owner=wm?.role==='owner',viewer=wm?.role==='viewer';
+ const workspaceBlock=wm? `<div class="card"><div class="row"><h2 style="margin:0">Espace partagé · ${esc(wm.workspaceName||wm.workspaceId)}</h2><span class="badge ${viewer?'warn':'ok'}">${esc(wm.role||'membre')}</span></div><p class="mu">Compte : ${esc(wm.displayName||wm.username||'—')} · Identifiant espace : ${esc(wm.workspaceId||'—')}</p><p class="note">Les utilisateurs de cet espace partagent le snapshot D1 ${esc(APP.CLOUD_RESOURCE)}. Le Worker contrôle les rôles et les révisions. Les sessions expirent selon la politique serveur.</p><div class="row">${btn('Actualiser les membres','workspaceRefresh')}${owner?btn('Inviter un utilisateur','workspaceInvite'):''}${btn('Déconnexion Workspace','workspaceLogout')}</div>${viewer?'<p class="warnText">Lecture seule : les modifications métier sont bloquées dans cette session.</p>':''}${owner?`<h3>Utilisateurs & rôles</h3>${UI.workspaceUsers.length?table(UI.workspaceUsers,[{h:'Utilisateur',f:u=>`<strong>${esc(u.displayName)}</strong><br><small class="mu">${esc(u.username)}</small>`},{h:'Rôle',f:u=>esc(u.role)},{h:'Statut',f:u=>statusBadge(u.membershipStatus)},{h:'Dernière connexion',f:u=>esc(serverDateLabel(u.lastLoginAt))},{h:'',f:u=>u.role==='owner'?'Propriétaire':btn('Gérer','workspaceUserEdit',{id:u.id})}],{id:'workspace-users',textOf:u=>[u.username,u.displayName,u.role,u.membershipStatus].join(' '),empty:'Aucun utilisateur.'}):'<div class="empty">Aucun utilisateur chargé. Actualise.</div>'}<h3>Journal d’audit Workspace</h3>${UI.workspaceAudit.length?table(UI.workspaceAudit,[{h:'Date',f:e=>esc(serverDateLabel(e.createdAt))},{h:'Action',f:e=>esc(e.action)},{h:'Entité',f:e=>esc(e.entityType+' · '+(e.entityId||''))}],{id:'workspace-audit',textOf:e=>[e.action,e.entityType,e.entityId].join(' '),empty:'Aucun événement.'}):'<div class="empty">Aucun événement chargé.</div>'}`:''}</div>`:
+ `<div class="card"><h2>Espace partagé Workspace V3</h2><p class="note">Une licence payante avec Cloud, collaboration et espace partagé autorisés peut héberger plusieurs comptes. Le propriétaire crée l’espace ; les autres utilisateurs le rejoignent avec une invitation à usage unique. Le mot de passe est haché côté Worker et n’est jamais stocké localement.</p><div class="row">${btn('Créer un espace (propriétaire)','workspaceBootstrap')}${btn('Se connecter','workspaceLogin')}${btn('Accepter une invitation','workspaceAccept')}</div><p class="mu">Si le Worker indique qu’un espace existe déjà, utilise « Se connecter ». Pour un nouvel appareil, accepte d’abord l’invitation reçue du propriétaire.</p></div>`;
+ return `${workspaceBlock}
+ <div class="grid2"><div class="card"><h2>Accès Cloud</h2><p><span class="badge ${m.cloudEnabled&&m.serverStatus==='active'?'ok':'warn'}">${esc(p.cloud)}</span></p><p class="mu">Édition : ${esc(p.edition)} · Plan : ${esc(p.type)} · Statut : ${esc(p.status)}</p><p class="mu">Expiration : ${esc(p.expiresAt)} · Temps restant : ${esc(p.remaining)}</p><p class="mu">Appareil : ${esc(p.device)} · ${esc(p.deviceStatus)}</p><p class="mu">Droits : ${esc(p.cloud)}</p><p class="mu">Dernière vérification : ${esc(p.checkedAt)}</p><p class="mu" id="cloudStatus">${esc(UI.cloudStatus)}</p></div><div class="card"><h2>Consommation</h2><div id="cloudQuotaView">${UI.cloudQuota?`D1 : ${Math.round((UI.cloudQuota.d1?.usedBytes||0)/1024)} Ko / ${Math.round((UI.cloudQuota.d1?.maxBytes||0)/1024)} Ko · R2 : ${UI.cloudQuota.r2?.available?`${Math.round(UI.cloudQuota.r2.usedBytes/1024)} Ko / ${Math.round(UI.cloudQuota.r2.maxBytes/1024)} Ko`:'Indisponible'}`:'Non chargée · utiliser Actualiser état Cloud'}</div></div></div>
+ <div class="card"><h2>Sauvegarde métier D1</h2><p class="note">${wm?'Mode partagé : les membres autorisés utilisent le même snapshot Workspace.':'Mode individuel : snapshot D1 isolé par licence et appareil.'} Les données sont chiffrées côté navigateur. Le PIN n’est jamais envoyé au Worker.</p>${pinInput('cloudPass','PIN de sauvegarde (4 chiffres)','••••')}<label>Confirmer le PIN (pour une nouvelle sauvegarde ou un envoi R2)<input id="cloudPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="off" placeholder="Confirme les 4 chiffres"></label><label>Ancienne phrase secrète (restauration d’une sauvegarde antérieure uniquement)<input id="cloudLegacyPassphrase" type="password" autocomplete="off" placeholder="Facultatif · ancien mot de passe"></label><div class="row gap">${viewer?'':btn('Fusionner depuis le Cloud','cloudMerge')}${viewer?'':btn('Envoyer une sauvegarde','cloudPush')}</div><p class="mu">Révision D1 connue : ${UI.cloudRevision}</p><p class="warnText">Sécurité : un PIN à 4 chiffres est faible pour un chiffrement de sauvegarde exportable. Conserve un appareil protégé et ne partage pas le PIN.</p></div>
+ <div class="card"><h2>Pièces jointes Cloud (R2)</h2><p class="note">Transfert distinct, désactivé par défaut. Les fichiers existants ne sont pas supprimés lorsque l’option est désactivée.</p><label class="row"><input id="cloudAttachmentsToggle" type="checkbox" style="width:auto" ${cloudPrefs().attachments?'checked':''}><span><strong>Synchroniser également les pièces jointes (R2)</strong><br><small>Autoriser l’envoi des nouveaux fichiers dans le Cloud</small></span></label><p class="note">Chiffrement navigateur AES-256-GCM + PBKDF2. Taille maximale Worker : 10 Mo par fichier. Suppression distante non disponible.</p><div class="row"><input id="r2File" type="file" style="max-width:360px" ${cloudPrefs().attachments?'':'disabled'}><button class="primary" data-act="cloudUpload" ${cloudPrefs().attachments&&!viewer?'':'disabled'}>Envoyer vers R2</button>${btn('Actualiser la liste','cloudFilesRefresh')}</div><div class="gap" id="r2Files">${cloudFileTable()}</div></div>
+ <div class="card"><h2>Règles de restauration</h2><ul><li>La restauration fusionne les enregistrements par identifiant, sans écrasement silencieux.</li><li>En cas de conflit de révision HTTP 409, aucune écriture automatique n’est forcée.</li><li>Les fichiers R2 sont téléchargés séparément et leur empreinte SHA-256 est vérifiée.</li><li>Le snapshot Workspace partagé est isolé de l’instantané Cloud individuel.</li></ul></div>`;
  }});
+
 
 PAGES.licences = () => {
   const saved = !!localStorage.getItem(VAULT.tokenKey);
@@ -1800,7 +1839,7 @@ const ACTIONS = {
     const pass=getBackupPin(true);
     const current=await readCloudSnapshot();if(current.snapshot&&!confirm(`Un instantané Cloud existe déjà (révision ${current.revision}). Le remplacer par une sauvegarde de cet appareil ? Fais d’abord une fusion si tu veux conserver les deux jeux de données.`))throw new Error('Envoi annulé : aucune donnée distante modifiée.');
     const envelope=await encryptCloudSnapshot(S,pass);if(JSON.stringify(envelope).length>440000)throw new Error('Sauvegarde trop volumineuse pour le snapshot D1 (limite Worker 450 Ko). Réduis les données ou déplace les pièces jointes dans R2.');
-    await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision:current.revision,snapshot:envelope}});
+    await cloudSnapshotWrite(envelope,current.revision);
     const latest=await readCloudSnapshot();UI.cloudStatus='Sauvegarde D1 enregistrée · révision '+latest.revision;
   }),
   cloudMerge:()=>runAsync(async()=>{
@@ -1810,7 +1849,7 @@ const ACTIONS = {
     if(!confirm('Fusionner la sauvegarde distante avec les données locales ? Les enregistrements sont réunis par identifiant. En cas de même identifiant, la version locale est conservée.'))throw new Error('Fusion annulée : aucune donnée modifiée.');
     S=mergeBusinessState(restored);if(!save())throw new Error('Fusion faite en mémoire, mais sauvegarde locale impossible.');
     const envelope=await encryptCloudSnapshot(S,pass);if(JSON.stringify(envelope).length>440000)throw new Error('Sauvegarde trop volumineuse pour le snapshot D1 (limite Worker 450 Ko). Réduis les données ou déplace les pièces jointes dans R2.');
-    try{await cloudApi('/v1/cloud/snapshot?resource='+encodeURIComponent(APP.CLOUD_RESOURCE),{method:'PUT',body:{expectedRevision:remote.revision,snapshot:envelope}})}catch(e){if(e.status===409)throw new Error('Conflit de révision : les données locales ont été fusionnées, mais le Cloud a changé. Actualise puis vérifie avant de renvoyer.');throw e}
+    try{await cloudSnapshotWrite(envelope,remote.revision)}catch(e){if(e.status===409)throw new Error('Conflit de révision : les données locales ont été fusionnées, mais le Cloud a changé. Actualise puis vérifie avant de renvoyer.');throw e}
     const latest=await readCloudSnapshot();UI.cloudStatus='Fusion terminée · D1 révision '+latest.revision;
   }),
   cloudFilesRefresh:()=>runAsync(async()=>{await renderCloudFiles();const el=document.getElementById('r2Files');if(el)el.innerHTML=cloudFileTable()}),
@@ -1962,6 +2001,58 @@ Object.assign(ACTIONS, {
         S.tickets.map((t) => [t.number, clientName(t.clientId), t.title, t.priority, t.status, t.dueAt, t.satisfaction ?? ''])));
     }
     toast('Export téléchargé.', 'ok');
+  }
+});
+
+
+Object.assign(ACTIONS,{
+  workspaceBootstrap:()=>openForm({title:'Créer un espace partagé',async:true,submitLabel:'Créer l’espace',fields:[
+    {name:'workspaceName',label:'Nom de l’espace',required:true,value:'AppForge Business Manager'},
+    {name:'ownerName',label:'Nom affiché du propriétaire',required:true},
+    {name:'username',label:'Identifiant propriétaire (3 à 32 caractères)',required:true},
+    {name:'password',label:'Mot de passe (12 à 128 caractères)',type:'password',required:true}
+  ],submit:async v=>{
+    const cloudToken=await cloudBearer(true);
+    const {data}=await v3Request('/v1/workspace/bootstrap',{method:'POST',token:cloudToken,body:{workspaceName:v.workspaceName,ownerName:v.ownerName,username:v.username,password:v.password}});
+    await saveWorkspaceSession(data);await workspaceRefresh();UI.cloudStatus='Espace partagé créé et session propriétaire ouverte.';
+  }}),
+  workspaceLogin:()=>openForm({title:'Connexion à l’espace partagé',async:true,submitLabel:'Se connecter',fields:[
+    {name:'workspaceId',label:'Identifiant de l’espace',required:true,value:workspaceMeta()?.workspaceId||''},
+    {name:'username',label:'Identifiant utilisateur',required:true,value:workspaceMeta()?.username||''},
+    {name:'password',label:'Mot de passe',type:'password',required:true}
+  ],submit:async v=>{
+    const {data}=await v3Request('/v1/workspace/login',{method:'POST',body:{workspaceId:v.workspaceId,installationId:installationId(),username:v.username,password:v.password}});
+    await saveWorkspaceSession(data);await workspaceRefresh();UI.cloudStatus='Session Workspace ouverte.';
+  }}),
+  workspaceAccept:()=>openForm({title:'Accepter une invitation',async:true,submitLabel:'Rejoindre l’espace',fields:[
+    {name:'invitationToken',label:'Code d’invitation à usage unique',required:true,full:true},
+    {name:'displayName',label:'Nom affiché',required:true},
+    {name:'username',label:'Identifiant (3 à 32 caractères)',required:true},
+    {name:'password',label:'Mot de passe (12 à 128 caractères)',type:'password',required:true}
+  ],submit:async v=>{
+    const {data}=await v3Request('/v1/workspace/invitations/accept',{method:'POST',body:{...v,installationId:installationId()}});
+    await saveWorkspaceSession(data);await workspaceRefresh();UI.cloudStatus='Invitation acceptée. Cet appareil est autorisé.';
+  }}),
+  workspaceRefresh:()=>runAsync(async()=>{await workspaceRefresh();UI.cloudStatus='Membres et journal Workspace actualisés.'}),
+  workspaceInvite:async()=>{
+    try{const {data}=await workspaceApi('/v1/workspace/invitations',{method:'POST',body:{role:'editor'}});
+      UI.workspaceInvite=data.invitation.invitationToken;
+      showModal('Invitation Workspace créée',`<p>Rôle : <strong>${esc(data.invitation.role)}</strong> · Expire le ${esc(serverDateLabel(data.invitation.expiresAt))}</p><p class="note">Ce code ne peut être utilisé qu’une fois. Transmets-le à la personne concernée par un canal privé.</p><pre>${esc(UI.workspaceInvite)}</pre><div class="row"><button class="primary" data-act="workspaceCopyInvite">Copier le code</button><button data-act="close">Fermer</button></div>`);
+    }catch(e){toast(e.message||'Invitation impossible.','err')}
+  },
+  workspaceCopyInvite:()=>{if(!UI.workspaceInvite)return toast('Aucun code à copier.','err');navigator.clipboard.writeText(UI.workspaceInvite).then(()=>toast('Code d’invitation copié.','ok'),()=>toast('Copie impossible : sélectionne le code manuellement.','err'))},
+  workspaceUserEdit:ds=>{
+    const u=UI.workspaceUsers.find(x=>x.id===ds.id);if(!u)return toast('Utilisateur introuvable.','err');
+    openForm({title:'Gérer · '+u.displayName,async:true,submitLabel:'Enregistrer',fields:[
+      {name:'role',label:'Rôle',type:'select',value:u.role,options:[['editor','Editor'],['viewer','Viewer']]},
+      {name:'status',label:'Statut',type:'select',value:u.membershipStatus,options:[['active','Actif'],['suspended','Suspendu'],['revoked','Révoqué']]}
+    ],submit:async v=>{await workspaceApi('/v1/workspace/users/'+encodeURIComponent(u.id),{method:'PATCH',body:{role:v.role,status:v.status}});await workspaceRefresh();}});
+  },
+  workspaceLogout:async()=>{
+    if(!confirm('Fermer cette session Workspace sur cet appareil ?'))return;
+    try{await workspaceApi('/v1/workspace/logout',{method:'POST'});}catch(e){}
+    localStorage.removeItem(WORKSPACE_KEYS.token);localStorage.removeItem(WORKSPACE_KEYS.meta);
+    UI.workspace=null;UI.workspaceUsers=[];UI.workspaceAudit=[];UI.workspaceInvite=null;UI.cloudRevision=0;UI.cloudStatus='Session Workspace fermée.';render();
   }
 });
 
