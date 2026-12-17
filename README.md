@@ -41,7 +41,7 @@ Release de production :
 
 La page Applications configure, par Product ID, les droits Cloud, la collaboration, l'espace partagé et les plafonds d'utilisateurs/appareils. Les décisions d'autorisation sont prises par le Worker V3 et stockées dans D1.
 
-Les espaces partagés sont distincts des snapshots Cloud individuels par licence. Un utilisateur doit rejoindre l'espace de son produit via invitation ; les rôles serveur Owner, Editor et Viewer sont vérifiés par le Worker. Un Viewer ne peut pas écrire un snapshot partagé.
+Les espaces partagés sont distincts des snapshots Cloud individuels par licence. L'interface Workspace de cette console partage uniquement les données métier de Business Manager. Pour les autres Product ID, la console configure les politiques ; chaque application cliente doit intégrer son propre parcours Workspace. Un utilisateur rejoint l'espace correspondant via invitation ; les rôles serveur Owner, Editor et Viewer sont vérifiés par le Worker. Un Viewer ne peut pas écrire un snapshot partagé.
 
 ## Identité de l'application
 
