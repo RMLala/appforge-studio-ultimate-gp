@@ -1828,7 +1828,7 @@ const ACTIONS = {
     }
   }),
   cloudRefresh:()=>runAsync(async()=>{
-    const token=await cloudBearer(true);const [q,s,files]=await Promise.all([cloudQuota(),readCloudSnapshot(),renderCloudFiles()]);
+    const token=await cloudBearer(true);if(await workspaceSessionToken())await workspaceRefresh();const [q,s,files]=await Promise.all([cloudQuota(),readCloudSnapshot(),renderCloudFiles()]);
     UI.cloudStatus='Cloud vérifié · jeton valide';
     document.getElementById('cloudStatus')?.replaceChildren(document.createTextNode(UI.cloudStatus));
     document.getElementById('cloudQuotaView')?.replaceChildren(document.createTextNode(`D1 : ${Math.round((q.d1?.usedBytes||0)/1024)} Ko / ${Math.round((q.d1?.maxBytes||0)/1024)} Ko · R2 : ${q.r2?.available?`${Math.round(q.r2.usedBytes/1024)} Ko / ${Math.round(q.r2.maxBytes/1024)} Ko`:'Indisponible'}`));
@@ -2034,12 +2034,13 @@ Object.assign(ACTIONS,{
     await saveWorkspaceSession(data);await workspaceRefresh();UI.cloudStatus='Invitation acceptée. Cet appareil est autorisé.';
   }}),
   workspaceRefresh:()=>runAsync(async()=>{await workspaceRefresh();UI.cloudStatus='Membres et journal Workspace actualisés.'}),
-  workspaceInvite:async()=>{
-    try{const {data}=await workspaceApi('/v1/workspace/invitations',{method:'POST',body:{role:'editor'}});
-      UI.workspaceInvite=data.invitation.invitationToken;
-      showModal('Invitation Workspace créée',`<p>Rôle : <strong>${esc(data.invitation.role)}</strong> · Expire le ${esc(serverDateLabel(data.invitation.expiresAt))}</p><p class="note">Ce code ne peut être utilisé qu’une fois. Transmets-le à la personne concernée par un canal privé.</p><pre>${esc(UI.workspaceInvite)}</pre><div class="row"><button class="primary" data-act="workspaceCopyInvite">Copier le code</button><button data-act="close">Fermer</button></div>`);
-    }catch(e){toast(e.message||'Invitation impossible.','err')}
-  },
+  workspaceInvite:()=>openForm({title:'Inviter un utilisateur',async:true,submitLabel:'Créer une invitation',fields:[
+    {name:'role',label:'Rôle à attribuer',type:'select',value:'editor',options:[['editor','Editor · lecture et écriture'],['viewer','Viewer · lecture seule']]}
+  ],submit:async v=>{
+    const {data}=await workspaceApi('/v1/workspace/invitations',{method:'POST',body:{role:v.role}});
+    UI.workspaceInvite=data.invitation.invitationToken;
+    showModal('Invitation Workspace créée',`<p>Rôle : <strong>${esc(data.invitation.role)}</strong> · Expire le ${esc(serverDateLabel(data.invitation.expiresAt))}</p><p class="note">Ce code ne peut être utilisé qu’une fois. Transmets-le à la personne concernée par un canal privé.</p><pre>${esc(UI.workspaceInvite)}</pre><div class="row"><button class="primary" data-act="workspaceCopyInvite">Copier le code</button><button data-act="close">Fermer</button></div>`);
+  }}),
   workspaceCopyInvite:()=>{if(!UI.workspaceInvite)return toast('Aucun code à copier.','err');navigator.clipboard.writeText(UI.workspaceInvite).then(()=>toast('Code d’invitation copié.','ok'),()=>toast('Copie impossible : sélectionne le code manuellement.','err'))},
   workspaceUserEdit:ds=>{
     const u=UI.workspaceUsers.find(x=>x.id===ds.id);if(!u)return toast('Utilisateur introuvable.','err');
