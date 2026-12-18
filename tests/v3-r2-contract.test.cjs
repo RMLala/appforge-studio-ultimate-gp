@@ -96,7 +96,7 @@ test('Ultimate exposes per-product Cloud and collaboration administration', () =
 test('Every navigation route resolves to a page and every visible action has a handler', () => {
   const routeBlock = html.slice(html.indexOf('const ROUTES = ['), html.indexOf('const PHASE2'));
   const routeIds = [...routeBlock.matchAll(/id: '([a-z]+)'/g)].map(match => match[1]);
-  const pageIds = [...html.matchAll(/PAGES\\.([a-zA-Z0-9_]+)\\s*=/g)].map(match => match[1]);
+  const pageIds = [...html.matchAll(/PAGES\.([a-zA-Z0-9_]+)\s*=/g)].map(match => match[1]);
   assert.ok(routeIds.length > 0, 'Navigation routes are defined');
   assert.deepEqual(routeIds.filter(id => !pageIds.includes(id)), []);
   const visibleActions = [...new Set([...html.matchAll(/data-act="([A-Za-z0-9_-]+)"/g)].map(match => match[1]))];
