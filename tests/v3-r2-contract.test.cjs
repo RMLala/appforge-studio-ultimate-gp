@@ -47,7 +47,7 @@ test('Android release metadata remains aligned with the embedded app', () => {
   assert.match(html, /CHANNEL: 'Release'/);
   assert.match(gradle, /versionCode\s+121/);
   assert.match(gradle, /versionName\s+'1\.2\.1'/);
-  assert.match(workflow, /AppForge-Ultimate-Business-Manager-1\.2\.1-HTML/);
+  assert.match(workflow, /AppForge-Ultimate-Business-Manager-HTML-v1\.2\.1/);
   assert.match(workflow, /AppForge-Ultimate-Business-Manager-1\.2\.1-API29-Release/);
   assert.doesNotMatch(workflow, /1\.2\.0/);
 });
