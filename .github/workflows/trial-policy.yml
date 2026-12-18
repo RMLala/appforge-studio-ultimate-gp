@@ -26,7 +26,7 @@ jobs:
           for (const value of required) {
             if (!html.includes(value)) throw new Error('Missing server-owned trial behavior: ' + value);
           }
-          if (/Essai 72\\s*(?:h|heures|hours)/i.test(html) || /Essai 7 jours/i.test(html)) {
+          if (html.includes('Essai 72 h') || html.includes('Essai 72 heures') || html.includes('Essai 7 jours')) {
             throw new Error('A fixed trial duration is hard-coded in the client');
           }
           console.log('PASS: trial dates and duration are presented from the Worker response.');
