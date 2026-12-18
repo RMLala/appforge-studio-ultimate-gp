@@ -14,10 +14,13 @@ test('Ultimate embeds the canonical V3 Worker and required licence routes', () =
   }
 });
 
-test('Ultimate trial is seven days and legacy 72-hour policy is absent', () => {
-  assert.match(html, /Essai 7 jours/);
-  assert.match(html, /\/v1\/trial/);
-  assert.doesNotMatch(html, /Essai 72|72\s*(?:h|heures|hours)/i);
+test('Trial duration is displayed from Worker timestamps, not hard-coded locally', () => {
+  assert.ok(html.includes('function trialDurationLabel'));
+  assert.ok(html.includes('Date.parse(meta.startedAt'));
+  assert.ok(html.includes('Date.parse(meta.expiresAt'));
+  assert.ok(html.includes('/v1/trial'));
+  assert.ok(!html.includes('Essai 7 jours'));
+  assert.ok(!html.includes('Essai 72 h'));
 });
 
 test('D1 snapshots use encryption, revision checks and conflict handling', () => {
@@ -38,14 +41,16 @@ test('R2 integration exposes binary upload/download, checksum verification and l
 });
 
 test('Android release metadata remains aligned with the embedded app', () => {
-  assert.match(html, /v1\.2\.0/);
-  assert.match(gradle, /versionCode\s+120/);
-  assert.match(gradle, /versionName\s+'1\.2\.0'/);
+  assert.match(html, /VERSION: '1\.2\.1'/);
+  assert.match(html, /BUILD: 121/);
+  assert.match(html, /CHANNEL: 'Release'/);
+  assert.match(gradle, /versionCode\s+121/);
+  assert.match(gradle, /versionName\s+'1\.2\.1'/);
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
-  assert.ok(html.includes("meta.kind==='trial'||meta.licenseType==='trial'?'Essai 7 jours'"));
-  assert.ok(html.includes("licenseType:data.kind==='trial'?'Essai 7 jours'"));
+  assert.ok(html.includes('trialDurationLabel(meta)'));
+  assert.ok(html.includes('licenseType:data.kind===\'trial\'?trialDurationLabel('));
   assert.match(html, /function licensePresentation/);
   assert.match(html, /serverStatus:'active'/);
   assert.match(html, /deviceAuthorized:true/);
@@ -61,9 +66,11 @@ test('Licence and Cloud screens expose server-backed status, edition, remaining 
 test('About and Support page includes app metadata, help, privacy and diagnostics', () => {
   assert.match(html, /PAGES\.about =/);
   assert.match(html, /À propos & Support/);
-  assert.match(html, /VERSION: '1\.2\.0'/);
+  assert.match(html, /VERSION: '1\.2\.1'/);
+  assert.match(html, /BUILD: 121/);
+  assert.match(html, /CHANNEL: 'Release'/);
   assert.match(html, /EDITION: 'Ultimate Business Manager'/);
-  assert.match(html, /17 décembre 2026/);
+  assert.match(html, /18 décembre 2026/);
   assert.match(html, /Made in Madagascar/);
   assert.match(html, /lalainaadclick@gmail\.com/);
   assert.match(html, /Guide & FAQ/);
