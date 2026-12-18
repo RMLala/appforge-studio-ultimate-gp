@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 const gradle = fs.readFileSync(path.join(root, 'app/build.gradle'), 'utf8');
+const workflow = fs.readFileSync(path.join(root, '.github/workflows/android-api29-release.yml'), 'utf8');
 
 test('Ultimate embeds the canonical V3 Worker and required licence routes', () => {
   assert.match(html, /https:\/\/appforge-license-api\.lalainaadclick\.workers\.dev/);
@@ -46,6 +47,9 @@ test('Android release metadata remains aligned with the embedded app', () => {
   assert.match(html, /CHANNEL: 'Release'/);
   assert.match(gradle, /versionCode\s+121/);
   assert.match(gradle, /versionName\s+'1\.2\.1'/);
+  assert.match(workflow, /AppForge-Ultimate-Business-Manager-1\.2\.1-HTML/);
+  assert.match(workflow, /AppForge-Ultimate-Business-Manager-1\.2\.1-API29-Release/);
+  assert.doesNotMatch(workflow, /1\.2\.0/);
 });
 
 test('Licence and Cloud screens expose server-backed status, edition, remaining time and device', () => {
