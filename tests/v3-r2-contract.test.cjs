@@ -139,6 +139,8 @@ test('OWNER MASTER is lifetime, distinct from commercial modes, and authorizes a
   assert.match(html, /X-AppForge-Installation-ID/);
   assert.match(html, /ownerMasterActive = appLicenseMeta\(\)\.licenseMode === 'owner_master'/);
   assert.match(html, /canW && \(saved \|\| ownerMasterActive\)/);
+  assert.match(html, /Durée · mode/);
+  assert.match(html, /Collaborative/);
   assert.match(html, /appLicenseMeta\(\)\.licenseMode === 'owner_master'/);
   assert.match(html, /licenseMode: v\.plan === 'owner' \? 'owner_master' : v\.licenseMode/);
   assert.match(html, /OWNER MASTER doit être émise sur le Product ID APPFORGE-STUDIO/);
