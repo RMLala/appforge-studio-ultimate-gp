@@ -2135,7 +2135,7 @@ Object.assign(ACTIONS, {
       { name: 'plan', label: 'Durée commerciale', type: 'select', value: 'annual', options: [['monthly', 'Mensuelle'], ['annual', 'Annuelle'], ['lifetime', 'À vie'], ['owner', 'OWNER MASTER · à vie'], ['test_day', 'Test interne 1 jour']] },
       { name: 'licenseMode', label: 'Mode de licence client', type: 'select', value: 'individual', options: [['individual', 'Individuelle · 1 titulaire'], ['collaborative', 'Collaborative · organisation']] },
       { name: 'maxDevices', label: 'Appareils autorisés', type: 'number', value: 1 },
-      { name: 'paymentReference', label: 'Référence de paiement (INTERNAL-TEST pour un test)', required: true },
+      { name: 'paymentReference', label: 'Référence de paiement (non requise pour OWNER MASTER)' },
       { name: 'paymentConfirmed', label: 'Paiement confirmé', type: 'checkbox' },
       { name: 'cloudEnabled', label: 'Cloud V3 + R2 inclus dans ce plan', type: 'checkbox', value: true },
       { name: 'cloudMb', label: 'Quota D1 (Mo)', type: 'number', step: 'any', value: 100 },
@@ -2146,7 +2146,7 @@ Object.assign(ACTIONS, {
       const res = await adminApi('/admin/licenses', { method: 'POST', body: {
         productId: v.productId, customerName: v.customerName, customerEmail: v.customerEmail, plan: v.plan,
         licenseMode: v.plan === 'owner' ? 'owner_master' : v.licenseMode,
-        maxDevices: Number(v.maxDevices) || 1, paymentReference: v.paymentReference, paymentConfirmed: v.paymentConfirmed } });
+        maxDevices: Number(v.maxDevices) || 1, paymentReference: v.plan === 'owner' ? 'OWNER-TEST' : v.paymentReference, paymentConfirmed: v.plan === 'owner' ? true : v.paymentConfirmed } });
       codeModal(res.code, res.customerName);            // affiché avant tout chiffrement : le code ne se perd pas
       const cloud = { enabled: !!v.cloudEnabled, maxBytes: Math.round(Number(v.cloudMb) * 1048576), requestsDay: Number(v.cloudRequests), updatedAt: res.createdAt.slice(0, 10) };
       let cloudApplied = true;
