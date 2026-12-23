@@ -759,7 +759,7 @@ const Domain = (() => {
   }
   function searchLicenses(state, q) {
     const s = String(q || '').trim().toLowerCase();
-    return state.licenseRegister.filter((l) => !s || [l.customerName, l.customerEmail, l.productId, l.plan].join(' ').toLowerCase().includes(s));
+    return state.licenseRegister.filter((l) => !s || [l.customerName, l.customerEmail, l.productId, l.plan, l.licenseMode].join(' ').toLowerCase().includes(s));
   }
 
   return { DomainError, RESOURCES, PERMS, ROLES, LEAD_STAGES, LEAD_CLOSED, PROJECT_STAGES, INVOICE_TYPES, PRODUCT_TYPES, LICENSE_TYPES,
@@ -1648,7 +1648,7 @@ PAGES.licences = () => {
       ${table(applyLicences(), [
         { h: 'Client', f: (l) => `<strong>${esc(l.customerName)}</strong><br><small class="mu">${esc(l.customerEmail || '')}</small>` },
         { h: 'Application', f: (l) => esc(l.productId) },
-        { h: 'Type', f: (l) => esc(l.plan) },
+        { h: 'Durée · mode', f: (l) => esc((l.licenseMode === 'owner_master' ? 'OWNER MASTER · à vie' : l.plan) + ' · ' + ({ individual: 'Individuelle', collaborative: 'Collaborative', owner_master: 'OWNER MASTER' }[l.licenseMode] || 'Individuelle')) },
         { h: 'Créée', f: (l) => dateFr(l.createdAt) },
         { h: 'Expire', f: (l) => dateFr(l.expiresAt) },
         { h: 'Statut', f: (l) => statusBadge(l.status === 'active' ? 'actif' : 'révoquée') },
