@@ -35,8 +35,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build API29 Debug validation variant
-        run: gradle --no-daemon assembleApi29Debug
+      - name: Build API23 and API29 Debug variants
+        run: gradle --no-daemon assembleApi23Debug assembleApi29Debug
       - name: Upload HTML preview
         uses: actions/upload-artifact@v4
         with:
@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   release:
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-24.04
     steps:
@@ -112,7 +112,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   launch-smoke:
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: release
     runs-on: ubuntu-24.04
     steps:
