@@ -1587,7 +1587,7 @@ function r2Line(r2) {
 function quotasCard(canW) {
   const q = UI.quotas;
   const head = `<div class="card"><h2>Quotas et consommation</h2>`;
-  if (!q) return head + `<p class="note">Non lus. Ces chiffres viennent du worker et demandent le jeton administrateur.</p>${canW && localStorage.getItem(VAULT.tokenKey) ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
+  if (!q) return head + `<p class="note">Non lus. Ces chiffres viennent du worker et demandent le jeton administrateur.</p>${canW && (localStorage.getItem(VAULT.tokenKey) || (appLicenseMeta().licenseMode === 'owner_master' && localStorage.getItem(APP.LICENSE_TOKEN))) ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
   const pct = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0);
   const bar = (p) => `<div style="background:var(--bd);border-radius:6px;height:10px;overflow:hidden;margin:4px 0"><div style="height:100%;width:${p}%;background:${p >= 90 ? '#ef4444' : p >= 70 ? '#f59e0b' : 'var(--grad)'}"></div></div>`;
   const ko = (n) => (n >= 1048576 ? `${Math.round(n / 1048576 * 100) / 100} Mo` : `${Math.round(n / 1024 * 10) / 10} Ko`);
@@ -1630,11 +1630,12 @@ PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'D1 individuel ou espace partag�
 
 PAGES.licences = () => {
   const saved = !!localStorage.getItem(VAULT.tokenKey);
+  const ownerMasterActive = appLicenseMeta().licenseMode === 'owner_master' && !!localStorage.getItem(APP.LICENSE_TOKEN);
   const canW = W('licences');
-  const tokenCard = `<div class="card"><h2>Jeton administrateur · usage propriétaire privé</h2>
-    <p class="note">${saved ? 'Jeton administrateur enregistré localement. Utiliser uniquement dans un navigateur propriétaire privé.' : 'Aucun jeton enregistré. Ne jamais distribuer ce jeton dans un HTML client : un secret présent dans un navigateur n’est pas une authentification serveur sécurisée.'}</p>
-    <div class="row">${canW ? (saved ? btn('Oublier le jeton', 'forgetToken') + btn('Synchroniser les statuts', 'syncLicenses') : btn('Enregistrer le jeton', 'saveToken')) : ''}</div></div>`;
-  const createCard = canW && saved ? `<div class="card"><h2>Créer une licence</h2><p class="note">Le code est affiché une seule fois, puis archivé ici.</p><div class="row">${btn('+ Licence', 'newLicense')}</div></div>` : '';
+  const tokenCard = `<div class="card"><h2>Accès administrateur</h2>
+    <p class="note">${ownerMasterActive ? 'OWNER MASTER actif : accès administratif transversal accordé par le Worker, sans jeton administrateur distinct.' : saved ? 'Jeton administrateur enregistré localement. Utiliser uniquement dans un navigateur propriétaire privé.' : 'Aucun OWNER MASTER actif ni jeton administrateur enregistré. Ne distribue jamais un secret Worker dans un HTML client.'}</p>
+    <div class="row">${canW ? (saved ? btn('Oublier le jeton', 'forgetToken') + btn('Synchroniser les statuts', 'syncLicenses') : ownerMasterActive ? btn('Synchroniser les statuts', 'syncLicenses') : btn('Enregistrer le jeton', 'saveToken')) : ''}</div></div>`;
+  const createCard = canW && (saved || ownerMasterActive) ? `<div class="card"><h2>Créer une licence</h2><p class="note">Le code est affiché une seule fois, puis archivé ici.</p><div class="row">${btn('+ Licence', 'newLicense')}</div></div>` : '';
   const checkCard = `<div class="card"><h2>Worker licences</h2><p class="mu">${esc(APP.WORKER)}</p><div class="row"><button data-act="checkWorker">Vérifier la connexion</button></div><p id="wstatus" class="mu"></p><pre id="wraw" hidden></pre></div>`;
   return {
     title: 'Licences', sub: 'Registre des codes créés pour vos clients. Le worker reste la référence pour le statut.', actions: '', search: true,
