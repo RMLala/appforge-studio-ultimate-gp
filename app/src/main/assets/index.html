@@ -716,7 +716,7 @@ const Domain = (() => {
     let n = 0;
     (serverItems || []).forEach((s) => {
       const r = state.licenseRegister.find((x) => x.id === s.id);
-      if (r) { r.status = s.status === 'active' ? 'active' : 'revoked'; r.expiresAt = s.expiresAt || null; r.syncedAt = isoDay(now); n++; }
+      if (r) { r.status = s.status === 'active' ? 'active' : 'revoked'; r.expiresAt = s.expiresAt || null; r.licenseMode = s.licenseMode || r.licenseMode || 'individual'; r.syncedAt = isoDay(now); n++; }
     });
     return n;
   }
