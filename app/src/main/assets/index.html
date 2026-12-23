@@ -2100,7 +2100,7 @@ Object.assign(FORMS, {
       const claims=await verifyLicenseProof(data.token,data.publicKey);
       const statusResult=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token:data.token,installationId:installationId()}});
       if(!statusResult.data.active)throw new Error(statusResult.data.error||'La licence ne passe pas la vérification de statut.');
-      const meta={kind:'license',licenseType:statusResult.data.licenseType||'Licence active',licenseMode:statusResult.data.licenseMode||data.licenseMode||'individual',ownerMaster:statusResult.data.licenseMode==='owner_master'||data.ownerMaster===true,expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
+      const meta={kind:'license',licenseType:statusResult.data.licenseMode==='owner_master'?'OWNER MASTER · à vie':statusResult.data.licenseType||'Licence active',licenseMode:statusResult.data.licenseMode||data.licenseMode||'individual',ownerMaster:statusResult.data.licenseMode==='owner_master'||data.ownerMaster===true,expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
       await saveAppLicense(data.token,meta);if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
       toast('Licence activée et signature vérifiée.','ok');render();
     }catch(e){toast(e.message||'Activation impossible.','err')}
