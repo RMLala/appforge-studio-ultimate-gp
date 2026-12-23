@@ -134,6 +134,7 @@ test('Workspace V3 client integrates bootstrap, login, invitation, role manageme
 test('OWNER MASTER is lifetime, distinct from commercial modes, and authorizes all admin routes', () => {
   assert.match(html, /licenseMode:statusResult\.data\.licenseMode/);
   assert.match(html, /ownerMaster:statusResult\.data\.licenseMode==='owner_master'/);
+  assert.match(html, /OWNER MASTER · à vie/);
   assert.match(html, /X-AppForge-Owner-Token/);
   assert.match(html, /X-AppForge-Installation-ID/);
   assert.match(html, /appLicenseMeta\(\)\.licenseMode === 'owner_master'/);
