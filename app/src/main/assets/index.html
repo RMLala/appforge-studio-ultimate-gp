@@ -1558,7 +1558,7 @@ async function saveAdminToken(token) { localStorage.setItem(VAULT.tokenKey, JSON
 async function loadAdminToken() { const raw = localStorage.getItem(VAULT.tokenKey); return raw ? unseal(JSON.parse(raw)) : null; }
 function forgetAdminToken() { localStorage.removeItem(VAULT.tokenKey); }
 async function adminApi(path, opts = {}) {
-  const token = await loadAdminToken();
+  const token = await loadAdminToken().catch(() => null);
   const ownerToken = await appLicenseToken().catch(() => null);
   const ownerMode = appLicenseMeta().licenseMode === 'owner_master' && !!ownerToken;
   if (!token && !ownerMode) throw new Error('Active OWNER MASTER ou enregistre le jeton administrateur sur cet appareil.');
