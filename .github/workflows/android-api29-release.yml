@@ -116,6 +116,7 @@ jobs:
     needs: release
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: AppForge-Ultimate-Business-Manager-1.2.1-API29-Release

@@ -700,7 +700,7 @@ const Domain = (() => {
     const productId = requireText(rec.productId, 'Application obligatoire.').toUpperCase();
     if (!rec.id) fail('Identifiant de licence manquant.');
     if (state.licenseRegister.some((l) => l.id === rec.id)) fail('Cette licence est déjà archivée.');
-    const r = { id: rec.id, productId, customerName: name, customerEmail: trimmed(rec, 'customerEmail'), plan: trimmed(rec, 'plan'),
+    const r = { id: rec.id, productId, customerName: name, customerEmail: trimmed(rec, 'customerEmail'), plan: trimmed(rec, 'plan'), licenseMode: trimmed(rec, 'licenseMode') || 'individual',
       maxDevices: Number(rec.maxDevices) || 1, paymentReference: trimmed(rec, 'paymentReference'),
       createdAt: rec.createdAt || isoDay(now), expiresAt: rec.expiresAt || null, status: 'active', code: rec.code || null, syncedAt: null,
       cloud: rec.cloud || { enabled: false, maxBytes: 104857600, requestsDay: 10000, updatedAt: null } };
@@ -716,7 +716,7 @@ const Domain = (() => {
     let n = 0;
     (serverItems || []).forEach((s) => {
       const r = state.licenseRegister.find((x) => x.id === s.id);
-      if (r) { r.status = s.status === 'active' ? 'active' : 'revoked'; r.expiresAt = s.expiresAt || null; r.syncedAt = isoDay(now); n++; }
+      if (r) { r.status = s.status === 'active' ? 'active' : 'revoked'; r.expiresAt = s.expiresAt || null; r.licenseMode = s.licenseMode || r.licenseMode || 'individual'; r.syncedAt = isoDay(now); n++; }
     });
     return n;
   }
@@ -759,7 +759,7 @@ const Domain = (() => {
   }
   function searchLicenses(state, q) {
     const s = String(q || '').trim().toLowerCase();
-    return state.licenseRegister.filter((l) => !s || [l.customerName, l.customerEmail, l.productId, l.plan].join(' ').toLowerCase().includes(s));
+    return state.licenseRegister.filter((l) => !s || [l.customerName, l.customerEmail, l.productId, l.plan, l.licenseMode].join(' ').toLowerCase().includes(s));
   }
 
   return { DomainError, RESOURCES, PERMS, ROLES, LEAD_STAGES, LEAD_CLOSED, PROJECT_STAGES, INVOICE_TYPES, PRODUCT_TYPES, LICENSE_TYPES,
@@ -1558,11 +1558,14 @@ async function saveAdminToken(token) { localStorage.setItem(VAULT.tokenKey, JSON
 async function loadAdminToken() { const raw = localStorage.getItem(VAULT.tokenKey); return raw ? unseal(JSON.parse(raw)) : null; }
 function forgetAdminToken() { localStorage.removeItem(VAULT.tokenKey); }
 async function adminApi(path, opts = {}) {
-  const token = await loadAdminToken();
-  if (!token) throw new Error('Aucun jeton administrateur enregistré sur cet appareil.');
+  const token = await loadAdminToken().catch(() => null);
+  const ownerToken = await appLicenseToken().catch(() => null);
+  const ownerMode = appLicenseMeta().licenseMode === 'owner_master' && !!ownerToken;
+  if (!token && !ownerMode) throw new Error('Active OWNER MASTER ou enregistre le jeton administrateur sur cet appareil.');
+  const headers = { 'Content-Type': 'application/json', ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
+    ...(ownerMode ? { 'X-AppForge-Owner-Token': ownerToken, 'X-AppForge-Installation-ID': installationId() } : {}) };
   const r = await fetch(APP.WORKER + path, {
-    method: opts.method || 'GET', cache: 'no-store',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    method: opts.method || 'GET', cache: 'no-store', headers,
     body: opts.body ? JSON.stringify(opts.body) : undefined
   });
   const data = await r.json().catch(() => ({}));
@@ -1584,7 +1587,7 @@ function r2Line(r2) {
 function quotasCard(canW) {
   const q = UI.quotas;
   const head = `<div class="card"><h2>Quotas et consommation</h2>`;
-  if (!q) return head + `<p class="note">Non lus. Ces chiffres viennent du worker et demandent le jeton administrateur.</p>${canW && localStorage.getItem(VAULT.tokenKey) ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
+  if (!q) return head + `<p class="note">Non lus. Ces chiffres viennent du worker et demandent le jeton administrateur.</p>${canW && (localStorage.getItem(VAULT.tokenKey) || (appLicenseMeta().licenseMode === 'owner_master' && localStorage.getItem(APP.LICENSE_TOKEN))) ? btn('Actualiser les quotas', 'refreshQuotas') : ''}</div>`;
   const pct = (a, b) => (b ? Math.min(100, Math.round(a / b * 100)) : 0);
   const bar = (p) => `<div style="background:var(--bd);border-radius:6px;height:10px;overflow:hidden;margin:4px 0"><div style="height:100%;width:${p}%;background:${p >= 90 ? '#ef4444' : p >= 70 ? '#f59e0b' : 'var(--grad)'}"></div></div>`;
   const ko = (n) => (n >= 1048576 ? `${Math.round(n / 1048576 * 100) / 100} Mo` : `${Math.round(n / 1024 * 10) / 10} Ko`);
@@ -1627,11 +1630,12 @@ PAGES.cloud = () => ({title:'Cloud V3 + R2',sub:'D1 individuel ou espace partag�
 
 PAGES.licences = () => {
   const saved = !!localStorage.getItem(VAULT.tokenKey);
+  const ownerMasterActive = appLicenseMeta().licenseMode === 'owner_master' && !!localStorage.getItem(APP.LICENSE_TOKEN);
   const canW = W('licences');
-  const tokenCard = `<div class="card"><h2>Jeton administrateur · usage propriétaire privé</h2>
-    <p class="note">${saved ? 'Jeton administrateur enregistré localement. Utiliser uniquement dans un navigateur propriétaire privé.' : 'Aucun jeton enregistré. Ne jamais distribuer ce jeton dans un HTML client : un secret présent dans un navigateur n’est pas une authentification serveur sécurisée.'}</p>
-    <div class="row">${canW ? (saved ? btn('Oublier le jeton', 'forgetToken') + btn('Synchroniser les statuts', 'syncLicenses') : btn('Enregistrer le jeton', 'saveToken')) : ''}</div></div>`;
-  const createCard = canW && saved ? `<div class="card"><h2>Créer une licence</h2><p class="note">Le code est affiché une seule fois, puis archivé ici.</p><div class="row">${btn('+ Licence', 'newLicense')}</div></div>` : '';
+  const tokenCard = `<div class="card"><h2>Accès administrateur</h2>
+    <p class="note">${ownerMasterActive ? 'OWNER MASTER actif : accès administratif transversal accordé par le Worker, sans jeton administrateur distinct.' : saved ? 'Jeton administrateur enregistré localement. Utiliser uniquement dans un navigateur propriétaire privé.' : 'Aucun OWNER MASTER actif ni jeton administrateur enregistré. Ne distribue jamais un secret Worker dans un HTML client.'}</p>
+    <div class="row">${canW ? (saved ? btn('Oublier le jeton', 'forgetToken') + btn('Synchroniser les statuts', 'syncLicenses') : ownerMasterActive ? btn('Synchroniser les statuts', 'syncLicenses') : btn('Enregistrer le jeton', 'saveToken')) : ''}</div></div>`;
+  const createCard = canW && (saved || ownerMasterActive) ? `<div class="card"><h2>Créer une licence</h2><p class="note">Le code est affiché une seule fois, puis archivé ici.</p><div class="row">${btn('+ Licence', 'newLicense')}</div></div>` : '';
   const checkCard = `<div class="card"><h2>Worker licences</h2><p class="mu">${esc(APP.WORKER)}</p><div class="row"><button data-act="checkWorker">Vérifier la connexion</button></div><p id="wstatus" class="mu"></p><pre id="wraw" hidden></pre></div>`;
   return {
     title: 'Licences', sub: 'Registre des codes créés pour vos clients. Le worker reste la référence pour le statut.', actions: '', search: true,
@@ -1644,7 +1648,7 @@ PAGES.licences = () => {
       ${table(applyLicences(), [
         { h: 'Client', f: (l) => `<strong>${esc(l.customerName)}</strong><br><small class="mu">${esc(l.customerEmail || '')}</small>` },
         { h: 'Application', f: (l) => esc(l.productId) },
-        { h: 'Type', f: (l) => esc(l.plan) },
+        { h: 'Durée · mode', f: (l) => esc((l.licenseMode === 'owner_master' ? 'OWNER MASTER · à vie' : l.plan) + ' · ' + ({ individual: 'Individuelle', collaborative: 'Collaborative', owner_master: 'OWNER MASTER' }[l.licenseMode] || 'Individuelle')) },
         { h: 'Créée', f: (l) => dateFr(l.createdAt) },
         { h: 'Expire', f: (l) => dateFr(l.expiresAt) },
         { h: 'Statut', f: (l) => statusBadge(l.status === 'active' ? 'actif' : 'révoquée') },
@@ -2097,7 +2101,7 @@ Object.assign(FORMS, {
       const claims=await verifyLicenseProof(data.token,data.publicKey);
       const statusResult=await v3Request('/v1/status',{method:'POST',body:{productId:APP.PRODUCT,token:data.token,installationId:installationId()}});
       if(!statusResult.data.active)throw new Error(statusResult.data.error||'La licence ne passe pas la vérification de statut.');
-      const meta={kind:'license',licenseType:statusResult.data.licenseType||'Licence active',expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
+      const meta={kind:'license',licenseType:statusResult.data.licenseMode==='owner_master'?'OWNER MASTER · à vie':statusResult.data.licenseType||'Licence active',licenseMode:statusResult.data.licenseMode||data.licenseMode||'individual',ownerMaster:statusResult.data.licenseMode==='owner_master'||data.ownerMaster===true,expiresAt:statusResult.data.expiresAt||claims.exp||null,cloudEnabled:!!data.cloudAccess?.enabled,serverStatus:'active',deviceAuthorized:true,edition:APP.EDITION,checkedAt:statusResult.data.checkedAt||new Date().toISOString()};
       await saveAppLicense(data.token,meta);if(data.cloudAccess?.enabled&&data.cloudAccess.token)await saveCloudToken(data.cloudAccess.token,data.cloudAccess.expiresAt);
       toast('Licence activée et signature vérifiée.','ok');render();
     }catch(e){toast(e.message||'Activation impossible.','err')}
@@ -2129,18 +2133,21 @@ Object.assign(ACTIONS, {
       { name: 'productId', label: 'Application enregistrée active', type: 'select', required: true, value: '', options: UI.apps.filter(a => a.status === 'active').map(a => [a.productId, a.name]) },
       { name: 'customerName', label: 'Client', required: true },
       { name: 'customerEmail', label: 'E-mail du client', type: 'email' },
-      { name: 'plan', label: 'Type', type: 'select', value: 'annual', options: [['monthly', 'Mensuelle'], ['annual', 'Annuelle'], ['lifetime', 'À vie'], ['owner', 'Owner'], ['test_day', 'Test interne 1 jour']] },
+      { name: 'plan', label: 'Durée commerciale', type: 'select', value: 'annual', options: [['monthly', 'Mensuelle'], ['annual', 'Annuelle'], ['lifetime', 'À vie'], ['owner', 'OWNER MASTER · à vie'], ['test_day', 'Test interne 1 jour']] },
+      { name: 'licenseMode', label: 'Mode de licence client', type: 'select', value: 'individual', options: [['individual', 'Individuelle · 1 titulaire'], ['collaborative', 'Collaborative · organisation']] },
       { name: 'maxDevices', label: 'Appareils autorisés', type: 'number', value: 1 },
-      { name: 'paymentReference', label: 'Référence de paiement (INTERNAL-TEST pour un test)', required: true },
+      { name: 'paymentReference', label: 'Référence de paiement (non requise pour OWNER MASTER)' },
       { name: 'paymentConfirmed', label: 'Paiement confirmé', type: 'checkbox' },
       { name: 'cloudEnabled', label: 'Cloud V3 + R2 inclus dans ce plan', type: 'checkbox', value: true },
       { name: 'cloudMb', label: 'Quota D1 (Mo)', type: 'number', step: 'any', value: 100 },
       { name: 'cloudRequests', label: 'Requêtes Cloud par jour', type: 'number', value: 10000 }
     ],
     submit: async (v) => {
+      if (v.plan === 'owner' && v.productId !== APP.PRODUCT) throw new Error('OWNER MASTER doit être émise sur le Product ID APPFORGE-STUDIO.');
       const res = await adminApi('/admin/licenses', { method: 'POST', body: {
         productId: v.productId, customerName: v.customerName, customerEmail: v.customerEmail, plan: v.plan,
-        maxDevices: Number(v.maxDevices) || 1, paymentReference: v.paymentReference, paymentConfirmed: v.paymentConfirmed } });
+        licenseMode: v.plan === 'owner' ? 'owner_master' : v.licenseMode,
+        maxDevices: Number(v.maxDevices) || 1, paymentReference: v.plan === 'owner' ? 'OWNER-TEST' : v.paymentReference, paymentConfirmed: v.plan === 'owner' ? true : v.paymentConfirmed } });
       codeModal(res.code, res.customerName);            // affiché avant tout chiffrement : le code ne se perd pas
       const cloud = { enabled: !!v.cloudEnabled, maxBytes: Math.round(Number(v.cloudMb) * 1048576), requestsDay: Number(v.cloudRequests), updatedAt: res.createdAt.slice(0, 10) };
       let cloudApplied = true;
@@ -2148,7 +2155,7 @@ Object.assign(ACTIONS, {
       catch (e) { cloudApplied = false; }
       const code = await seal(res.code);
       D.addLicenseRecord(S, { id: res.id, productId: res.productId, customerName: res.customerName, customerEmail: v.customerEmail,
-        plan: res.plan, maxDevices: res.maxDevices, paymentReference: v.paymentReference, createdAt: res.createdAt, expiresAt: res.expiresAt, code,
+        plan: res.plan, licenseMode: res.licenseMode || (v.plan === 'owner' ? 'owner_master' : v.licenseMode), maxDevices: res.maxDevices, paymentReference: v.paymentReference, createdAt: res.createdAt, expiresAt: res.expiresAt, code,
         cloud: cloudApplied ? cloud : { enabled: false, maxBytes: 0, requestsDay: 0, updatedAt: null } });
       if (!cloudApplied) toast('Licence créée, mais droits Cloud non confirmés : Cloud considéré désactivé. Corrigez avec « Droits Cloud » après vérification Worker.', 'err');
     } }); },
